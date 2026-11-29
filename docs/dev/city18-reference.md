@@ -4184,3 +4184,12 @@ The owner's City 18 (a decompile of rp_c18_ug) was built inside a box: most of i
 - **Checked by:** map_leak.py --void all --entities; map_areas.py
 - **Tags:** owner, geometry, check
 
+### Dead space inside a sky box is filled solid; never make detail world to speed vis (`owner-c18-dead-space-filled`)
+
+A map sealed by a sky box round it (the owner's City 18) has the box's empty space filled with solid sky blocks: map_fill.py, after every change to the map's outline (--strip first). A block stands only in air the outside reaches, 128 beside and 256 above everything, never under a sky lid, never on a line of sight from where a player can walk to anything real, never on a shadow's line to the sun; its faces are sky. Never turn func_detail into world brushes to block vvis's view: each one adds leaves, and vvis stops at 32,768 portals (City 18 stands near 30,700). Never vvis -fast there.
+
+- **Why:** The owner, 29 November: "we've been on Portal Flow for like 6 hours and barely at 65%. is this normal?" A first answer (277 big func_detail brushes made world, map_world.py) took the map from 30,656 portals to 33,814: "The map overflows the max portal count (33814 of max 32768)!". Measured then: 94% of the space inside the sky box was empty air outside the city, joined to its streets. Valve's own page (VIS optimization, Reducing VIS Compile Time): "Avoid creating large open areas that the player won't see or interact with in the first place".
+- **How:** python3 _dev/tools/map_fill.py IN.vmf OUT.vmf --check (about 8 minutes on 4 cores): the third set of lines must find 0, and no brush or entity in or against a block. Then map_areas.py and map_leak.py --void all --entities as ever.
+- **Checked by:** map_fill.py --check; map_areas.py; map_leak.py --void all --entities
+- **Tags:** owner, geometry, check
+

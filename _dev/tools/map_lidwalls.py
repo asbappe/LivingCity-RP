@@ -14,7 +14,10 @@ columns 8 to 64 out from the edge are read in turn (only what seals counts: map_
   - nothing at all out there: the city's outer side: a sky wall from what is under the edge inside up.
 Nothing is needed where a wall stands right under the edge, inside, up to the lid. The face toward the lid and the
 underside are sky, the rest nodraw. The walls go in a visgroup "LC: sky walls closing the lids' edges (map_lidwalls.py)";
-brushes are only added. Needs numpy."""
+brushes are only added. Needs numpy.
+
+Not in City 18's file: its walls were never seen in game, and map_fill.py does the job without changing what a player
+sees (it fills only air off every line of sight to something real)."""
 import argparse
 import os
 import re

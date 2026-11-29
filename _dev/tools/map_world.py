@@ -12,7 +12,10 @@ grates, fences, gates, water) or a face that seals nothing (clip, trigger, hint.
 or touches (it could cut the portal); one with an entity's origin inside it (a light, a node or a prop in solid would
 be dropped or misbehave). It looks and collides exactly as before; it now cuts the map into leaves and blocks vvis's
 view. A brush entity left with no brush is removed. Check afterwards: map_areas.py and map_leak.py --void all
---entities."""
+--entities.
+
+NOT FOR CITY 18 (the owner's compile of 29 November): every world brush adds leaves, and the 277 this made there took
+the map from 30,656 portals past vvis's limit of 32,768. City 18's slow vis is answered by map_fill.py."""
 import argparse
 import re
 
