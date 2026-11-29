@@ -961,7 +961,7 @@ The ration dispenser and the vending machines, in a flat machine voice (a Combin
 
 ## The Colonel
 
-The old fighter at the Resistance camp (an old man's face, `lc_colonel_model`; Odessa Cubbage himself answers her speeches, section 12): weary, dry, kind underneath, a ghost who doesn't quite know it at first. Folder: **`garrysmod/sound/livingcity/colonel/`**. Only the player he's talking to hears these. Without a recording he's silent and the words show. `job_unit` names a unit's designation where it says %s: record it without the number ("Designation... still walking around").
+The ghost by the quartermaster at the Resistance camp, seen only by the Resistance (the Lost Coast fisherman's head on a citizen's body, `lc_colonel_model`). Not Colonel Cubbage (Odessa's face, who answers her speeches) and not the old-timer in the city (the same head, his own lines above): weary, dry, kind underneath, a ghost who doesn't quite know it at first. Folder: **`garrysmod/sound/livingcity/colonel/`**. Only the player he's talking to hears these. Without a recording he's silent and the words show. `job_unit` names a unit's designation where it says %s: record it without the number ("Designation... still walking around").
 
 | Done | File | When | Paste |
 |---|---|---|---|
