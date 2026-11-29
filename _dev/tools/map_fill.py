@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Fill the dead space inside a map's sky box with solid sky blocks, so vvis has far less to work through (the owner's
+"""NOT FOR CITY 18, AND NOT A WAY TO SPEED VIS (the owner's compile of 1129c, 29 November): each free-standing block turns
+one leaf of empty air into several round it. 200 blocks added 806 leaves and 3,319 portals, and the map passed vvis's
+limit of 32,768 portals. Kept for what it measures (the air the outside reaches, where a player can walk, what they
+can see): do not send its blocks to a compile without counting the portals first.
+
+Fill the dead space inside a map's sky box with solid sky blocks, so vvis has far less to work through (the owner's
 City 18, 29 November: a full vis ran six hours to 65%, and a try at more world brushes passed vvis's limit of 32,768
 portals). Measured: 94% of the space inside City 18's sky box is empty air outside the city, joined to its streets:
 vbsp cuts all of it into leaves, and vvis works out what each of them sees.
