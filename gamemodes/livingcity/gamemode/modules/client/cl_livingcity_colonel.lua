@@ -15,12 +15,10 @@
     turns see-through and cold-tinted, and starts to fade in and out and
     flicker. LC_CL.ColonelLook(g, t) gives the look for a ghostliness.
 
-    His face (the owner, 15 November: "Fisherman's head please"): on a
-    citizen's body he wears the Lost Coast fisherman's head, the same head
-    and the same trick as the old-timer's (cl_livingcity_oldtimerface.lua,
-    lc_oldtimer_face), and it fades and flickers with him. A game without
-    that model, or a body that is not a citizen's (lc_colonel_model set to
-    Odessa, say), keeps its own head.
+    His face (the owner, 29 November: "the oldest citizen face"): Half-Life
+    2's balding grey citizen (male_09), his own head. From 15 to 29 November
+    he wore the Lost Coast fisherman's head, as the old-timer does; now only
+    the old-timer has it, so the two are never the same face.
 ]]
 
 LC_CL = LC_CL or {}
@@ -55,11 +53,9 @@ local function Remove()
 end
 
 -- The head he wears, if this game can draw it and his body is a citizen's: the model, or nil.
+-- (none since 29 November: his own face, the owner's choice)
 function LC_CL.ColonelHead(body)
-    local head = GetGlobal2String and GetGlobal2String("lc_oldtimer_face", "") or ""
-    if head == "" or not string.find(string.lower(body or ""), "humans/group0", 1, true) then return nil end
-    if not (LC_CL.OldTimerFaceUsable and LC_CL.OldTimerFaceUsable(head)) then return nil end
-    return head
+    return nil
 end
 
 hook.Add("Think", "LivingCityColonel", function()
@@ -124,7 +120,7 @@ end)
 
 hook.Add("HUDPaint", "LivingCityColonel", function()
     if not LookingAt() then return end
-    draw.SimpleText("The Colonel", "DermaDefaultBold", ScrW() / 2, ScrH() / 2 + 40, Color(220, 210, 190, 200), TEXT_ALIGN_CENTER)
+    draw.SimpleText("The Captain", "DermaDefaultBold", ScrW() / 2, ScrH() / 2 + 40, Color(220, 210, 190, 200), TEXT_ALIGN_CENTER)
     draw.SimpleText("[E] talk", "DermaDefault", ScrW() / 2, ScrH() / 2 + 58, Color(200, 200, 200, 160), TEXT_ALIGN_CENTER)
 end)
 

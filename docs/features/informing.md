@@ -17,3 +17,5 @@ Asked for by the owner, 17 November ("When an assassination attempt ends with th
 **More kinds later.** `LC.InformKindAdd({ id, order, label, available(ply), start(ply, unit, what) })` adds a line to the same list (and a poster for it can follow). The older "Inform on them" in the talk window (`docs/features/city-people.md`) is unchanged.
 
 Setting: `lc_inform` (1). Tests: `Nov19_InformTests`.
+
+**An escapee (the owner, 29 November: "informing by a citizen on escapee location deserves reward for the informant!").** Anyone who broke out of the cells in the last 30 minutes, alive and not taken again, seen by a citizen (with their own eyes, after the escape, in the last 15 minutes) adds "I know where an escapee is (100 credits, 100 standing)" to the same list. The same lead follows ("Lead Civil Protection to the escapee", five minutes, the unit and two soldiers): done, 100 credits and 100 Civil Standing and the units go for them; out of time, the same 10 standing and ten-minute wait. Tests: `Nov29_InformEscapeeTests`.

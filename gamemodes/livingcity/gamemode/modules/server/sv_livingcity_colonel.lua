@@ -1,5 +1,6 @@
 --[[
-    Living City: the Colonel
+    Living City: the Captain (called the Colonel until 29 November; his code, settings and sound folder keep
+    the old name, so recordings in sound/livingcity/colonel/ still play)
 
     A weary old fighter at the Resistance camp, by the quartermaster (Odessa
     Cubbage's face), who knows things nobody should (the owner, 10 November).
@@ -73,8 +74,8 @@ util.AddNetworkString("lc_colonel_use")
 util.AddNetworkString("lc_colonel_say")
 
 local FLAGS = bit.bor(FCVAR_ARCHIVE, FCVAR_REPLICATED)
-local cvOn = CreateConVar("lc_colonel", "1", FLAGS, "The Colonel: an old fighter at the Resistance camp only the Resistance can see (intel, jobs, debriefs, whispers)")
-local cvDebrief = CreateConVar("lc_colonel_debrief_xp", "25", FLAGS, "XP the Colonel gives for a clean Resistance job when you debrief with him")
+local cvOn = CreateConVar("lc_colonel", "1", FLAGS, "The Captain (once the Colonel): an old fighter at the Resistance camp only the Resistance can see (intel, jobs, debriefs, whispers)")
+local cvDebrief = CreateConVar("lc_colonel_debrief_xp", "25", FLAGS, "XP the Captain gives for a clean Resistance job when you debrief with him")
 
 local REACH = 170
 local DEBRIEF_WINDOW = 2700
@@ -348,7 +349,7 @@ local function Menu(ply, said)
     if ply.lcOpReport then opts[#opts + 1] = { "debrief", "Debrief me" } end
     if m.done.medicine then opts[#opts + 1] = { "whisper", "Heard anything strange?" } end
     if LC.ColonelStage(ply) > (tonumber(m.asked) or 0) then opts[#opts + 1] = { "ask", "What's happening to you?" } end
-    LC.OpenDialog(ply, "colonel", nil, { title = "The Colonel",
+    LC.OpenDialog(ply, "colonel", nil, { title = "The Captain",
         sub = "A grey-haired fighter in an old coat, standing by the quartermaster. Nobody else looks at him.", text = said, options = opts })
 end
 
@@ -435,9 +436,9 @@ LC.DialogHandlers.colonel = function(ply, _, id)
         m.done[j] = true
         Save(ply)
         SendGhost(ply)
-        if j == "medicine" and LC.AddXP then LC.AddXP(ply, 40, "the Colonel's wounded") end
+        if j == "medicine" and LC.AddXP then LC.AddXP(ply, 40, "the Captain's wounded") end
         if j == "tags" then
-            if LC.AddXP then LC.AddXP(ply, 60, "the Colonel's brother") end
+            if LC.AddXP then LC.AddXP(ply, 60, "the Captain's brother") end
             ply:Give("weapon_357")
             ply:GiveAmmo(12, "357", true)
         end

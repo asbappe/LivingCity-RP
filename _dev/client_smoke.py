@@ -1481,23 +1481,18 @@ ClientsideModel = function()
 end
 run("Think") run("HUDPaint")
 if colonelMade == 0 then problems[#problems + 1] = "the Colonel wasn't drawn for a Resistance player" end
--- his head (the owner, 15 November: "Fisherman's head please"): on a citizen's body, when this game has the model
+-- his face (the owner, 29 November: "the oldest citizen face"): his own head, never the fisherman's laid over it
 do
     local usableWas = LC_CL.OldTimerFaceUsable
     _globals.lc_oldtimer_face = "models/lostcoast/fisherman/fisherman.mdl"
     LC_CL.OldTimerFaceUsable = function() return true end
-    if LC_CL.ColonelHead("models/Humans/Group01/male_07.mdl") ~= "models/lostcoast/fisherman/fisherman.mdl" then problems[#problems + 1] = "the Colonel on a citizen's body doesn't get the fisherman's head" end
-    if LC_CL.ColonelHead("models/odessa.mdl") ~= nil then problems[#problems + 1] = "the Colonel as Odessa lost his own head" end
-    LC_CL.OldTimerFaceUsable = function() return false end
-    if LC_CL.ColonelHead("models/Humans/Group01/male_07.mdl") ~= nil then problems[#problems + 1] = "the Colonel was given a head this game can't draw" end
-    LC_CL.OldTimerFaceUsable = usableWas
-    -- made afresh with the model there: two models, the body and the head
+    if LC_CL.ColonelHead("models/Humans/Group01/male_09.mdl") ~= nil then problems[#problems + 1] = "the Captain was given the fisherman's head (the old-timer's alone since 29 November)" end
+    -- made afresh: one model, his own
     _globals.lc_colonel_here = false run("Think")
-    _globals.lc_colonel_model = "models/Humans/Group01/male_07.mdl"
-    LC_CL.OldTimerFaceUsable = function() return true end
+    _globals.lc_colonel_model = "models/Humans/Group01/male_09.mdl"
     local before = colonelMade
     _globals.lc_colonel_here = true run("Think")
-    if colonelMade - before ~= 2 then problems[#problems + 1] = "the Colonel's head wasn't laid over him (models made: " .. tostring(colonelMade - before) .. ")" end
+    if colonelMade - before ~= 1 then problems[#problems + 1] = "the Captain should be one model, his own face (models made: " .. tostring(colonelMade - before) .. ")" end
     LC_CL.OldTimerFaceUsable = usableWas
     _globals.lc_oldtimer_face = ""
 end

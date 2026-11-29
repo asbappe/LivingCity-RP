@@ -38,7 +38,7 @@ This is the master technical document. It lists what the owner's server, files, 
 | The card table's deck (optional: without a picture that part of a card is drawn plainly; 19 November) | `materials/livingcity/cards/`: a face for each rank, `2.png` to `14.png` (the ace), the four suits' cards that go under them, `suit1.png` to `suit4.png`, and `back.png`; loose in the server's `garrysmod/` (`livingcity_content.zip`) | `LC_CL.CardArt`, cl_livingcity_cards.lua |
 | Civil notice poster pictures (optional) | `materials/livingcity/posters/<kind>.png` or `.jpg` (`POSTER_BRIEF.md`), loose in the server's `garrysmod/` (`livingcity_content.zip`) | entities/lc_civposter.lua |
 | A hungry stomach, the fever dream's sound (optional) | `sound/livingcity/body/stomach*`, `sound/livingcity/body/feverdream*` | cl_livingcity_bodysigns.lua |
-| The Colonel's lines | `sound/livingcity/colonel/`, flat, named for the line (section 9) | `LC.ColonelVoiceRoot`, sv_livingcity_colonel.lua |
+| The Captain's lines (the Colonel until 29 November) | `sound/livingcity/colonel/`, flat, named for the line (section 9) | `LC.ColonelVoiceRoot`, sv_livingcity_colonel.lua |
 | Colonel Cubbage's answers to her speeches | `sound/livingcity/cubbage/`, flat, `answer_<piece>1.wav` (section 12) | `LC.CubbageVoiceRoot`, sv_livingcity_speechanswer.lua |
 | What the Resistance's fighters, lookouts, quartermaster and medic say to you (optional; 14 November) | `sound/livingcity/resistance/`, flat, `<id>_male1.wav` and `<id>_female1.wav` (section 13) | `LC.ResistanceVoiceRoot`, sv_livingcity_rebelvoice.lua |
 | What the Colonel knows about each character | PData `lc_colonel_<character>` | sv_livingcity_colonel.lua |

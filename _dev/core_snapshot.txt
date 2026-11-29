@@ -13,7 +13,11 @@ announce radio trigger freq7_sweep
 announce radio trigger jam
 announce radio trigger static
 announce radio trigger union
+announce retired hunt
+announce retired jog
 announce retired lockdown_soon
+announce retired question_names
+announce retired question_supplies
 announce retired raid_soon
 announce retired supply_soon
 announce retired sweep_soon
@@ -33,8 +37,6 @@ announce trigger drill
 announce trigger dusk
 announce trigger ended
 announce trigger execution
-announce trigger hunt
-announce trigger jog
 announce trigger lockdown
 announce trigger night
 announce trigger outbreak
@@ -42,8 +44,7 @@ announce trigger overwatch_drop
 announce trigger parade
 announce trigger power_restored
 announce trigger question_hideout
-announce trigger question_names
-announce trigger question_supplies
+announce trigger question_resistance
 announce trigger question_who
 announce trigger question_why
 announce trigger raid
@@ -660,7 +661,7 @@ setting lc_close_call_regen = 3
 setting lc_close_calls = 3
 setting lc_colonel = 1
 setting lc_colonel_debrief_xp = 25
-setting lc_colonel_model = models/Humans/Group01/male_07.mdl
+setting lc_colonel_model = models/Humans/Group01/male_09.mdl
 setting lc_color_grade = 1
 setting lc_combat_ai = 1
 setting lc_combat_window = 30
