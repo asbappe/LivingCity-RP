@@ -67,9 +67,9 @@ local LINES = {
     battleline_giant = { "The Administrator", "Look at the size of that one! Everyone, fire!" },
     battleline_traitor = { "The Administrator", "You fired on MY soldiers? Manhacks! Deal with this traitor." },
     battleline_turned = { "The Administrator", "A traitor wants to be a rebel? Then be one. Forever." },
-    battleline_doom = { "Overwatch", "Sector overrun. Hostiles beyond containment. Requesting immediate air support." },
-    battleline_air = { "The Administrator", "Did you think I would abandon you? Behold my wings!" },
-    battleline_held = { "The Administrator", "The line held! Every one of you is a hero of my city." },
+    battleline_doom = { "Overwatch", "Sector overrun. Ground unit containment failure. Requesting immediate air support." },
+    battleline_air = { "The Administrator", "Did you think I would abandon you? Behold our heroes of the sky!" },
+    battleline_held = { "The Administrator", "The line held! Every one of you is a hero of our city." },
 }
 LC.PropagandaCueWho = LC.PropagandaCueWho or {}
 for k, v in pairs(LINES) do LC.PropagandaCues[k], LC.PropagandaCueWho[k] = v[2], v[1] end

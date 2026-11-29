@@ -120,7 +120,7 @@ LC.AnnounceTriggers = {
     "socio_green", "socio_yellow", "socio_red", "socio_black", "dawn", "day", "dusk", "night",
     "outbreak", "blackout", "power_restored", "skirmish_raid", "skirmish_sweep", "response",
     "breakout", "overwatch_drop", "block_raided", "territory_grew", "train_arrival", "welcome", "ambient",
-    "jog", "drill", "parade", -- morning exercise (sv_livingcity_exercise.lua)
+    "drill", "parade", -- morning exercise (sv_livingcity_exercise.lua; the jog is archived, and its line with it: the owner, 29 November)
     "black_stand", "black_fallen", "black_crushed", "suppressor_down", -- the collapse (sv_livingcity_collapse.lua)
     "speech_soon", -- her address: the call to gather (sv_livingcity_speech.lua)
     -- her own address, stitched from pieces (hers only; sv_livingcity_speech.lua, LC.SpeechPieces)
@@ -129,10 +129,10 @@ LC.AnnounceTriggers = {
     "speech_attempt_open", "speech_attempt_martyr", "speech_attempt_you", "speech_attempt_hero", "speech_attempt_guards", "speech_attempt_enemy", "speech_attempt_caught", "speech_attempt_hunt", "speech_attempt_measures", "speech_attempt_resolve", -- her next address, all about it
     -- her questions to whoever tried to kill her, asked in the cells by the city's own Administrator (hers only, never
     -- announced: sv_livingcity_adminquestioning.lua picks the recording and she says it where she stands)
-    "question_names", "question_supplies", "question_hideout", "question_why", "question_who",
-    -- Dispatch to the units when a hunt for whoever tried to kill her begins: Overwatch's only, never over the PA, heard
-    -- on the units' radios in sound alone and only where it is recorded (sv_livingcity_adminhunt.lua)
-    "hunt",
+    -- (the owner, 29 November: "Who sent you?" and "Who armed you?" became one, "Are you a member of the Resistance?")
+    "question_resistance", "question_hideout", "question_why", "question_who",
+    -- (the hunt's own Dispatch line is gone: the owner, 29 November, "redundant with attempt1": the attempt's
+    -- announcement over the loudspeakers says it)
     -- headcrab canisters on a district the Resistance hold, as they come in (sv_livingcity_shelling.lua)
     "shelled",
     -- a public execution at the wall, two minutes ahead (sv_livingcity_firingsquad.lua)
@@ -146,11 +146,11 @@ for _, t in ipairs(LC.AnnounceTriggers) do
     if (string.sub(t, 1, 7) == "speech_" and t ~= "speech_soon") or string.sub(t, 1, 9) == "question_" then LC.AnnounceHersOnly[t] = true end
 end
 -- Lines only Overwatch says, and never over the PA: lc_voice_missing doesn't ask her for them.
-LC.AnnounceHisOnly = { hunt = true }
+LC.AnnounceHisOnly = {}
 -- No longer said (a sweep, a raid or a supply convoy is a surprise; a lockdown
 -- answers violence): files named for these are left alone, never mistaken for
 -- the event itself (lockdown_soon1.wav is not a lockdown line).
-LC.AnnounceRetired = { "sweep_soon", "lockdown_soon", "raid_soon", "supply_soon" }
+LC.AnnounceRetired = { "sweep_soon", "lockdown_soon", "raid_soon", "supply_soon", "jog", "hunt", "question_names", "question_supplies" }
 LC.AnnounceVoices = { "overwatch", "administrator" }
 LC.AnnounceTierNames = { "warm", "firm", "stern", "furious" }
 -- Other voices with folders of their own, and their triggers: [voice] = { trigger, ... }
@@ -168,7 +168,7 @@ local BASE_TIER = {
     breakout = 4, socio_black = 4, black_stand = 4, black_fallen = 4, suppressor_down = 4, black_crushed = 3,
     jog = 1, drill = 1, parade = 1, -- (she loves a bit of exercise)
     attempt = 4, speech_attempt_open = 3, speech_attempt_martyr = 3, speech_attempt_you = 3, speech_attempt_hero = 3, speech_attempt_guards = 3, speech_attempt_enemy = 3, speech_attempt_caught = 3, speech_attempt_hunt = 3, speech_attempt_measures = 3, speech_attempt_resolve = 3,
-    question_names = 3, question_supplies = 3, question_hideout = 3, question_why = 3, question_who = 3, hunt = 3,
+    question_resistance = 3, question_hideout = 3, question_why = 3, question_who = 3, hunt = 3,
     speech_soon = 1, speech_open = 1, speech_slogan = 1, speech_ev_deaths = 2, speech_ev_arrests = 2, speech_ev_informers = 1, speech_ev_informer_hurt = 3, speech_ev_taken = 3, speech_ev_escape = 3, speech_ev_posters = 2, speech_ev_theft = 2, speech_ev_defiance = 2, speech_ev_sabotage = 3, speech_ev_heavyhand = 2, speech_ev_drink = 1, speech_ev_kindness = 1, speech_ev_despair = 1, speech_unrest = 3, speech_hunger = 1, speech_order = 2, speech_morale = 1, speech_calm = 1, speech_mood_afraid = 1, speech_mood_restless = 2, speech_mood_content = 1, speech_close = 1,
 }
 LC.AnnounceBaseTier = BASE_TIER -- (read only: the voice lines list, _dev/voice_lines.py)

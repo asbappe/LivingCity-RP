@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 5a07773. Admin-only console messages and log lines are left out.
+Made from version 9506b0fb. Admin-only console messages and log lines are left out.
 
-13704 lines, from 401 files.
+13710 lines, from 401 files.
 
 ## Contents
 
@@ -172,7 +172,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - [acts (server). See sh_livingcity_acts.lua for the list](#acts-server-see-shlivingcityactslua-for-the-list-svlivingcityactslua) (7)
 - [the hunt for whoever tried to kill the Administrator](#the-hunt-for-whoever-tried-to-kill-the-administrator-svlivingcityadminhuntlua) (4)
 - [the plot against the Administrator, a coordinated attack and not a lone wolf](#the-plot-against-the-administrator-a-coordinated-attack-and-not-a-lone-wolf-svlivingcityadminplotlua) (14)
-- [the would-be assassin is hers to question (the owner, 16 November)](#the-would-be-assassin-is-hers-to-question-the-owner-16-november-svlivingcityadminquestioninglua) (13)
+- [the would-be assassin is hers to question (the owner, 16 November)](#the-would-be-assassin-is-hers-to-question-the-owner-16-november-svlivingcityadminquestioninglua) (12)
 - [a lone wolf who tried to kill the Administrator and got away is taken in by the Resistance](#a-lone-wolf-who-tried-to-kill-the-administrator-and-got-away-is-taken-in-by-the-resistance-svlivingcityadminrecruitlua) (2)
 - [the Administrator's security (the owner, 15 November)](#the-administrators-security-the-owner-15-november-svlivingcityadminsecuritylua) (9)
 - [testing tools for admins](#testing-tools-for-admins-svlivingcityadmintoolslua) (94)
@@ -203,7 +203,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - [the City Administrator's office, and idle players (the owner, 1 November)](#the-city-administrators-office-and-idle-players-the-owner-1-november-svlivingcitycityadminlua) (75)
 - [weedkiller against the infestation, and against the Combine (the owner, 2026-11-01)](#weedkiller-against-the-infestation-and-against-the-combine-the-owner-2026-11-01-svlivingcitycleanuplua) (28)
 - [the collapse (sociostability BLACK) and the Administrator's last stand](#the-collapse-sociostability-black-and-the-administrators-last-stand-svlivingcitycollapselua) (99)
-- [the Colonel](#the-colonel-svlivingcitycolonellua) (56)
+- [the Captain (called the Colonel until 29 November; his code, settings and sound folder keep](#the-captain-called-the-colonel-until-29-november-his-code-settings-and-sound-folder-keep-svlivingcitycolonellua) (56)
 - [the Combine's own ground](#the-combines-own-ground-svlivingcitycombinegroundlua) (2)
 - [Half-Life: Alyx-style Combine models](#half-life-alyx-style-combine-models-svlivingcitycombinemodelslua) (5)
 - [conduct (anti-RDM and anti-combat-logging)](#conduct-anti-rdm-and-anti-combat-logging-svlivingcityconductlua) (26)
@@ -268,11 +268,11 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - [help for the outnumbered side](#help-for-the-outnumbered-side-svlivingcityimbalancelua) (24)
 - [the infested, a hidden side (the owner, 13 November playtest: off the F4 menu and every](#the-infested-a-hidden-side-the-owner-13-november-playtest-off-the-f4-menu-and-every-svlivingcityinfestedsidelua) (2)
 - [Citizen Information](#citizen-information-svlivingcityinfodesklua) (36)
-- [sv_livingcity_inform.lua](#svlivingcityinformlua-svlivingcityinformlua) (14)
+- [sv_livingcity_inform.lua](#svlivingcityinformlua-svlivingcityinformlua) (20)
 - [the Resistance Insider (a Civil Protection unit secretly with the Resistance)](#the-resistance-insider-a-civil-protection-unit-secretly-with-the-resistance-svlivingcityinsiderlua) (67)
 - [Civil Intake (becoming somebody)](#civil-intake-becoming-somebody-svlivingcityintakelua) (82)
 - [the arrival search (the owner, 10 November)](#the-arrival-search-the-owner-10-november-svlivingcityintaketutorlua) (30)
-- [a deeper interrogation (the owner, 10 November: "I LOVE the](#a-deeper-interrogation-the-owner-10-november-i-love-the-svlivingcityinterrogationlua) (57)
+- [a deeper interrogation (the owner, 10 November: "I LOVE the](#a-deeper-interrogation-the-owner-10-november-i-love-the-svlivingcityinterrogationlua) (60)
 - [job boards in the world (the owner, 13 November: "we haven't ironed out how jobs boards](#job-boards-in-the-world-the-owner-13-november-we-havent-ironed-out-how-jobs-boards-svlivingcityjobboardslua) (1)
 - [work you actually do](#work-you-actually-do-svlivingcityjobgameslua) (118)
 - [the unit's kick](#the-units-kick-svlivingcitykicklua) (23)
@@ -369,7 +369,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - [places to keep things](#places-to-keep-things-svlivingcitystoragelua) (46)
 - [story chains](#story-chains-svlivingcitystorieslua) (354)
 - [strange dreams (Happy and Neutral dreams you play)](#strange-dreams-happy-and-neutral-dreams-you-play-svlivingcitystrangedreamslua) (83)
-- [ten more strange dreams (dreams you play)](#ten-more-strange-dreams-dreams-you-play-svlivingcitystrangedreams2lua) (331)
+- [ten more strange dreams (dreams you play)](#ten-more-strange-dreams-dreams-you-play-svlivingcitystrangedreams2lua) (329)
 - [ten more strange dreams, nonsense on purpose](#ten-more-strange-dreams-nonsense-on-purpose-svlivingcitystrangedreams3lua) (235)
 - [crime between citizens (the owner, 10 November: "citizen](#crime-between-citizens-the-owner-10-november-citizen-svlivingcitystreetcrimelua) (51)
 - [sv_livingcity_streetlife.lua](#svlivingcitystreetlifelua-svlivingcitystreetlifelua) (13)
@@ -1194,7 +1194,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - "Lost, hungry or thirsty? Chat with a citizen: they may point you the way, and one who likes you will walk you there."  (text, line 152)
 - "Questions about the rules? The Citizen Information clerk answers them (the official version), and marks the way to Civil Intake, Housing, Labor, the Commissary and the dispenser. Your orientation pamphlet (in your pockets) says the same."  (text, line 153)
 - "Realistic survival: you can catch a cold in the rain, a stomach bug from raw meat or dirty water, and a fever from a cold left alone (no running, no fists, and at midday it knocks you down into a fever dream that breaks it). Union medicine from the Commissary cures a cold or a fever."  (text, line 154)
-- "The Resistance: an old fighter they call the Colonel keeps watch at the camp. He knows what's coming before the radio does."  (text, line 155)
+- "The Resistance: an old fighter they call the Captain keeps watch at the camp. He knows what's coming before the radio does."  (text, line 155)
 - "After the City Administrator gives an address, Colonel Cubbage answers her a few minutes later from the Resistance's camp, point by point. Stand near him, or tune a radio to Freq 7, to hear it."  (text, line 156)
 - "While she gives her address the Resistance's board offers its Fighters and up Kill the Administrator (with a leader playing, the leader orders it instead: F2 > Resistance, 300 credits each from the Resistance's fund or the leader's own). Hold either, and our fighters open fire when you do. The fund grows when convoys are raided and people are freed. Someone who tries it alone and gets away is taken in by the Resistance."  (text, line 157)
 - "Some of the city's posters hint at a dream: tonight's, or one the city had lately. Read them closely (E) and guess."  (text, line 158)
@@ -2190,7 +2190,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): on screen
 
-- "The Colonel"  (drawn on screen, line 127)
+- "The Captain"  (drawn on screen, line 123)
 
 ## cl_livingcity_context.lua (cl_livingcity_context.lua)
 
@@ -6021,30 +6021,29 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): Her questions. A member of the Resistance (or anyone hunted or dressed as one):
 
-- "Who sent you?"  (text, line 65)
-- "Who armed you?"  (text, line 66)
-- "Where do they meet?"  (text, line 67)
+- "Are you a member of the Resistance? A rebel? One of those traitors?"  (text, line 65)
+- "Where do they meet?"  (text, line 66)
 
 > Note for you (not shown in game): Anyone else has nothing to give, and is asked why:
 
-- "You tried to kill me. Why?"  (text, line 71)
-- "Who put you up to it?"  (text, line 72)
+- "You tried to kill me. WHY?!"  (text, line 70)
+- "Who put you up to it? And where are they?!"  (text, line 71)
 
 > Note for you (not shown in game): part of: her
 
-- "The City Administrator"  (text, line 211)
-- "City Administrator"  (text, line 212)
+- "The City Administrator"  (text, line 210)
+- "City Administrator"  (text, line 211)
 
 > Note for you (not shown in game): part of: over
 
-- "the prisoner is gone"  (text, line 488)
+- "the prisoner is gone"  (text, line 487)
 
 > Note for you (not shown in game): part of: build
 
-- "Question the would-be assassin"  (title, line 496)
-- "They tried to kill you and they're in the cells; question them yourself."  (description, line 497)
-- "Go to their cell (marked)"  (text, line 499)
-- "Ask your questions"  (text, line 502)
+- "Question the would-be assassin"  (title, line 495)
+- "They tried to kill you and they're in the cells; question them yourself."  (description, line 496)
+- "Go to their cell (marked)"  (text, line 498)
+- "Ask your questions"  (text, line 501)
 
 ## a lone wolf who tried to kill the Administrator and got away is taken in by the Resistance (sv_livingcity_adminrecruit.lua)
 
@@ -6764,11 +6763,11 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - "You fired on MY soldiers? Manhacks! Deal with this traitor."  (text, line 68)
 - "The Administrator"  (text, line 69)
 - "A traitor wants to be a rebel? Then be one. Forever."  (text, line 69)
-- "Sector overrun. Hostiles beyond containment. Requesting immediate air support."  (text, line 70)
+- "Sector overrun. Ground unit containment failure. Requesting immediate air support."  (text, line 70)
 - "The Administrator"  (text, line 71)
-- "Did you think I would abandon you? Behold my wings!"  (text, line 71)
+- "Did you think I would abandon you? Behold our heroes of the sky!"  (text, line 71)
 - "The Administrator"  (text, line 72)
-- "The line held! Every one of you is a hero of my city."  (text, line 72)
+- "The line held! Every one of you is a hero of our city."  (text, line 72)
 - "Free City Seventeen!"  (text, line 76)
 - "Down with the Combine!"  (text, line 76)
 - "Charge! Charge!"  (text, line 76)
@@ -8330,87 +8329,87 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 - "[Collapse] {why}"  (chat message, line 1925)
 
-## the Colonel (sv_livingcity_colonel.lua)
+## the Captain (called the Colonel until 29 November; his code, settings and sound folder keep (sv_livingcity_colonel.lua)
 
 `gamemodes/livingcity/gamemode/modules/server/sv_livingcity_colonel.lua`
 
-- "Another one. Sit, if you like. Nobody else does."  (text, line 84)
-- "You came back. Most don't."  (text, line 85)
-- "The quartermaster won't look at me, you know. Hasn't for years. Sit."  (text, line 86)
-- "You've worked it out by now, haven't you. Nobody else can see me. I didn't get out of the first camp. None of us did, not really. But you keep coming, so I keep telling you what I know."  (text, line 87)
-- "Our wounded are in a bad way. Three of the Union's medicines would see them through."  (text, line 88)
-- "That'll keep them breathing. Good. You think of others. That's rarer than courage."  (text, line 89)
-- "They took my brother's tags when they took him. They keep things like that on their own ground. I'd like them back."  (text, line 90)
-- "His. His name, scratched in by hand. Here. He'd want you to have this. It never missed for him."  (text, line 91)
-- "One more thing. The unit who lit the first camp. Designation %s. Still walking around."  (text, line 92)
-- "There's a unit I'd like to see in the ground. When he's back on the streets, I'll tell you his number."  (text, line 93)
-- "Is it done? ...It is. I can feel it. Thank you. I don't think I'll need anything else."  (text, line 94)
-- "They're coming into our ground. Now. Clear what you can carry and go."  (text, line 95)
-- "They're walking one of ours to the cells. Right now. You can still get to them."  (text, line 96)
-- "Supply drop coming in. Guarded, but not well. Go."  (text, line 97)
-- "That one. They're with us, they just don't know it yet. Ask them to keep watch."  (text, line 98)
-- "Quiet. Too quiet. Rest while you can."  (text, line 99)
-- "Clean. Nobody saw you, nobody followed you home. That's how it's done."  (text, line 100)
-- "You got it done, and half the city knows your face. Next time, slower."  (text, line 101)
-- "We lost that one. Learn why before you try again."  (text, line 102)
-- "Nothing to report? Then go and do something worth reporting."  (text, line 103)
-- "That's not what I need."  (text, line 104)
-- "Happening? I'm old. Old men look how they look. Ask me something useful."  (text, line 105)
-- "You're tired, and the light's bad in here. That's all it is. Don't stare, it's rude."  (text, line 106)
-- "You've seen the others don't answer me. I saw it too, a long time ago. I stopped asking why. Leave it alone a while longer."  (text, line 107)
-- "All right. You've earned it. I didn't get out of the first camp. They burned it with us inside, my brother and me both. Nobody here can see me but the ones who keep coming back. I don't know what that makes me. I know I'm still here, and I know you can hear me. That'll have to do for the pair of us."  (text, line 108)
-- "When the streets run red fast enough, a dozen dead in a few minutes, something comes down out of the sky. Something with wings."  (text, line 109)
-- "Do the morning drill, five of you or more, and do it perfectly. Not one mistake. Then look up."  (text, line 110)
-- "Kill the city's lights and keep them dead for a quarter of an hour. Somebody starts a party in the dark, and nobody can stop it."  (text, line 111)
-- "Six people dancing in a ring, in this city. Imagine it. They say the whole city joins in."  (text, line 112)
-- "Set fifteen fires burning at once. Then watch what the city does."  (text, line 113)
-- "The master core, the big one from their nexus. Get it to our scientist and let him crack it open. All their screens change."  (text, line 114)
-- "When the dead pile up faster than they can be carried off, or the infested hold half the city, the bones get restless."  (text, line 115)
-- "Let the weeds take the streets, every crack full, and leave them be. The city starts to dance."  (text, line 116)
-- "There's a priest who'd swallow anything holy. Feed him the master core and pray for rain. A lot of rain."  (text, line 117)
-- "Keep the city red for three quarters of an hour straight. The crowd starts wanting a show."  (text, line 118)
-- "Nothing you haven't heard from me already."  (text, line 119)
+- "Another one. Sit, if you like. Nobody else does."  (text, line 85)
+- "You came back. Most don't."  (text, line 86)
+- "The quartermaster won't look at me, you know. Hasn't for years. Sit."  (text, line 87)
+- "You've worked it out by now, haven't you. Nobody else can see me. I didn't get out of the first camp. None of us did, not really. But you keep coming, so I keep telling you what I know."  (text, line 88)
+- "Our wounded are in a bad way. Three of the Union's medicines would see them through."  (text, line 89)
+- "That'll keep them breathing. Good. You think of others. That's rarer than courage."  (text, line 90)
+- "They took my brother's tags when they took him. They keep things like that on their own ground. I'd like them back."  (text, line 91)
+- "His. His name, scratched in by hand. Here. He'd want you to have this. It never missed for him."  (text, line 92)
+- "One more thing. The unit who lit the first camp. Designation %s. Still walking around."  (text, line 93)
+- "There's a unit I'd like to see in the ground. When he's back on the streets, I'll tell you his number."  (text, line 94)
+- "Is it done? ...It is. I can feel it. Thank you. I don't think I'll need anything else."  (text, line 95)
+- "They're coming into our ground. Now. Clear what you can carry and go."  (text, line 96)
+- "They're walking one of ours to the cells. Right now. You can still get to them."  (text, line 97)
+- "Supply drop coming in. Guarded, but not well. Go."  (text, line 98)
+- "That one. They're with us, they just don't know it yet. Ask them to keep watch."  (text, line 99)
+- "Quiet. Too quiet. Rest while you can."  (text, line 100)
+- "Clean. Nobody saw you, nobody followed you home. That's how it's done."  (text, line 101)
+- "You got it done, and half the city knows your face. Next time, slower."  (text, line 102)
+- "We lost that one. Learn why before you try again."  (text, line 103)
+- "Nothing to report? Then go and do something worth reporting."  (text, line 104)
+- "That's not what I need."  (text, line 105)
+- "Happening? I'm old. Old men look how they look. Ask me something useful."  (text, line 106)
+- "You're tired, and the light's bad in here. That's all it is. Don't stare, it's rude."  (text, line 107)
+- "You've seen the others don't answer me. I saw it too, a long time ago. I stopped asking why. Leave it alone a while longer."  (text, line 108)
+- "All right. You've earned it. I didn't get out of the first camp. They burned it with us inside, my brother and me both. Nobody here can see me but the ones who keep coming back. I don't know what that makes me. I know I'm still here, and I know you can hear me. That'll have to do for the pair of us."  (text, line 109)
+- "When the streets run red fast enough, a dozen dead in a few minutes, something comes down out of the sky. Something with wings."  (text, line 110)
+- "Do the morning drill, five of you or more, and do it perfectly. Not one mistake. Then look up."  (text, line 111)
+- "Kill the city's lights and keep them dead for a quarter of an hour. Somebody starts a party in the dark, and nobody can stop it."  (text, line 112)
+- "Six people dancing in a ring, in this city. Imagine it. They say the whole city joins in."  (text, line 113)
+- "Set fifteen fires burning at once. Then watch what the city does."  (text, line 114)
+- "The master core, the big one from their nexus. Get it to our scientist and let him crack it open. All their screens change."  (text, line 115)
+- "When the dead pile up faster than they can be carried off, or the infested hold half the city, the bones get restless."  (text, line 116)
+- "Let the weeds take the streets, every crack full, and leave them be. The city starts to dance."  (text, line 117)
+- "There's a priest who'd swallow anything holy. Feed him the master core and pray for rain. A lot of rain."  (text, line 118)
+- "Keep the city red for three quarters of an hour straight. The crowd starts wanting a show."  (text, line 119)
+- "Nothing you haven't heard from me already."  (text, line 120)
 
 > Note for you (not shown in game): in place of his greeting while the Resistance's fund has been under 50 credits for ten minutes (sv_livingcity_fundplea.lua)
 
-- "The fund is empty. Our fighters are going out with crowbars. Give what you can at the screen in the camp."  (text, line 121)
-- "I can't arm anyone on promises. If you have credits, the fund needs them."  (text, line 122)
-- "There's nothing left for rounds. Not a credit. Whatever you can spare, put it in at the screen."  (text, line 123)
-- "Another fighter just went out with nothing but a crowbar. Every credit at that screen helps."  (text, line 124)
+- "The fund is empty. Our fighters are going out with crowbars. Give what you can at the screen in the camp."  (text, line 122)
+- "I can't arm anyone on promises. If you have credits, the fund needs them."  (text, line 123)
+- "There's nothing left for rounds. Not a credit. Whatever you can spare, put it in at the screen."  (text, line 124)
+- "Another fighter just went out with nothing but a crowbar. Every credit at that screen helps."  (text, line 125)
 
 > Note for you (not shown in game): an NPC dying
 
-- "Somewhere at the camp, an old man lets out a breath he's been holding for years."  (chat message, line 307)
+- "Somewhere at the camp, an old man lets out a breath he's been holding for years."  (chat message, line 308)
 
 > Note for you (not shown in game): part of: menu
 
-- "What's the word?"  (text, line 347)
-- "Give him something from your pockets"  (text, line 347)
-- "Debrief me"  (text, line 348)
-- "Heard anything strange?"  (text, line 349)
-- "What's happening to you?"  (text, line 350)
-- "The Colonel"  (title, line 351)
-- "A grey-haired fighter in an old coat, standing by the quartermaster. Nobody else looks at him."  (text, line 352)
+- "What's the word?"  (text, line 348)
+- "Give him something from your pockets"  (text, line 348)
+- "Debrief me"  (text, line 349)
+- "Heard anything strange?"  (text, line 350)
+- "What's happening to you?"  (text, line 351)
+- "The Captain"  (title, line 352)
+- "A grey-haired fighter in an old coat, standing by the quartermaster. Nobody else looks at him."  (text, line 353)
 
 > Note for you (not shown in game): anyone else near sees someone talking to nobody
 
-- "* {or} is talking quietly to an empty corner."  (chat message, line 382)
+- "* {or} is talking quietly to an empty corner."  (chat message, line 383)
 
 > Note for you (not shown in game): Live intel: the first of these that's true right now, marked.
 
-- "Where they're sweeping"  (text, line 400)
-- "The prisoner march"  (text, line 403)
+- "Where they're sweeping"  (text, line 401)
+- "The prisoner march"  (text, line 404)
 
 > Note for you (not shown in game): part of: colonel intel
 
-- "The supply drop"  (text, line 406)
+- "The supply drop"  (text, line 407)
 
 > Note for you (not shown in game): part of: colonel
 
-- "the Colonel's wounded"  (text, line 438)
-- "the Colonel's brother"  (text, line 440)
-- "the first camp, avenged"  (text, line 444)
-- "a clean job, debriefed"  (text, line 457)
+- "the Captain's wounded"  (text, line 439)
+- "the Captain's brother"  (text, line 441)
+- "the first camp, avenged"  (text, line 445)
+- "a clean job, debriefed"  (text, line 458)
 
 ## the Combine's own ground (sv_livingcity_combineground.lua)
 
@@ -13153,41 +13152,47 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: inform options
 
-- "(finish your job first)"  (text, line 171)
+- "(finish your job first)"  (text, line 216)
 
 > Note for you (not shown in game): Report it. Returns ok, and what's said to them when it isn't.
 
-- "Get closer to the unit."  (text, line 205)
-- "Finish the job you're on first."  (text, line 208)
+- "Get closer to the unit."  (text, line 250)
+- "Finish the job you're on first."  (text, line 253)
 
-> Note for you (not shown in game): part of: start assassin
+> Note for you (not shown in game): Each kind of lead: its job's title, what is said on the radio, what it pays, and whether the one sought is still free.
 
-- "Lead Civil Protection to the traitor"  (title, line 305)
-- "Lead them to the traitor"  (text, line 306)
-- "Finish the job you're on first."  (text, line 309)
+- "Lead Civil Protection to the traitor"  (title, line 347)
+- "Lead them to the traitor"  (text, line 347)
+- "the assassin"  (text, line 347)
+- "informing on the assassin"  (text, line 348)
+- "led Civil Protection to the would-be assassin"  (text, line 348)
+- "Lead Civil Protection to the escapee"  (title, line 350)
+- "Lead them to the escapee"  (text, line 350)
+- "an escapee"  (text, line 350)
+- "informing on an escapee"  (text, line 351)
+- "led Civil Protection to an escapee"  (text, line 351)
+
+> Note for you (not shown in game): part of: start lead
+
+- "Finish the job you're on first."  (text, line 367)
 
 > Note for you (not shown in game): he radios it in (the Civil Protection net: a unit player hears who to follow) and comes along
 
-- "Citizen {Nick} has eyes on the assassin. {or}"  (text, line 318)
+- "Citizen {Nick} has eyes on {who}. {or}"  (text, line 376)
 
 > Note for you (not shown in game): part of: label
 
-- "I know where the assassin is (%d credits, %d standing)"  (message, line 326)
-
-> Note for you (not shown in game): It's over: done (paid, and the units go for them), or failed (out of time or given up: a wasted report).
-
-- "informing on the assassin"  (text, line 338)
-- "informing on the assassin"  (text, line 339)
+- "I know where the assassin is (%d credits, %d standing)"  (message, line 385)
+- "I know where an escapee is (%d credits, %d standing)"  (message, line 392)
 
 > Note for you (not shown in game): part of: finished
 
-- "Contact with the assassin. All units, move in."  (text, line 343)
-- "led Civil Protection to the would-be assassin"  (text, line 347)
-- "a wasted report"  (text, line 352)
+- "Contact with {or}. All units, move in."  (text, line 410)
+- "a wasted report"  (text, line 419)
 
 > Note for you (not shown in game): part of: informunit
 
-- "There's nothing you could tell them."  (text, line 468)
+- "There's nothing you could tell them."  (text, line 539)
 
 ## the Resistance Insider (a Civil Protection unit secretly with the Resistance) (sv_livingcity_insider.lua)
 
@@ -13604,119 +13609,122 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - ""It wasn't like that. I was set upon.""  (text, line 96)
 - ""Nobody. It was just me.""  (text, line 98)
 
-> Note for you (not shown in game): part of: interrogation intel
+> Note for you (not shown in game): the Administrator's own question, "Are you a member of the Resistance?" (sv_livingcity_adminquestioning.lua)
 
-- ""I don't know anything about that. I swear.""  (text, line 101)
+- ""Yes. And I'd do it again.""  (text, line 101)
+- ""No. I'm nobody, I swear it.""  (text, line 101)
+- ""No. Never.""  (text, line 102)
+- ""I don't know anything about that. I swear.""  (text, line 106)
 
 > Note for you (not shown in game): one of the Resistance who has been to the live headquarters names it (sv_livingcity_hq.lua)
 
-- ""They meet %s.""  (message, line 104)
-- ""There's no place. We move around.""  (text, line 110)
+- ""They meet %s.""  (message, line 109)
+- ""There's no place. We move around.""  (text, line 115)
 
 > Note for you (not shown in game): part of: interrogation intel
 
-- ""They meet %s.""  (message, line 112)
-- ""The supplies come through %s.""  (message, line 112)
-- ""Under the old canal bridge.""  (text, line 117)
-- ""A man at the train station.""  (text, line 117)
-- ""They meet %s.""  (message, line 119)
-- ""The supplies come through %s.""  (message, line 119)
+- ""They meet %s.""  (message, line 117)
+- ""The supplies come through %s.""  (message, line 117)
+- ""Under the old canal bridge.""  (text, line 122)
+- ""A man at the train station.""  (text, line 122)
+- ""They meet %s.""  (message, line 124)
+- ""The supplies come through %s.""  (message, line 124)
 
 > Note for you (not shown in game): names
 
-- ""I don't know any names. I'm nobody.""  (text, line 123)
-- ""Everyone I knew is dead or gone.""  (text, line 128)
+- ""I don't know any names. I'm nobody.""  (text, line 128)
+- ""Everyone I knew is dead or gone.""  (text, line 133)
 
 > Note for you (not shown in game): part of: interrogation intel
 
-- ""{who}. That's all I know.""  (text, line 130)
-- ""{them}. That's all I know.""  (text, line 137)
-- ""{FAKE_FIRST} {FAKE_LAST}. That's all I know.""  (text, line 138)
+- ""{who}. That's all I know.""  (text, line 135)
+- ""{them}. That's all I know.""  (text, line 142)
+- ""{FAKE_FIRST} {FAKE_LAST}. That's all I know.""  (text, line 143)
 
 > Note for you (not shown in game): part of: ask
 
-- "[Interrogation] "{text}""  (chat message, line 176)
-- "a Civil Protection unit"  (text, line 180)
+- "[Interrogation] "{text}""  (chat message, line 181)
+- "a Civil Protection unit"  (text, line 185)
 
 > Note for you (not shown in game): What they said reaches the Combine: the unit asking (a player), or every unit (one of the city's).
 
-- "[Interrogation] {Name}: {words}"  (chat message, line 189)
+- "[Interrogation] {Name}: {words}"  (chat message, line 194)
 
 > Note for you (not shown in game): part of: deliver
 
-- "[CP net] A prisoner talked under interrogation: {words}"  (chat message, line 198)
+- "[CP net] A prisoner talked under interrogation: {words}"  (chat message, line 203)
 
 > Note for you (not shown in game): part of: talked
 
-- "cooperated under interrogation"  (text, line 210)
-- "talked in custody. Don't trust them."  (text, line 213)
+- "cooperated under interrogation"  (text, line 215)
+- "talked in custody. Don't trust them."  (text, line 218)
 
 > Note for you (not shown in game): part of: finish
 
-- "fed the interrogator false leads"  (text, line 220)
-- "fed the Combine false leads in custody."  (text, line 221)
-- "said nothing under interrogation"  (text, line 224)
-- "[Interrogation] You're done with {Name}."  (chat message, line 228)
+- "fed the interrogator false leads"  (text, line 225)
+- "fed the Combine false leads in custody."  (text, line 226)
+- "said nothing under interrogation"  (text, line 229)
+- "[Interrogation] You're done with {Name}."  (chat message, line 233)
 
 > Note for you (not shown in game): (her stunstick: with one resolve left a lie can't be held either, sv_livingcity_adminquestioning.lua)
 
-- "[Interrogation] You can't take any more. It comes out of you."  (chat message, line 243)
+- "[Interrogation] You can't take any more. It comes out of you."  (chat message, line 248)
 
 > Note for you (not shown in game): part of: interrogation answer
 
-- "[Interrogation] You say nothing. The baton comes down."  (chat message, line 250)
-- "[Interrogation] {Name} says nothing."  (chat message, line 251)
-- "[Interrogation] {words} ... "Liar." {it} doesn't believe you. Two more minutes in the cell."  (chat message, line 260)
-- "[Interrogation] You tell {it} {words} {it} writes it down."  (chat message, line 264)
-- "[Interrogation] A deal: the truth, for %s off your sentence."  (message, line 276)
-- "cooperated under interrogation"  (text, line 280)
-- "[Interrogation] You tell {it} the truth: {words}"  (chat message, line 282)
+- "[Interrogation] You say nothing. The baton comes down."  (chat message, line 255)
+- "[Interrogation] {Name} says nothing."  (chat message, line 256)
+- "[Interrogation] {words} ... "Liar." {it} doesn't believe you. Two more minutes in the cell."  (chat message, line 265)
+- "[Interrogation] You tell {it} {words} {it} writes it down."  (chat message, line 269)
+- "[Interrogation] A deal: the truth, for %s off your sentence."  (message, line 281)
+- "cooperated under interrogation"  (text, line 285)
+- "[Interrogation] You tell {it} the truth: {words}"  (chat message, line 287)
 
 > Note for you (not shown in game): one of the city's (or the Administrator, whoever plays her): all three asked, it's over
 
-- "[Interrogation] "That will be all." {or} leaves."  (text, line 290)
+- "[Interrogation] "That will be all." {or} leaves."  (text, line 295)
 
 > Note for you (not shown in game): (it.led: led by a player and nobody else, e.g. the Administrator; when they leave the server it's over)
 
-- "[Interrogation] {or} walks away."  (text, line 299)
+- "[Interrogation] {or} walks away."  (text, line 304)
 
 > Note for you (not shown in game): a unit asking in person: he has to stay with them
 
-- "[Interrogation] You walked away from {Name}."  (chat message, line 303)
-- "[Interrogation] {or} walks away."  (text, line 304)
+- "[Interrogation] You walked away from {Name}."  (chat message, line 308)
+- "[Interrogation] {or} walks away."  (text, line 309)
 
 > Note for you (not shown in game): part of: interrogation step
 
-- "[Interrogation] "That will be all." {or} leaves."  (text, line 316)
+- "[Interrogation] "That will be all." {or} leaves."  (text, line 321)
 
 > Note for you (not shown in game): A Civil Protection player asking
 
-- "Civil Protection only."  (text, line 326)
-- "Look at someone in a cell."  (text, line 327)
-- "Get closer to them."  (text, line 328)
+- "Civil Protection only."  (text, line 331)
+- "Look at someone in a cell."  (text, line 332)
+- "Get closer to them."  (text, line 333)
 
 > Note for you (not shown in game): (whoever tried to kill the Administrator is hers to question: she begins it here too, and nobody else does)
 
-- "Someone else is questioning them."  (text, line 332)
-- "Someone else is questioning them."  (text, line 335)
+- "Someone else is questioning them."  (text, line 337)
+- "Someone else is questioning them."  (text, line 340)
 
 > Note for you (not shown in game): part of: start player interrogation
 
-- "[Interrogation] {cp} steps into your cell. "You will answer my questions.""  (chat message, line 350)
+- "[Interrogation] {cp} steps into your cell. "You will answer my questions.""  (chat message, line 355)
 
 > Note for you (not shown in game): (a prison guard questioning a prisoner who isn't a player: sv_livingcity_prisonguard.lua)
 
-- "[Interrogation] Wait for an answer."  (chat message, line 362)
+- "[Interrogation] Wait for an answer."  (chat message, line 367)
 
 > Note for you (not shown in game): part of: player interrogation do
 
-- "[Interrogation] Any more and you'll kill them."  (chat message, line 366)
-- "[Interrogation] The baton comes down."  (chat message, line 369)
-- "[Interrogation] {cp} leaves your cell."  (text, line 372)
+- "[Interrogation] Any more and you'll kill them."  (chat message, line 371)
+- "[Interrogation] The baton comes down."  (chat message, line 374)
+- "[Interrogation] {cp} leaves your cell."  (text, line 377)
 
 > Note for you (not shown in game): the game answering something done in a window (lc_intr_cp_do)
 
-- "[Interrogation] {why}"  (chat message, line 391)
+- "[Interrogation] {why}"  (chat message, line 396)
 
 ## job boards in the world (the owner, 13 November: "we haven't ironed out how jobs boards (sv_livingcity_jobboards.lua)
 
@@ -14811,9 +14819,9 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): Small talk (the owner, 12 November: "extremely random and casual"): two of the city's people chatting, and the diners in the Careless Talk dream (LC.SpySmallTalk)
 
-- "My shoes squeak now. Both of them. Since Tuesday."  (text, line 116)
+- "My shoes squeak now. Both of em. I can blame the traitors, eh?"  (text, line 116)
 - "Small talk"  (text, line 116)
-- "[casual, mildly annoyed] My shoes squeak now. Both of them. [pause] Since Tuesday."  (text, line 116)
+- "[casual, mildly annoyed] My shoes squeak now. Both of em. [pause] [sarcastic] I can blame the traitors, eh?"  (text, line 116)
 - "I had the strangest dream about soup last night."  (text, line 117)
 - "Small talk"  (text, line 117)
 - "[casual, puzzled] I had the strangest dream about soup last night."  (text, line 117)
@@ -14823,27 +14831,27 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - "The water tastes different this week. Not worse. Just different."  (text, line 119)
 - "Small talk"  (text, line 119)
 - "[casual, thoughtful] The water tastes different this week. [pause] Not worse. Just different."  (text, line 119)
-- "My neighbor hums through the wall. Same three notes, every night."  (text, line 120)
+- "My neighbor hums through the wall. Same three notes, all night every night."  (text, line 120)
 - "Small talk"  (text, line 120)
-- "[casual, tired] My neighbor hums through the wall. Same three notes, every night."  (text, line 120)
-- "I counted the tiles in my hallway. Two hundred and twelve."  (text, line 121)
+- "[casual, tired] My neighbor hums through the wall. Same three notes, all night every night."  (text, line 120)
+- "I counted the tiles in the hallway. Two hundred and twelve."  (text, line 121)
 - "Small talk"  (text, line 121)
-- "[casual, oddly proud] I counted the tiles in my hallway. Two hundred and twelve."  (text, line 121)
+- "[casual, oddly proud] I counted the tiles in the hallway. Two hundred and twelve."  (text, line 121)
 - "Looks like rain again. It always looks like rain."  (text, line 122)
 - "Small talk"  (text, line 122)
 - "[casual, resigned] Looks like rain again. [pause] It always looks like rain."  (text, line 122)
 - "If you ever find bread with a crust that crunches, tell me."  (text, line 123)
 - "Small talk"  (text, line 123)
 - "[casual, wistful] If you ever find bread with a crust that crunches, tell me."  (text, line 123)
-- "Lift's broken again. Eight floors. My knees hate me."  (text, line 124)
+- "Lift's broken again. My knees hate me AND the eight flights of stairs."  (text, line 124)
 - "Small talk"  (text, line 124)
-- "[casual, grumbling] Lift's broken again. Eight floors. My knees hate me."  (text, line 124)
+- "[casual, grumbling] Lift's broken again. My knees hate me AND the eight flights of stairs."  (text, line 124)
 - "I can't get that tune from the speakers out of my head."  (text, line 125)
 - "Small talk"  (text, line 125)
 - "[casual, half laughing] I can't get that tune from the speakers out of my head."  (text, line 125)
-- "I lost a button off my coat. I keep looking down for it."  (text, line 126)
+- "I lost a button off my coat. I think my bunkmate stole it."  (text, line 126)
 - "Small talk"  (text, line 126)
-- "[casual, absent-minded] I lost a button off my coat. I keep looking down for it."  (text, line 126)
+- "[casual, absent-minded] I lost a button off my coat. I think my bunkmate stole it."  (text, line 126)
 - "Did you ever have a cat? I think I had a cat once."  (text, line 127)
 - "Small talk"  (text, line 127)
 - "[casual, dreamy] Did you ever have a cat? [pause] I think I had a cat once."  (text, line 127)
@@ -20286,7 +20294,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - "What do you need?"  (text, line 26)
 - "Is that a Combine chip? Don't wave it about. Take it to the lab, the doc will decode it."  (text, line 27)
 - "I don't know you. But if you've brought something for the fight, I'll take it."  (text, line 28)
-- "Hurt? I can patch you up."  (text, line 29)
+- "You hurt? I can patch you up."  (text, line 29)
 - "You look fine to me. Come back when you're bleeding."  (text, line 30)
 - "I hate to charge, but these don't grow on trees."  (text, line 31)
 - "You don't have the credits, friend. Sorry."  (text, line 32)
@@ -21876,7 +21884,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 > Note for you (not shown in game): busy
 
 - "The loudspeaker is ours"  (on-screen notice, line 136)
-- "When the Colonel next answers her, he'll be heard from here too."  (on-screen notice, line 136)
+- "When Cubbage next answers her, he'll be heard from here too."  (on-screen notice, line 136)
 
 > Note for you (not shown in game): part of: use utility box
 
@@ -21900,49 +21908,49 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 > Note for you (not shown in game): Her speech with nobody playing her, stitched from short pieces (the owner, 13 November: "lines for the speeches that can be dynamically stitched together regarding how the past few days went, any big events"). Each piece is a recording of hers, speech_<id>1.wav (in her usual tone; a stern take, speech_<id>_stern1.wav, is used when the city is tense). part: open, event (the chronicle), state (the state of the city), mood (the minds), close. when: what brings it up (for VOICE_SCRIPTS.md).
 
 - "the opening"  (text, line 57)
-- "Citizens. Thank you for coming to hear me. Let us talk about the days behind us."  (text, line 58)
+- "Citizens, welcome and thank you for coming. Let us talk about what we have experienced over the previous days, and how we can grow together through these shared experiences."  (text, line 58)
 - "people were killed lately"  (text, line 59)
-- "Blood has been spilled in our streets. Every life lost to violence is stolen from all of us. Violence solves nothing. It only invites more."  (text, line 60)
+- "As we are all aware, blood has been spilled on our streets. Every life lost to this pointless violence is a life stolen not only from the victim, but from us all. Violence solves nothing and only begets more violence. Take that as advice and a "warning". This is why it is SO important to work with your trusted Civil Protection officers by not only complying and being respectful, but also to inform of any suspicious activity. And as if that wasn't enough, any information that results in justice being served, will result in a credit stipend."  (text, line 60)
 - "people were taken to the cells"  (text, line 61)
-- "Civil Protection has been busy. No one taken to the cells was taken at random. They chose disorder, and disorder has a price."  (text, line 62)
+- "Civil Protection has been busy lately. Rest assured, every single person taken to the cells was taken for your protection and the well-being of us all. They chose disorder and harm, and will pay the appropriate price."  (text, line 62)
 - "citizens informed (she knows who)"  (text, line 63)
-- "To those of you who came forward and told us what you saw: thank you. You know who you are, and so do I. Your loyalty will not be forgotten."  (text, line 64)
+- "To those of you who came forward and told us what you saw: thank you. You know who you are, and so do I. Your secret is safe with us, your loyalty will not be forgotten. And to everyone else, keep in mind that loyalty is its own reward, but a few extra credits never hurt!"  (text, line 64)
 - "the Resistance hurt an informer"  (text, line 65)
-- "Some of you were hurt for helping the city, beaten in the dark by cowards who call themselves liberators. Look at what they do to their own neighbours, and ask who your friends really are."  (text, line 66)
+- "I have been informed that some of you were hurt for helping the city. Beaten in the dark by cowards who call themselves liberators. Look at what they do to their own neighbours, and ask who your friends really are. I promise our protectors and myself will avenge you and every innocent citizen those cowards dare to lay a finger on. Traitors BEWARE!"  (text, line 66)
 - "the Resistance took someone (the cage, the chair, an execution)"  (text, line 67)
-- "Citizens have been taken, dragged off by the so-called Resistance and questioned like animals. That is the freedom they offer you: a cage, and a chair."  (text, line 68)
+- "Fellow citizens have been taken; kidnapped by the so-called "Resistance", who have beaten and caged innocents like rabid animals. THAT is the freedom they offer you: a cage and a closed fist. Please inform a Civil Protection unit if you happen to know something, no questions asked. The sooner we find them, the sooner we can save them."  (text, line 68)
 - "someone escaped"  (text, line 69)
-- "Some who were held have run from where they belong. They will be found. And whoever hides them will stand beside them when they are."  (text, line 70)
+- "This may be an uncomfortable topic, but I believe in transparency and honesty. Some who were incarcerated for endangering you and your neighbours, have escaped. Please do not panic, and rest assured: They will be found. And anyone who defends or hides such dregs of society are no better, and will be dealt with accordingly for endangering all our lives. If you have any information relating to their current whereabouts, please inform Civil Protection immediately. Honesty and integrity come with rewards beyond the metaphorical."  (text, line 70)
 - "the city's posters were defaced"  (text, line 71)
-- "Someone has been defacing the city's notices. A poster costs the Union very little. Replacing it will cost you your rations."  (text, line 72)
+- "A traitor has recently defaced the city's notices. Imagine if that traitor instead put their efforts and energies towards helping their neighbours, their city, or even themselves? It is sad to watch some people fall into derangement and destruction rather than caring and helping their fellow citizens. If you see any of this unfortunate activity, please report it to Civil Protection straight away, and help all of us work together to make our city a better place."  (text, line 72)
 - "there was stealing"  (text, line 73)
-- "There has been stealing, from the city and from each other. A thief steals from everyone standing in this square."  (text, line 74)
+- "Unfortunately there have been thefts lately, from the city and from each other. Make no mistake, a thief steals from everyone standing here and everyone you care about. How can we expect more rations, cleaner water, and a raised standard of living and mutual respect for one another when there are wolves among us, taking what they did not work for? Taking from YOU!? For the sake of all of us and for yourself, please report any theft or law-breaking of any kind to your nearest Civil Protection unit, and help make our city a better place."  (text, line 74)
 - "people shouted at units or accused each other (a mind breaking)"  (text, line 75)
-- "Voices have been raised at the officers who keep you safe. I understand frustration. I will not tolerate it in the street."  (text, line 76)
+- "Voices have been raised at the officers who keep you safe. I understand ignorant and short-sighted frustration happens in our weakest moments but I will not tolerate disrespect. Any perpetrators should be ashamed of themselves after all our officers sacrifice for us, every single day. Shame on you."  (text, line 76)
 - "someone sabotaged the city's work (a mind breaking)"  (text, line 77)
-- "Machines have been broken and the city's work undone. Sabotage hurts no one but you. It is your water, your light, your bread."  (text, line 78)
+- "Machines have been broken and the city's work undone. Sabotage hurts no one but you. It is your water, your light, your bread, your city, and your well-being. Let's all work together to build rather than destroy."  (text, line 78)
 - "a unit was brutal (a mind breaking)"  (text, line 79)
-- "Some of you have seen our officers act firmly. Firmness is a kindness, in the end. It ends trouble before trouble ends you."  (text, line 80)
+- "Some of you have seen our officers act firmly, and abounding in love and care as good neighbours should, you have voiced concern. I applaud you for such empathy and altruism. But let me be clear: our officers are highly trained professionals, and firmness is a loving kindness, just like a parent firmly disciplining their spawn, sometimes officers must be firm to protect all of us, which includes protecting you."  (text, line 80)
 - "people took to drink (a mind breaking)"  (text, line 81)
-- "I hear some of you have found comfort in a bottle. I do not blame you. But a clear head is a loyal head."  (text, line 82)
+- "I hear some of you have found comfort in the bottle, and I do not blame you. You all deserve a reward for your efforts. But keep in mind that we all have a responsibility to ensure our work is not negatively impacted by our leisure. A clear head when there's work to be done not only improves your productivity, it helps keep everyone safe and alert. So please, drink responsibly."  (text, line 82)
 - "people shared food or steadied each other (a mind breaking)"  (text, line 83)
-- "And I have seen good things too: neighbours sharing their bread, calming each other's nerves. That is the city I am proud of."  (text, line 84)
+- "And I have seen good things too: neighbours sharing their rations and bread, helping those struggling, and calming each other's nerves. THAT is the citizen I am proud of. THAT is the city I am proud of. And THAT is the worker we are all proud of. When you show kindness, YOU are the shining star of OUR city."  (text, line 84)
 - "people gave up hope (a mind breaking)"  (text, line 85)
-- "Some of you have lost hope. Do not. Hope is not something you are given. It is something you choose, every morning."  (text, line 86)
+- "I have heard and seen that some of you have lost hope. Please, please do not. Hope is not something you are given. It is something you choose, every morning. And something that swells up inside you as you help your neighbour and help your city with your important and essential work. Remember: work will set you free."  (text, line 86)
 - "the Resistance is strong"  (text, line 87)
-- "There are those among you who whisper of freedom and mean only chaos. Every one of them you shelter is a debt your whole block will pay."  (text, line 88)
+- "There are some who are spreading whispers of "freedom" and "liberation". Poor, deluded souls! What is this freedom they have no knowledge of and spout? Freedom to be torn apart by the infestation? Freedom to be hunted and eaten alive by endless swarms of antlions? Freedom to be enslaved by roving bands of starving, cannibalistic savages? Freedom and liberation mean only chaos. Anyone who spreads falsehoods and lies, to ensnare your neighbours in dangerous rhetoric may find themselves liberated of the protection of our walls, outside of which they will be "FREE" to die and suffer as awful a death as they deserve."  (text, line 88)
 - "supply is low"  (text, line 89)
-- "I know the rations have been thin. I feel every empty bowl as if it were my own. Work your shifts, keep your quotas, and the trains will come."  (text, line 90)
+- "I know the rations have been thin lately, and I also feel the allure of gluttony; that insatiable desire to always have more and more, no matter the cost. But sometimes a little humility is good for us too. If we all work our shifts, keep our quotas, and maintain order, then help will come. I promise."  (text, line 90)
 - "her authority is low"  (text, line 91)
 - "Let me be clear, so no one can say they were not told. The rules of this city are not suggestions, and my authority is not in question."  (text, line 92)
 - "morale is low"  (text, line 93)
-- "I see tired faces, and I understand. But the lights are on, the streets are swept, and not one of you is alone."  (text, line 94)
+- "I see tired faces, and I understand. But the lights are on, the streets are swept, and not one of you is alone. Because I am here for you, always."  (text, line 94)
 - "nothing much happened (a quiet few days)"  (text, line 95)
-- "These have been quiet days, days of order and honest work. The Union sees it. I see it."  (text, line 96)
+- "These have been quiet days, days of order and honest work. The Union sees it. I see it. And I SO appreciate it, thank you for all your hard work and help keeping this city so perfect."  (text, line 96)
 - "the city's people are frightened (the minds: stress high)"  (text, line 97)
-- "I can see fear in your faces. You have nothing to fear from me. Only from those who would set you against me."  (text, line 98)
+- "I can see fear in your faces. You have nothing to fear from me! You only have to fear those who would set you against me. And I can assure you, they have MUCH to fear from me."  (text, line 98)
 - "the city's people are restless (the minds: unrest high)"  (text, line 99)
-- "There is a restlessness in this city. I feel it. Restlessness can be turned into work, or into ruin. Choose work."  (text, line 100)
+- "There is a restlessness in this city. I feel it. Restlessness can be turned into productivity, or into ruin. Choose productivity, and we'll all be happier for it."  (text, line 100)
 - "the city's people are at ease (the minds: stress low)"  (text, line 101)
 - "You look well: rested, fed and calm. Good. Keep it so."  (text, line 102)
 
@@ -21951,23 +21959,23 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 - "after an attempt on her life: the opening"  (text, line 107)
 - "Citizens. Look at me. I am still here. Not long ago, on this very spot, someone tried to kill your Administrator."  (text, line 108)
 - "after an attempt on her life: herself"  (text, line 109)
-- "I felt how close it came. I will carry that moment for the rest of my life. And do you know what I thought of? Not myself. I thought of you, and of who would look after you if I were gone."  (text, line 110)
+- "I felt how close death came. I will carry that moment for the rest of my life. And do you know what I thought of? Not myself. No, I thought of all of you, and of who would look after you if I were gone."  (text, line 110)
 - "after an attempt on her life: it was aimed at everyone"  (text, line 111)
-- "That shot was not meant for me alone. It was aimed at your rations, your homes and your safety. Whoever strikes at me strikes at every one of you."  (text, line 112)
+- "That shot was not meant for me alone. It was aimed at YOU. It was aimed at your rations, your homes, and your safety. Whoever strikes at me strikes at every one of you. We are all in this together."  (text, line 112)
 - "after an attempt on her life: a soldier died on the grenade"  (text, line 113)
-- "A soldier threw himself on a grenade that was meant for me. He did not hesitate. Ask yourselves whether you would have done the same, and remember him tonight."  (text, line 114)
-- "after an attempt on her life: her guards (no soldier died)"  (text, line 115)
-- "My guards did not hesitate. They put themselves between me and death, as they do for you every day. Thank them when you pass them. Loudly."  (text, line 116)
+- "A soldier threw himself on a grenade that was meant for me. He did not hesitate. Ask yourselves whether you would have done the same, and remember him tonight. He was, no, he IS the hero of this city; an example of selflessness, honour, and sacrifice."  (text, line 114)
+- "after an attempt on her life: her guards (every time)"  (text, line 115)
+- "Our protectors did not hesitate. They put themselves between me and death, as they do for all of us everyday. I offer my heartfelt thanks and gratitude to them for their bold actions and swift response in this event, and every day. When you pass them, you should feel obliged and compelled to thank them for their service and sacrifice."  (text, line 116)
 - "after an attempt on her life: who did it"  (text, line 117)
-- "And who did this? A coward. One of the so-called Resistance, who call themselves your liberators and shoot at a woman giving a speech. That is their courage. That is all they have to offer you."  (text, line 118)
+- "And who did this? A cowardly traitor. One of the so-called Resistance, who falsely call themselves your liberators yet shoot at an unarmed person giving a speech. That is their courage. That is all they have to offer."  (text, line 118)
 - "after an attempt on her life: the attacker is dead or in the cells"  (text, line 119)
-- "The traitor has been dealt with. There was no mercy, and there will be none for the next one."  (text, line 120)
+- "The traitor has been dealt with, by me personally. Justice was served, meaning there was no mercy, and there will be none for all traitors."  (text, line 120)
 - "after an attempt on her life: the attacker is still free"  (text, line 121)
-- "The traitor is still among you. Someone here knows the face, the name, the door. Tell Civil Protection and your block will eat well. Stay silent and your block will answer for it."  (text, line 122)
+- "The traitor is still among you. Undoubtedly, someone here knows where the traitor is. Tell Civil Protection and you will be rewarded, both conscientiously and materially. Stay silent and everyone will suffer!"  (text, line 122)
 - "after an attempt on her life: what it costs the city"  (text, line 123)
-- "I never wanted checkpoints. I never wanted searches or curfews. But I will not apologise for keeping this city safe, and neither should you. Blame the ones who made it necessary."  (text, line 124)
+- "I never wanted checkpoints. I never wanted searches or curfews. But I will not apologise for keeping this city safe, and neither should you. DEATH TO TRAITORS!"  (text, line 124)
 - "after an attempt on her life: she is not going anywhere"  (text, line 125)
-- "They wanted me afraid. They wanted this stand empty. I will stand here again tomorrow, and the day after, for as long as you need me. I am not going anywhere."  (text, line 126)
+- "They wanted this stand empty. And now they want us afraid. I will stand here again tomorrow, and the day after, and every day after that, for as long as you need me. I am not going anywhere."  (text, line 126)
 
 > Note for you (not shown in game): (the owner's own slogan, 14 November: "THIS IS GOLD, SAVE THIS SOMEWHERE AS A SLOGAN"; never reword it)
 
@@ -21978,66 +21986,66 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): The announcement and her speeches, as recordings (sv_livingcity_announcer.lua finds them by name).
 
-- "Attention, all residents: the City Administrator will address the city. Report to the assembly point immediately. Attendance is mandatory."  (text, line 221)
-- "My dear citizens, I am going to speak to you all in a few minutes. Come and gather in front of the stand. I would so hate to miss anyone."  (text, line 222)
+- "Attention, all residents: the City Administrator will address the city. Report to the assembly point immediately. Attendance is mandatory."  (text, line 224)
+- "My dear citizens, I am going to speak to you all in a few minutes. Come and gather in front of the stand. I would so hate to miss anyone."  (text, line 225)
 
 > Note for you (not shown in game): part of: dress
 
-- "The City Administrator"  (text, line 301)
-- "City Administrator"  (text, line 302)
+- "The City Administrator"  (text, line 304)
+- "City Administrator"  (text, line 305)
 
 > Note for you (not shown in game): part of: post guards
 
-- "guarding the address"  (text, line 434)
+- "guarding the address"  (text, line 437)
 
 > Note for you (not shown in game): (a wall in the way: as far out as there is room, or not at all)
 
-- "guarding the Administrator"  (text, line 449)
-- "guarding the Administrator"  (text, line 450)
+- "guarding the Administrator"  (text, line 452)
+- "guarding the Administrator"  (text, line 453)
 
 > Note for you (not shown in game): part of: tell
 
-- "[{title}] {text}"  (chat message, line 536)
+- "[{title}] {text}"  (chat message, line 539)
 
 > Note for you (not shown in game): Call the city to an address. by: the player Administrator (nil: the city's own). text: her words (a player's), or nil (the city's own picks a topic). Returns true, or false and why.
 
-- "The city is already gathering for an address."  (text, line 542)
-- "There's no speech crowd point in this city. (Staff: Miscount Editor > Point: Administrator's speech crowd.)"  (text, line 544)
+- "The city is already gathering for an address."  (text, line 545)
+- "There's no speech crowd point in this city. (Staff: Miscount Editor > Point: Administrator's speech crowd.)"  (text, line 547)
 
 > Note for you (not shown in game): (called from outside her office door, with a helicopter's point by the stand, she is fetched instead: sv_livingcity_adminheli.lua)
 
-- "Your address"  (chat message, line 570)
-- "The city is gathering. In %d seconds the whole city hears your microphone, for %d seconds."  (message, line 570)
-- "The city is gathering in front of the stand. You speak in %d seconds."  (message, line 571)
+- "Your address"  (chat message, line 573)
+- "The city is gathering. In %d seconds the whole city hears your microphone, for %d seconds."  (message, line 573)
+- "The city is gathering in front of the stand. You speak in %d seconds."  (message, line 574)
 
 > Note for you (not shown in game): the call: Overwatch's custom voice for a player's speech, her own for the city's
 
-- "The Administrator's address"  (chat message, line 578)
-- "Attendance is mandatory. F1 > What now? > Show me the way."  (chat message, line 578)
+- "The Administrator's address"  (chat message, line 581)
+- "Attendance is mandatory. F1 > What now? > Show me the way."  (chat message, line 581)
 
 > Note for you (not shown in game): The next piece of her speech: its recording from her at the podium, its words in chat. Returns seconds it takes.
 
-- "[The City Administrator, from the stand] {words}"  (chat message, line 631)
+- "[The City Administrator, from the stand] {words}"  (chat message, line 634)
 
 > Note for you (not shown in game): Out cold, then they come to in the crowd. Carried there while the screen is black (the owner, 23 November: "I saw myself get teleported ... can we have that happen DURING THE BLACK?!"): the black fades back in over its last second and a half (cl_livingcity_kick.lua), so the move is a second in.
 
-- "Out cold"  (text, line 682)
-- "The stick again, and again. Everything goes black."  (text, line 682)
+- "Out cold"  (text, line 685)
+- "The stick again, and again. Everything goes black."  (text, line 685)
 
 > Note for you (not shown in game): a timer (regularly)
 
-- "You come to"  (chat message, line 691)
-- "Standing in the crowd in front of the stand, held up by the people either side of you. Your head is pounding."  (chat message, line 691)
+- "You come to"  (chat message, line 694)
+- "Standing in the crowd in front of the stand, held up by the people either side of you. Your head is pounding."  (chat message, line 694)
 
 > Note for you (not shown in game): part of: hunt
 
-- "Civil Protection"  (chat message, line 735)
-- "The Administrator is addressing the city. Move. (F1 > What now? > Show me the way.)"  (chat message, line 735)
+- "Civil Protection"  (chat message, line 738)
+- "The Administrator is addressing the city. Move. (F1 > What now? > Show me the way.)"  (chat message, line 738)
 
 > Note for you (not shown in game): part of: speech think
 
-- "The Administrator's address"  (chat message, line 775)
-- "The address is cancelled. Go about your business."  (chat message, line 775)
+- "The Administrator's address"  (chat message, line 778)
+- "The address is cancelled. Go about your business."  (chat message, line 778)
 
 ## the Resistance answers her speeches (sv_livingcity_speechanswer.lua)
 
@@ -22095,20 +22103,20 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: say
 
-- "[Freq 7] Colonel Cubbage:"  (text, line 172)
-- "[Colonel Cubbage, at the camp]"  (text, line 172)
+- "[Freq 7] Colonel Cubbage:"  (text, line 179)
+- "[Colonel Cubbage, at the camp]"  (text, line 179)
 
 > Note for you (not shown in game): He answers now (pieces: what she said, or nil). True, or false and why not.
 
-- "He's already speaking."  (text, line 204)
-- "Off (lc_speech_answer 0)."  (text, line 205)
-- "There's no Resistance camp."  (text, line 208)
-- "The Combine are in the camp."  (text, line 209)
+- "He's already speaking."  (text, line 211)
+- "Off (lc_speech_answer 0)."  (text, line 212)
+- "There's no Resistance camp."  (text, line 215)
+- "The Combine are in the camp."  (text, line 216)
 
 > Note for you (not shown in game): part of: speech answer
 
-- "Colonel Cubbage answers her"  (on-screen notice, line 228)
-- "He's speaking at the camp now, and on Freq 7."  (on-screen notice, line 228)
+- "Colonel Cubbage answers her"  (on-screen notice, line 235)
+- "He's speaking at the camp now, and on Freq 7."  (on-screen notice, line 235)
 
 ## squad sizes and backup by radio (sv_livingcity_squads.lua) (sv_livingcity_squads.lua)
 
@@ -23588,7 +23596,7 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 `gamemodes/livingcity/gamemode/modules/server/sv_livingcity_strangedreams2.lua`
 
 
-> Note for you (not shown in game): ("I'm so hungry I could eat a horse": Half-Life 2's citizens. A recording named horse_intro_male / horse_intro_female in sound/livingcity/dreams/voice/ takes their place.)
+> Note for you (not shown in game): ("I'm so hungry I could eat a horse": Half-Life 2's citizens, always; the owner, 29 November: "use the HL2 citizen line", so no recording of our own is asked for.)
 
 - "Hooves and All"  (name, line 139)
 - "I'm so hungry..."  (text, line 140)
@@ -23889,44 +23897,42 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): Every line said in these dreams (to record: VOICE_SCRIPTS.md)
 
-- "A Hungry Man"  (text, line 1350)
-- "I'm so hungry... I could eat a horse."  (text, line 1350)
-- "a weary, starving working man, far away, as if from the end of a long tunnel (replaces Half-Life 2's line)"  (text, line 1350)
-- "A Hungry Woman"  (text, line 1351)
-- "I'm so hungry... I could eat a horse."  (text, line 1351)
-- "a tired, starving woman, distant and dreamy (replaces Half-Life 2's line)"  (text, line 1351)
+- "Father Grigori"  (text, line 1350)
+- "Back! Back to the pit, foul beast!"  (text, line 1350)
+- "an old, wild-eyed priest with a booming, theatrical voice, laughing between words"  (text, line 1350)
+- "Father Grigori"  (text, line 1351)
+- "It will not die! Why will it not die?!"  (text, line 1351)
+- "the old priest, delighted and horrified at once"  (text, line 1351)
 - "Father Grigori"  (text, line 1352)
-- "Back! Back to the pit, foul beast!"  (text, line 1352)
-- "an old, wild-eyed priest with a booming, theatrical voice, laughing between words"  (text, line 1352)
+- "Eat, my children! Eat, while it stands still!"  (text, line 1352)
+- "the old priest, preaching at the top of his lungs"  (text, line 1352)
 - "Father Grigori"  (text, line 1353)
-- "It will not die! Why will it not die?!"  (text, line 1353)
-- "the old priest, delighted and horrified at once"  (text, line 1353)
+- "I have been shooting this horse since the old days. I will shoot it until the end of days!"  (text, line 1353)
+- "the old priest, proud and completely mad"  (text, line 1353)
 - "Father Grigori"  (text, line 1354)
-- "Eat, my children! Eat, while it stands still!"  (text, line 1354)
-- "the old priest, preaching at the top of his lungs"  (text, line 1354)
+- "Hah! Feel the wrath of the Lord, and buckshot!"  (text, line 1354)
+- "the old priest, cackling"  (text, line 1354)
 - "Father Grigori"  (text, line 1355)
-- "I have been shooting this horse since the old days. I will shoot it until the end of days!"  (text, line 1355)
-- "the old priest, proud and completely mad"  (text, line 1355)
+- "Hooves and all, children. Hooves and all."  (text, line 1355)
+- "the old priest, suddenly quiet and tender"  (text, line 1355)
 - "Father Grigori"  (text, line 1356)
-- "Hah! Feel the wrath of the Lord, and buckshot!"  (text, line 1356)
-- "the old priest, cackling"  (text, line 1356)
-- "Father Grigori"  (text, line 1357)
-- "Hooves and all, children. Hooves and all."  (text, line 1357)
-- "the old priest, suddenly quiet and tender"  (text, line 1357)
+- "insane yelling"  (text, line 1356)
+- "The Ring Announcer"  (text, line 1357)
+- "Ladies and gentlemen, citizens of all ages... welcome... to the Main Event!"  (text, line 1357)
+- "a classic big-fight ring announcer, stretching every vowel"  (text, line 1357)
 - "The Ring Announcer"  (text, line 1358)
-- "Ladies and gentlemen, citizens of all ages... welcome... to the Main Event!"  (text, line 1358)
-- "a classic big-fight ring announcer, stretching every vowel"  (text, line 1358)
+- "In the far corner, weighing in at four hundred pounds of pure debeaked fury... Lamarr!"  (text, line 1358)
+- "the ring announcer, building to a roar"  (text, line 1358)
 - "The Ring Announcer"  (text, line 1359)
-- "In the far corner, weighing in at four hundred pounds of pure debeaked fury... Lamarr!"  (text, line 1359)
-- "the ring announcer, building to a roar"  (text, line 1359)
+- "And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Vending Machine!"  (text, line 1359)
+- "the ring announcer, deadly serious"  (text, line 1359)
 - "The Ring Announcer"  (text, line 1360)
-- "And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Soda Machine!"  (text, line 1360)
-- "the ring announcer, deadly serious"  (text, line 1360)
+- "And your final opponent... he's big, he's bald, he's barely a month old... the Baby!"  (text, line 1360)
+- "the ring announcer, almost screaming"  (text, line 1360)
 - "The Ring Announcer"  (text, line 1361)
-- "And your final opponent... he's big, he's bald, he's barely a year old... the Baby!"  (text, line 1361)
-- "the ring announcer, almost screaming"  (text, line 1361)
+- "the ring announcer, ecstatic"  (text, line 1361)
 - "The Ring Announcer"  (text, line 1362)
-- "It's a knockout!"  (text, line 1362)
+- "They're down and out!"  (text, line 1362)
 - "the ring announcer, ecstatic"  (text, line 1362)
 - "The Ring Announcer"  (text, line 1363)
 - "Your new... champion... of the world!"  (text, line 1363)
@@ -24224,132 +24230,132 @@ Made from version 5a07773. Admin-only console messages and log lines are left ou
 
 - "You've got the groove. The whole line, the headcrab and the watermelon included, cheers."  (text, line 710)
 
-> Note for you (not shown in game): part of: state
+> Note for you (not shown in game): (who is in the glow at the tail: they walk the conga too, where the server has ActMod; the owner, 28 November: "make the players at the conga tail do the conga walk too")
 
-- "Conga! One, two, three, kick!"  (text, line 718)
-- "Get in the glow at the back of the line!"  (text, line 718)
+- "Conga! One, two, three, kick!"  (text, line 725)
+- "Get in the glow at the back of the line!"  (text, line 725)
 
 > Note for you (not shown in game): Shh!
 
-- "A giant baby is asleep. Gather six toys, quietly: running and jumping make noise. If the baby wakes, everyone loses a life. Crouch-walk."  (text, line 731)
-- "The baby wakes up for good, and so do you."  (text, line 732)
-- "Quiet as a mouse"  (text, line 734)
-- "You wake up and tiptoe to the bathroom without knowing why."  (text, line 734)
-- "You wake up to a crying you can't place. Nobody else heard it."  (text, line 735)
-- "You wake up sure you have to be very, very quiet. You don't."  (text, line 736)
+- "A giant baby is asleep. Gather six toys, quietly: running and jumping make noise. If the baby wakes, everyone loses a life. Crouch-walk."  (text, line 738)
+- "The baby wakes up for good, and so do you."  (text, line 739)
+- "Quiet as a mouse"  (text, line 741)
+- "You wake up and tiptoe to the bathroom without knowing why."  (text, line 741)
+- "You wake up to a crying you can't place. Nobody else heard it."  (text, line 742)
+- "You wake up sure you have to be very, very quiet. You don't."  (text, line 743)
 
 > Note for you (not shown in game): part of: tick
 
-- "Quiet as a mouse"  (text, line 782)
-- "Six toys, and not a peep. The baby smiles in its sleep."  (text, line 782)
-- "The baby woke up. Everyone heard it. Everyone."  (text, line 792)
+- "Quiet as a mouse"  (text, line 789)
+- "Six toys, and not a peep. The baby smiles in its sleep."  (text, line 789)
+- "The baby woke up. Everyone heard it. Everyone."  (text, line 799)
 
 > Note for you (not shown in game): part of: state
 
-- "Shhh! Too loud!"  (text, line 801)
-- "Toys: %d of %d     Noise: %d%%"  (message, line 802)
+- "Shhh! Too loud!"  (text, line 808)
+- "Toys: %d of %d     Noise: %d%%"  (message, line 809)
 
 > Note for you (not shown in game): The lift bubbles (the owner, 11 November: "Blue bubbles need to initiate low gravity for 4x as long, and there need to be about 4x as many bubbles ... the low grav jump is stronger and lasts longer"): about four times as many of them, a harder push, and twelve seconds of floating after each.
 
-- "Pop the bubbles (touch them). Golden ones count three. Big pale ones throw you up and leave you floating for a while."  (text, line 823)
-- "The last bubble pops, and so does the dream."  (text, line 824)
-- "You wake up light and fizzy, like you're full of bubbles. You probably aren't."  (text, line 826)
-- "You wake up with the feeling of something just popping."  (text, line 827)
+- "Pop the bubbles (touch them). Golden ones count three. Big pale ones throw you up and leave you floating for a while."  (text, line 830)
+- "The last bubble pops, and so does the dream."  (text, line 831)
+- "You wake up light and fizzy, like you're full of bubbles. You probably aren't."  (text, line 833)
+- "You wake up with the feeling of something just popping."  (text, line 834)
 
 > Note for you (not shown in game): part of: tick
 
-- "Fifteen bubbles popped. The dream fizzes and lifts you out of it."  (text, line 875)
+- "Fifteen bubbles popped. The dream fizzes and lifts you out of it."  (text, line 882)
 
 > Note for you (not shown in game): part of: state
 
-- "Popped: %d of %d"  (message, line 887)
+- "Popped: %d of %d"  (message, line 894)
 
 > Note for you (not shown in game): The Watchers
 
-- "The Watchers"  (name, line 897)
-- "Tall black figures, and they only move while nobody is looking at them. Gather six glowing keys. Don't let one touch you."  (text, line 898)
-- "Morning comes"  (text, line 899)
-- "Grey light, and the figures are gone. You wake, and don't look at the corner of the room."  (text, line 899)
+- "The Watchers"  (name, line 904)
+- "Tall black figures, and they only move while nobody is looking at them. Gather six glowing keys. Don't let one touch you."  (text, line 905)
+- "Morning comes"  (text, line 906)
+- "Grey light, and the figures are gone. You wake, and don't look at the corner of the room."  (text, line 906)
 
 > Note for you (not shown in game): part of: tick
 
-- "A cold hand, from behind."  (text, line 956)
-- "You got out"  (text, line 966)
-- "The sixth key turns in a door you hadn't seen, and you're out. Don't look back."  (text, line 966)
+- "A cold hand, from behind."  (text, line 963)
+- "You got out"  (text, line 973)
+- "The sixth key turns in a door you hadn't seen, and you're out. Don't look back."  (text, line 973)
 
 > Note for you (not shown in game): part of: state
 
-- "Something moved."  (text, line 980)
-- "Keys: %d of %d"  (message, line 981)
+- "Something moved."  (text, line 987)
+- "Keys: %d of %d"  (message, line 988)
 
 > Note for you (not shown in game): Every line said in these dreams (to record: VOICE_SCRIPTS.md)
 
-- "The Clock Voice"  (text, line 990)
-- "Tick. Tock. Tick. Tock. It's later than you think. It's earlier than you think. It's cheese."  (text, line 990)
-- "a slow, deep, echoing voice, like a grandfather clock talking in its sleep"  (text, line 990)
-- "The Clock Voice"  (text, line 991)
-- "Time... stops."  (text, line 991)
-- "the clock voice, slowing down to nothing"  (text, line 991)
-- "The Host"  (text, line 992)
-- "Welcome, welcome! No room! No room! Sit anywhere. No, not there."  (text, line 992)
-- "a manic, posh, very old-fashioned tea-party host, talking far too fast"  (text, line 992)
-- "The Host"  (text, line 993)
-- "Change places! Move down one!"  (text, line 993)
-- "the posh host, shrieking with delight"  (text, line 993)
-- "The Host"  (text, line 994)
-- "Change places! Move down two!"  (text, line 994)
-- "the posh host, shrieking with delight"  (text, line 994)
-- "The Host"  (text, line 995)
-- "Change places! Move down three!"  (text, line 995)
-- "the posh host, shrieking with delight"  (text, line 995)
-- "The Host"  (text, line 996)
-- "Clean cup! Clean cup! Move up!"  (text, line 996)
-- "the posh host, outraged"  (text, line 996)
-- "The Commentator"  (text, line 997)
-- "Welcome to the Headcrab Derby! Place your bets, place your bets!"  (text, line 997)
-- "a breathless horse-racing commentator"  (text, line 997)
-- "The Commentator"  (text, line 998)
-- "And they're off!"  (text, line 998)
-- "the racing commentator, at full gallop"  (text, line 998)
-- "The Commentator"  (text, line 999)
-- "And it's Lamarr's Cousin by a leg! It only has legs!"  (text, line 999)
-- "the racing commentator, ecstatic"  (text, line 999)
-- "The Commentator"  (text, line 1000)
-- "Hooves wins it! Hooves! A headcrab called Hooves!"  (text, line 1000)
-- "the racing commentator, baffled and thrilled"  (text, line 1000)
-- "The Commentator"  (text, line 1001)
-- "Mister Leg takes it! Mister Leg, everybody!"  (text, line 1001)
-- "the racing commentator, screaming"  (text, line 1001)
-- "The Commentator"  (text, line 1002)
-- "Breen's Toupee! Breen's Toupee wins the Derby!"  (text, line 1002)
-- "the racing commentator, losing his mind"  (text, line 1002)
-- "The Scanner"  (text, line 1003)
-- "Hello! Hello! Lovely day for a photograph! Everybody smile!"  (text, line 1003)
-- "a chirpy robotic camera voice, slightly glitchy"  (text, line 1003)
-- "The Scanner"  (text, line 1004)
-- "Say cheese!"  (text, line 1004)
-- "the chirpy robot camera, sing-song"  (text, line 1004)
-- "A Little Voice"  (text, line 1005)
-- "Six doors. One plays a song. Listen... listen..."  (text, line 1005)
-- "a small, sweet, slightly eerie child's voice, whispering"  (text, line 1005)
-- "A Little Voice"  (text, line 1006)
-- "That one. It was always that one."  (text, line 1006)
-- "the eerie child's voice, giggling"  (text, line 1006)
-- "The Painter"  (text, line 1007)
-- "A blank canvas! Make it yours! Splat!"  (text, line 1007)
-- "an over-the-top, flamboyant artist"  (text, line 1007)
-- "The Bandleader"  (text, line 1008)
-- "Everybody conga! One, two, three, kick!"  (text, line 1008)
-- "a jolly big-band leader, shouting over brass"  (text, line 1008)
-- "Shhhh. The baby's sleeping. Don't wake the baby."  (text, line 1009)
-- "a very quiet, tense whisper"  (text, line 1009)
-- "You woke the baby."  (text, line 1010)
-- "the whisper, cold and disappointed"  (text, line 1010)
-- "A Bubbly Voice"  (text, line 1011)
-- "Pop! Pop! Pop them all!"  (text, line 1011)
-- "a giggly, bubbly, high-pitched voice"  (text, line 1011)
-- "They don't move while you watch them. You can't watch them all."  (text, line 1012)
-- "a slow, hollow whisper, very close to the ear"  (text, line 1012)
+- "The Clock Voice"  (text, line 997)
+- "Tick. Tock. Tick. Tock. It's later than you think. It's earlier than you think. It's cheese."  (text, line 997)
+- "a slow, deep, echoing voice, like a grandfather clock talking in its sleep"  (text, line 997)
+- "The Clock Voice"  (text, line 998)
+- "Time... stops."  (text, line 998)
+- "the clock voice, slowing down to nothing"  (text, line 998)
+- "The Host"  (text, line 999)
+- "Welcome, welcome! No room! No room! Sit anywhere. No, not there."  (text, line 999)
+- "a manic, posh, very old-fashioned tea-party host, talking far too fast"  (text, line 999)
+- "The Host"  (text, line 1000)
+- "Change places! Move down one!"  (text, line 1000)
+- "the posh host, shrieking with delight"  (text, line 1000)
+- "The Host"  (text, line 1001)
+- "Change places! Move down two!"  (text, line 1001)
+- "the posh host, shrieking with delight"  (text, line 1001)
+- "The Host"  (text, line 1002)
+- "Change places! Move down three!"  (text, line 1002)
+- "the posh host, shrieking with delight"  (text, line 1002)
+- "The Host"  (text, line 1003)
+- "Clean cup! Clean cup! Move up!"  (text, line 1003)
+- "the posh host, outraged"  (text, line 1003)
+- "The Commentator"  (text, line 1004)
+- "Welcome to the Headcrab Derby! Place your bets, place your bets!"  (text, line 1004)
+- "a breathless horse-racing commentator"  (text, line 1004)
+- "The Commentator"  (text, line 1005)
+- "And they're off!"  (text, line 1005)
+- "the racing commentator, at full gallop"  (text, line 1005)
+- "The Commentator"  (text, line 1006)
+- "And it's Lamarr's Cousin by a leg! It only has legs!"  (text, line 1006)
+- "the racing commentator, ecstatic"  (text, line 1006)
+- "The Commentator"  (text, line 1007)
+- "Hooves wins it! Hooves! A headcrab called Hooves!"  (text, line 1007)
+- "the racing commentator, baffled and thrilled"  (text, line 1007)
+- "The Commentator"  (text, line 1008)
+- "Mister Leg takes it! Mister Leg, everybody!"  (text, line 1008)
+- "the racing commentator, screaming"  (text, line 1008)
+- "The Commentator"  (text, line 1009)
+- "Breen's Toupee! Breen's Toupee wins the Derby!"  (text, line 1009)
+- "the racing commentator, losing his mind"  (text, line 1009)
+- "The Scanner"  (text, line 1010)
+- "Hello! Hello! Lovely day for a photograph! Everybody smile!"  (text, line 1010)
+- "a chirpy robotic camera voice, slightly glitchy"  (text, line 1010)
+- "The Scanner"  (text, line 1011)
+- "Say cheese!"  (text, line 1011)
+- "the chirpy robot camera, sing-song"  (text, line 1011)
+- "A Little Voice"  (text, line 1012)
+- "Six doors. One plays a song. Listen... listen..."  (text, line 1012)
+- "a small, sweet, slightly eerie child's voice, whispering"  (text, line 1012)
+- "A Little Voice"  (text, line 1013)
+- "That one. It was always that one."  (text, line 1013)
+- "the eerie child's voice, giggling"  (text, line 1013)
+- "The Painter"  (text, line 1014)
+- "A blank canvas! Make it yours! Splat!"  (text, line 1014)
+- "an over-the-top, flamboyant artist"  (text, line 1014)
+- "The Bandleader"  (text, line 1015)
+- "Everybody conga! One, two, three, kick!"  (text, line 1015)
+- "a jolly big-band leader, shouting over brass"  (text, line 1015)
+- "Shhhh. The baby's sleeping. Don't wake the baby."  (text, line 1016)
+- "a very quiet, tense whisper"  (text, line 1016)
+- "You woke the baby."  (text, line 1017)
+- "the whisper, cold and disappointed"  (text, line 1017)
+- "A Bubbly Voice"  (text, line 1018)
+- "Pop! Pop! Pop them all!"  (text, line 1018)
+- "a giggly, bubbly, high-pitched voice"  (text, line 1018)
+- "They don't move while you watch them. You can't watch them all."  (text, line 1019)
+- "a slow, hollow whisper, very close to the ear"  (text, line 1019)
 
 ## crime between citizens (the owner, 10 November: "citizen (sv_livingcity_streetcrime.lua)
 

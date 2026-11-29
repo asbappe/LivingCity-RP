@@ -37,8 +37,8 @@ local FLAGS = bit.bor(FCVAR_ARCHIVE, FCVAR_REPLICATED)
 local cvOn     = CreateConVar("lc_speech_answer", "1", FLAGS, "Colonel Cubbage answers the Administrator's addresses from the Resistance's camp (and on Freq 7)")
 local cvDelay  = CreateConVar("lc_speech_answer_delay", "240", FLAGS, "Seconds after her address ends before Colonel Cubbage answers it")
 local cvRadius = CreateConVar("lc_speech_answer_radius", "900", FLAGS, "How far from Colonel Cubbage his answer is heard (besides on Freq 7)")
-local cvGhost  = CreateConVar("lc_colonel_model", "models/Humans/Group01/male_07.mdl", FLAGS,
-    "The face of the Colonel, the ghost only the Resistance sees (models/odessa.mdl: Odessa Cubbage's, as it was; Cubbage himself now answers her speeches)")
+local cvGhost  = CreateConVar("lc_colonel_model", "models/Humans/Group01/male_09.mdl", FLAGS,
+    "The face of the Captain, the ghost only the Resistance sees (models/odessa.mdl: Odessa Cubbage's, as it was; Cubbage himself now answers her speeches)")
 
 LC.CubbageVoiceRoot = "livingcity/cubbage/"
 LC.CubbageModel = "models/odessa.mdl"
@@ -133,7 +133,14 @@ do -- (sent to players when the map starts, like every recording)
 end
 
 -- The ghost's face, for the Resistance's screens (cl_livingcity_colonel.lua).
-local function GhostFace() if SetGlobal2String then SetGlobal2String("lc_colonel_model", cvGhost:GetString()) end end
+-- His face (the owner, 29 November: "the oldest citizen face", male_09, his own head, no other laid over it). A server
+-- that kept the old default (male_07, saved with the settings) gets the new one: nobody chose male_07 for him.
+function LC.CaptainModel()
+    local m = cvGhost:GetString()
+    if string.lower(m) == "models/humans/group01/male_07.mdl" then m = "models/Humans/Group01/male_09.mdl" end
+    return m
+end
+local function GhostFace() if SetGlobal2String then SetGlobal2String("lc_colonel_model", LC.CaptainModel()) end end
 GhostFace()
 if cvars and cvars.AddChangeCallback then cvars.AddChangeCallback("lc_colonel_model", function() GhostFace() end, "LivingCitySpeechAnswer") end
 

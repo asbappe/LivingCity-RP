@@ -38,14 +38,41 @@ def load_done():
         path = os.path.join(ROOT, name)
         if not os.path.exists(path):
             continue
+        pre, folder = "", ""
         for line in open(path, encoding="utf-8"):
+            if line.startswith("## "):
+                folder = scripts_folder(line) or ""
+                pre = ANNOUNCE_PRE.get(folder, "")
             if line.lower().startswith("| [x] |"):
-                done |= set(_TICK.findall(line.split("|")[2] + "|" + (line.split("|")[3] if line.count("|") > 4 else "")))
+                names = _TICK.findall(line.split("|")[2] + "|" + (line.split("|")[3] if line.count("|") > 4 else ""))
+                done |= {pre + n for n in names}
+                if name == "VOICE_SCRIPTS.md" and folder:
+                    HAND.update(folder + n for n in names)
+    save_since()
     with open(DONE, "w", encoding="utf-8") as f:
         f.write("# Recorded already (kept by python3 _dev/voice_lines.py; tick a row [x] in VOICE_SCRIPTS.md, or add a file name here)\n")
         for n in sorted(done):
             f.write(n + "\n")
     return done
+
+# Ticked by hand since the server's list came in (the owner, 29 November: their new recordings, ticked, came back
+# unticked because the server's older list said they were missing). _dev/voice_ticked_since.txt keeps them, each with
+# its folder, until a newer list from the server arrives (then the server's word decides again).
+SINCE = os.path.join(HERE, "voice_ticked_since.txt")
+HAND = set()
+_SINCE = set()
+
+def save_since():
+    h = missing_hash()
+    old = open(SINCE, encoding="utf-8").read().split("\n") if os.path.exists(SINCE) else []
+    if old and old[0].strip() == "# list " + h:
+        _SINCE.update(l.strip() for l in old[1:] if l.strip())
+        _SINCE.update(HAND)
+    elif not old:
+        _SINCE.update(HAND)
+    # (a newer list: it is the server's word now, and the ticks read this time came before it)
+    with open(SINCE, "w", encoding="utf-8") as f:
+        f.write("# list " + h + "\n" + "\n".join(sorted(_SINCE)) + "\n")
 
 # The server's own list of what it lacks (lc_voice_missing writes garrysmod/data/livingcity/voice_missing.txt; a copy kept
 # here as _dev/voice_missing.txt): every line of a folder it checks that isn't on it is recorded, and is ticked.
@@ -147,7 +174,10 @@ def tick_server(lines, miss, folder_of):
             cells = line.split("|")
             line = "| [ ] |" + line[len("| [ ] |"):]  # (the server's word decides, over an older tick)
             names = row_names(line)
-            if seen is not None and names and not names <= seen:
+            mine = [t for t in _TICK.findall(cells[2] + "|" + (cells[3] if len(cells) > 5 else "")) if not t.startswith("npc/") and "<" not in t]
+            if folder != "announce" and mine and all(folder + t in _SINCE for t in mine):
+                line = "| [x] |" + line[len("| [ ] |"):]  # (ticked by hand since the server's list)
+            elif seen is not None and names and not names <= seen:
                 NEW_ROWS[0] += 1  # (added since the server's list: it was never asked about this one)
             elif folder == "announce":
                 trig = _TICK.findall(cells[2])
@@ -174,7 +204,7 @@ def scripts_folder(heading):
     for key, f in (("administrator's announcements", "administrator/"), ("what named citizens say", "citizens/"), ("what units say", "units/"),
                    ("not real clips", "gman/"), ("cubbage", "cubbage/"), ("overwatch's announcements", "overwatch/"), ("## the radio", "radio/"),
                    ("the dreams' lines", "dreams/voice/"), ("citizens showing the way", "citizens/"), ("information clerk", "clerk/"),
-                   ("the old-timer", "oldtimer/"), ("machines", "machines/"), ("the resistance's people", "resistance/"), ("## the colonel", "colonel/")):
+                   ("the old-timer", "oldtimer/"), ("machines", "machines/"), ("the resistance's people", "resistance/"), ("## the captain", "colonel/")):
         if key in h:
             return f
     return None
@@ -249,7 +279,7 @@ def more_scripts(doc, rows=()):
     out += ["", "## Citizens showing the way", "", "Folder: `citizens/`. The citizen voices (man and woman) above: paste each line twice.", "",
             "| Done | Man's file | Woman's file | When | Paste |", "|---|---|---|---|---|"]
     out += [l for l in s5 if l.startswith("| [")]
-    for num, title in ((6, "The Citizen Information clerk"), (7, "The old-timer"), (8, "Machines"), (9, "The Colonel")):
+    for num, title in ((6, "The Citizen Information clerk"), (7, "The old-timer"), (8, "Machines"), (9, "The Captain")):
         sx = section(doc, num)
         out += ["", "## " + title, "", intro(sx), "", "| Done | File | When | Paste |", "|---|---|---|---|"]
         out += [l for l in sx if l.startswith("| [")]
@@ -273,20 +303,62 @@ def summary(miss):
         n = len(miss.get(f, ()))
         out.append("- **%s** (`%s`): %s" % (names[f], f, "nothing missing" if n == 0 else "%d missing" % n))
     out += ["", "Run `lc_voice_missing` on the server after uploading, and give Claude the list (or `data/livingcity/voice_missing.txt`) "
-            "to update the ticks. The Colonel's own lines (the ghost) aren't checked by it.", ""]
+            "to update the ticks. The Captain's own lines (the ghost) aren't checked by it.", ""]
     return out
+
+# Overwatch's and her announcements share file names (rations1, speech_soon1): a tick in one section is kept with its
+# folder in front (the owner, 29 November: ticking her speech_soon1 ticked his too). A name with no folder in front
+# (ticked before then) still counts for both.
+ANNOUNCE_PRE = {"overwatch/": "overwatch/", "administrator/": "administrator/"}
 
 def tick(lines, done):
     """Rows whose files are all recorded, ticked."""
     out = []
+    pre = ""
     for line in lines:
+        if line.startswith("## "):
+            pre = ANNOUNCE_PRE.get(scripts_folder(line) or "", "")
         if line.startswith("| [ ] |"):
             cells = line.split("|")
             files = _TICK.findall(cells[2] + "|" + (cells[3] if len(cells) > 5 else ""))
             files = [f for f in files if not f.startswith("npc/")]
-            if files and all(f in done for f in files):
+            if files and all(f in done or (pre and pre + f in done) for f in files):
                 line = "| [x] |" + line[len("| [ ] |"):]
         out.append(line)
+    return out
+
+# The owner's own wording (_dev/voice_owner.txt: "folder/name<TAB>paste"), pasted in place of what is made from the code.
+OWNER = os.path.join(HERE, "voice_owner.txt")
+
+def load_owner():
+    got = {}
+    if os.path.exists(OWNER):
+        for l in open(OWNER, encoding="utf-8"):
+            if l.strip() and not l.startswith("#") and "\t" in l:
+                k, v = l.rstrip("\n").split("\t", 1)
+                got[k.strip()] = v.strip()
+    return got
+
+def owner_words(lines, batch=None):
+    """Rows (and batch lines) the owner reworded get their words."""
+    own = load_owner()
+    if not own:
+        return lines
+    out, folder = [], ""
+    for line in lines:
+        if line.startswith("## "):
+            folder = scripts_folder(line) or ""
+        m = re.match(r"\| (\[[ xX]\]) \| `([^`]+?)(?:\.(?:wav|mp3|ogg))?` \|(.*)\|\s*$", line)
+        if m and (folder + m.group(2)) in own:
+            cells = line.rstrip().rstrip("|").split("|")
+            cells[-1] = " " + own[folder + m.group(2)] + " "
+            line = "|".join(cells) + "|"
+        out.append(line)
+    if batch is not None:
+        for i, (v, path, text) in enumerate(batch):
+            k = path.replace("livingcity/", "", 1)
+            if k in own:
+                batch[i] = (v, path, own[k])
     return out
 
 # When each announcement plays, and words to say: (when, Overwatch, the Administrator). Overwatch is cold and
@@ -304,7 +376,7 @@ WORDS = {
     "socio_green": ("Sociostability goes green", "Sociostability nominal. Resume normal activity.", "Everything is calm again. Well done, all of you."),
     "socio_yellow": ("Sociostability goes yellow", "Sociostability marginal. Expect increased inspections. Keep your papers ready.", "Things are a little tense. Papers ready, heads down, and we'll get through it."),
     "socio_red": ("Sociostability goes red", "Judgment waiver in effect. Civil Protection may act at their discretion. Remain indoors.", "We are on red. Go home. Whatever happens out there now, you were warned."),
-    "socio_black": ("The city collapses to BLACK (also every 5 minutes while it lasts): open rebellion, the curfew and the shelling, in one", "Attention all residents: sociostability has collapsed. Martial law is in effect. Mandatory curfew. Suppression fire authorized on all exposed sectors.", "Citizens. The city has been overrun by its own ingratitude. Go indoors and stay there. Anyone in the open will be fired upon from the Nexus. This is not a request."),
+    "socio_black": ("The city collapses to BLACK (also every 5 minutes while it lasts): open rebellion, the curfew and the shelling, in one", "Attention all residents: sociostability has collapsed. Martial law is in effect. Mandatory curfew. Suppression fire authorized on all exposed sectors.", "Citizens; go home IMMEDIATELY and stay there. The TRAITORS are attempting to overrun the city in an attempt to harm all of us. Anyone out in the open will be fired upon from our noble protectors and from Overwatch headquarters. THIS IS NOT A DRILL!"),
     "dawn": ("Dawn", "Attention, residents: a new work cycle begins. Report to your assignments.", "Good morning, everyone! Rise and shine: a brand new day for the city."),
     "day": ("Midday", "Attention, residents: productivity quotas remain in effect.", "Halfway through the day. Keep it up, I'm proud of you."),
     "dusk": ("Dusk", "Attention, residents: the work cycle is ending. Prepare for curfew.", "The day's nearly done. Finish up, and think about heading home."),
@@ -325,16 +397,14 @@ WORDS = {
     "train_arrival": ("A train arrives", "Attention: new arrivals at the platform. Proceed to Civil Intake.", "Welcome to the city, all you new faces! Civil Intake is just this way."),
     "welcome": ("Someone joins the server (just for them)", "Attention, new resident: report to Civil Intake for registration.", "Hello, and welcome to the city! You're going to love it here."),
     "ambient": ("General city announcements now and then (also her addresses, with lc_breen_broadcasts 1)", "Attention, residents: inaction is conspiracy. Report suspicious behavior.", "Remember, a good citizen is a happy citizen. And I do so want you all to be happy."),
-    "jog": ("The morning jog", "Attention, residents: morning exercise. Assemble for the run.", "Morning, everyone! Shoes on: time for our little jog."),
     "drill": ("The morning drill", "Attention, residents: morning drill. Assemble in the yard.", "Into the yard, everyone, for our morning exercises. Stretch!"),
     "parade": ("The morning parade", "Attention, residents: assemble for the parade.", "Parade time! Chins up, shoulders back, and let's show the city who we are."),
-    "black_stand": ("Her last stand begins", "Overwatch acknowledges incursion at the Nexus. All units, converge and protect the Administrator.", "So you have come for me. Come, then. You will not reach me."),
+    "black_stand": ("Her last stand begins", "Overwatch acknowledges incursion at the Nexus. All units, converge and protect the Administrator.", "SO, you have come for me huh? Come, then. FACE ME AND DIE!"),
     "black_fallen": ("She's dead (always Overwatch's: she can't announce her own death)", "Administrator biosignal lost. City administration suspended. All units, fall back to the Nexus.", None),
-    "black_crushed": ("The uprising is crushed (time ran out)", "Incursion contained. Sociostability restoring. Remain indoors.", "It is over. The city is mine again, and I will remember every one of you."),
-    "suppressor_down": ("The suppression device is destroyed", "Alert: Nexus suppression device offline. All units, contain and repair.", "They have silenced the Nexus. It changes nothing."),
-    "hunt": ("A hunt for whoever tried to kill her begins: Dispatch to the units, heard on their radios only, in sound only (never the PA, no words on screen); give it the unit lines' radio sound", "All units: an attempt was made on the Administrator's life. The suspect is at large. Take them alive.", None),
-    "attempt": ("An attempt on her life at her address, three to five minutes after it (hers with nobody playing her, Overwatch's with a player in the post)", "Attention, all units: an attempt has been made on the life of the City Administrator. The Administrator is secure. All sectors are sealed. Locate and apprehend the assailant.", "Citizens, this is your Administrator. A moment ago someone in this city tried to kill me. I am alive. I am unharmed. And I am not going anywhere. Go to your homes and let Civil Protection do its work. I will speak to you all very soon, and I will have a great deal to say."),
-    "speech_soon": ("Her address is called: the city must gather (Overwatch's when a player Administrator calls it from her tablet; hers when the city gives it)", "Attention, all residents: the City Administrator will address the city. Report to the assembly point immediately. Attendance is mandatory.", "My dear citizens, I am going to speak to you all in a few minutes. Come and gather in front of the stand. I would so hate to miss anyone."),
+    "black_crushed": ("The uprising is crushed (time ran out)", "Incursion contained. Sociostability restoring. Remain indoors.", "It is over. The city is mine again, and we will remember what you all did, both good and bad."),
+    "suppressor_down": ("The suppression device is destroyed", "Alert: Nexus suppression device offline. All units, contain and repair.", "The traitors have managed to penetrate Overwatch headquarters and have destroyed the suppression device. But it changes nothing! COME FACE ME YOU BALL-LESS BASTARDS!"),
+    "attempt": ("An attempt on her life at her address, three to five minutes after it (hers with nobody playing her, Overwatch's with a player in the post)", "Attention, all units: an attempt has been made on the life of the City Administrator. The Administrator is secure. All sectors are sealed. Locate and apprehend the assailant.", "Citizens! This is your Administrator. A moment ago someone in this city tried to kill me. I am alive. I am unharmed. And I am not going anywhere. Stay in your homes and let our protectors do their work. I will speak to you all very soon, and I will have a great deal to say. But first, I have traitor scum to deal with!"),
+    "speech_soon": ("Her address is called: the city must gather (Overwatch's when a player Administrator calls it from her tablet; hers when the city gives it)", "Attention, all residents: the City Administrator will address the city. Report to the assembly point immediately. Attendance is mandatory.", "My dear citizens, I will be speaking to you all in a few minutes. Come and gather together and let us have a heart to heart. I would so hate to miss anyone."),
 }
 
 SPEECH_WORDS = {}  # her addresses (filled from LC.SpeechTopics, sv_livingcity_speech.lua)
@@ -448,7 +518,7 @@ def main():
         "- **After adding files:** press FastDL sync on the host panel, then change the map (players download new sounds when they join).",
         "- **Without a recording** the moment is silent (or Half-Life 2's own voice, for Overwatch, with `lc_announce_stock` 1), and the words still show.",
         "",
-        "Contents: 1. The city's announcements (Overwatch and the Administrator) · 2. The radio · 3. The G-Man · 4. The dreams · 5. Citizens showing the way · 6. The Citizen Information clerk · 7. The old-timer · 8. Machines · 9. The Colonel · 10. What named citizens say · 11. What units say",
+        "Contents: 1. The city's announcements (Overwatch and the Administrator) · 2. The radio · 3. The G-Man · 4. The dreams · 5. Citizens showing the way · 6. The Citizen Information clerk · 7. The old-timer · 8. Machines · 9. The Captain · 10. What named citizens say · 11. What units say",
         "",
         "## 1. The city's announcements",
         "",
@@ -506,8 +576,7 @@ def main():
             "If the words you recorded differ, a `.txt` of the same name holds them. **Music** for any dream goes in `garrysmod/sound/livingcity/dreams/`, "
             "named for the dream's codeword (in brackets): `horse1.mp3`, `boxing1.mp3`; Dance Marathon's tempo goes in `dance1.txt` (just the BPM).",
             "",
-            "**The voices in the dark:** The Cheese Dream uses Half-Life 2's own citizens. Hooves and All uses Half-Life 2's hungry line too, unless you record "
-            "`horse_intro_male1.mp3` and `horse_intro_female1.mp3`.", ""]
+            "**The voices in the dark:** The Cheese Dream uses Half-Life 2's own citizens. Hooves and All uses Half-Life 2's hungry line too (always: the owner, 29 November).", ""]
     for heading, rowsfn in (("The strange dreams", dream_lines.strange), ("The propaganda dreams", dream_lines.propaganda)):
         doc += ["### " + heading, ""]
         if heading == "The propaganda dreams":
@@ -567,8 +636,8 @@ def main():
             if i.startswith(k): return v
         return "Between answers"
     rs = sorted([r for r in rows if r[0] == "colonel"], key=lambda r: r[1])
-    doc.extend(["", "## 9. The Colonel", "",
-                "The ghost by the quartermaster at the Resistance camp, seen only by the Resistance (the Lost Coast fisherman's head on a citizen's body, `lc_colonel_model`). Not Colonel Cubbage (Odessa's face, who answers her speeches) and not the old-timer in the city (the same head, his own lines above): weary, dry, kind underneath, a ghost who doesn't quite know it at first. "
+    doc.extend(["", "## 9. The Captain", "",
+                "The ghost by the quartermaster at the Resistance camp, seen only by the Resistance (called the Colonel until 29 November; Half-Life 2\'s balding grey citizen, `lc_colonel_model`). Not Colonel Cubbage (Odessa's face, who answers her speeches) and not the old-timer in the city (his own lines above): weary, dry, kind underneath, a ghost who doesn't quite know it at first. "
                 "Folder: **`garrysmod/sound/livingcity/colonel/`**. Only the player he's talking to hears these. Without a recording he's silent and the words show. "
                 "`job_unit` names a unit's designation where it says %s: record it without the number (\"Designation... still walking around\").",
                 "", "| Done | File | When | Says |", "|---|---|---|---|"])
@@ -813,6 +882,7 @@ def scripts(doc, street, units, group_of, order, done=frozenset(), rows=()):
     for f, where, w in NICE_GMAN:
         out.append("| `%s` | %s | %s |" % (f, where, w))
         batch.append(("gman_extra", "livingcity/gman/" + re.sub(r"\.\w+$", "", f), w))
+    owner_words([], batch)
     with open(os.path.join(HERE, "tools", "voice_batch.tsv"), "w", encoding="utf-8") as fh:
         fh.write("# Made by python3 _dev/voice_lines.py for _dev/tools/elevenlabs_batch.py: voice, file (under garrysmod/sound/, no ending), text\n")
         for v, path, text in batch:
@@ -847,7 +917,7 @@ def scripts(doc, street, units, group_of, order, done=frozenset(), rows=()):
                 n += 1
     out += more_scripts(doc, rows)
     NEW_ROWS[0] = 0
-    out[:] = tick_server(tick(out, done), load_missing(), scripts_folder)
+    out[:] = tick_server(tick(owner_words(out), done), load_missing(), scripts_folder)
     # what's left, near the top (after "How to use it")
     at = next((i for i, l in enumerate(out) if l.startswith("## How to use it")), 1)
     block = summary(load_missing())

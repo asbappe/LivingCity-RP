@@ -24,9 +24,9 @@ Ticked [x] below: the server already has it. Left to record, 357 files:
 - **machines** (`machines/`): 10 missing
 - **Colonel Cubbage** (`cubbage/`): 24 missing
 - **the Resistance's people** (`resistance/`): nothing missing
-- **added since the server's list was made**: 112 more rows (unticked below; run `lc_voice_missing` again after uploading and they are checked too)
+- **added since the server's list was made**: 41 more rows (unticked below; run `lc_voice_missing` again after uploading and they are checked too)
 
-Run `lc_voice_missing` on the server after uploading, and give Claude the list (or `data/livingcity/voice_missing.txt`) to update the ticks. The Colonel's own lines (the ghost) aren't checked by it.
+Run `lc_voice_missing` on the server after uploading, and give Claude the list (or `data/livingcity/voice_missing.txt`) to update the ticks. The Captain's own lines (the ghost) aren't checked by it.
 
 ## How to use it
 
@@ -120,55 +120,53 @@ Folder: `administrator/`. **Use the voice her existing recordings were made with
 
 | Done | File | When | Paste |
 |---|---|---|---|
-| [ ] | `socio_black_furious1.wav` | The city collapses to BLACK (also every 5 minutes while it lasts): open rebellion, the curfew and the shelling, in one | [furious, barely controlled, clipped] Citizens. The city has been overrun by its own ingratitude. Go indoors and stay there. Anyone in the open will be fired upon from the Nexus. This is not a request. |
-| [ ] | `jog1.wav` | The morning jog | [warm, motherly, smiling] Morning, everyone! Shoes on: time for our little jog. |
+| [x] | `socio_black_furious1.wav` | The city collapses to BLACK (also every 5 minutes while it lasts): open rebellion, the curfew and the shelling, in one | [motherly, stern, serious] Citizens; go home IMMEDIATELY and stay there. [pause] [accusing, furious]The TRAITORS are attempting to overrun the city in an attempt to harm all of us. Anyone out in the open will be fired upon from our noble protectors and from Overwatch headquarters. [pause][emphasis]THIS IS NOT A DRILL! |
 | [x] | `drill1.wav` | The morning drill | [warm, motherly, smiling] Into the yard, everyone, for our morning exercises. Stretch! |
 | [x] | `parade1.wav` | The morning parade | [warm, motherly, smiling] Parade time! Chins up, shoulders back, and let's show the city who we are. |
-| [ ] | `black_stand_furious1.wav` | Her last stand begins | [furious, barely controlled, clipped] So you have come for me. Come, then. You will not reach me. |
-| [ ] | `black_crushed_stern1.wav` | The uprising is crushed (time ran out) | [stern, cold, slowly] It is over. The city is mine again, and I will remember every one of you. |
-| [ ] | `suppressor_down_furious1.wav` | The suppression device is destroyed | [furious, barely controlled, clipped] They have silenced the Nexus. It changes nothing. |
-| [ ] | `speech_soon1.wav` | Her address is called: the city must gather (Overwatch's when a player Administrator calls it from her tablet; hers when the city gives it) | [warm, motherly, smiling] My dear citizens, I am going to speak to you all in a few minutes. Come and gather in front of the stand. I would so hate to miss anyone. |
-| [ ] | `speech_open1.wav` | Her speech, the opening | [warm, motherly, smiling] Citizens. Thank you for coming to hear me. Let us talk about the days behind us. |
-| [ ] | `speech_slogan1.wav` | Her speech her slogan, before the closing, every time | [warm, motherly, smiling] Love your neighbour, hate the traitor. |
-| [ ] | `speech_ev_deaths_firm1.wav` | Her speech, on what happened lately: when people were killed lately | [firm, composed, still kind] Blood has been spilled in our streets. Every life lost to violence is stolen from all of us. Violence solves nothing. It only invites more. |
-| [ ] | `speech_ev_arrests_firm1.wav` | Her speech, on what happened lately: when people were taken to the cells | [firm, composed, still kind] Civil Protection has been busy. No one taken to the cells was taken at random. They chose disorder, and disorder has a price. |
-| [ ] | `speech_ev_informers1.wav` | Her speech, on what happened lately: when citizens informed (she knows who) | [warm, motherly, smiling] To those of you who came forward and told us what you saw: thank you. You know who you are, and so do I. Your loyalty will not be forgotten. |
-| [ ] | `speech_ev_informer_hurt_stern1.wav` | Her speech, on what happened lately: when the Resistance hurt an informer | [stern, cold, slowly] Some of you were hurt for helping the city, beaten in the dark by cowards who call themselves liberators. Look at what they do to their own neighbours, and ask who your friends really are. |
-| [ ] | `speech_ev_taken_stern1.wav` | Her speech, on what happened lately: when the Resistance took someone (the cage, the chair, an execution) | [stern, cold, slowly] Citizens have been taken, dragged off by the so-called Resistance and questioned like animals. That is the freedom they offer you: a cage, and a chair. |
-| [ ] | `speech_ev_escape_stern1.wav` | Her speech, on what happened lately: when someone escaped | [stern, cold, slowly] Some who were held have run from where they belong. They will be found. And whoever hides them will stand beside them when they are. |
-| [ ] | `speech_ev_posters_firm1.wav` | Her speech, on what happened lately: when the city's posters were defaced | [firm, composed, still kind] Someone has been defacing the city's notices. A poster costs the Union very little. Replacing it will cost you your rations. |
-| [ ] | `speech_ev_theft_firm1.wav` | Her speech, on what happened lately: when there was stealing | [firm, composed, still kind] There has been stealing, from the city and from each other. A thief steals from everyone standing in this square. |
-| [ ] | `speech_ev_defiance_firm1.wav` | Her speech, on what happened lately: when people shouted at units or accused each other (a mind breaking) | [firm, composed, still kind] Voices have been raised at the officers who keep you safe. I understand frustration. I will not tolerate it in the street. |
-| [ ] | `speech_ev_sabotage_stern1.wav` | Her speech, on what happened lately: when someone sabotaged the city's work (a mind breaking) | [stern, cold, slowly] Machines have been broken and the city's work undone. Sabotage hurts no one but you. It is your water, your light, your bread. |
-| [ ] | `speech_ev_heavyhand_firm1.wav` | Her speech, on what happened lately: when a unit was brutal (a mind breaking) | [firm, composed, still kind] Some of you have seen our officers act firmly. Firmness is a kindness, in the end. It ends trouble before trouble ends you. |
-| [ ] | `speech_ev_drink1.wav` | Her speech, on what happened lately: when people took to drink (a mind breaking) | [warm, motherly, smiling] I hear some of you have found comfort in a bottle. I do not blame you. But a clear head is a loyal head. |
-| [ ] | `speech_ev_kindness1.wav` | Her speech, on what happened lately: when people shared food or steadied each other (a mind breaking) | [warm, motherly, smiling] And I have seen good things too: neighbours sharing their bread, calming each other's nerves. That is the city I am proud of. |
-| [ ] | `speech_ev_despair1.wav` | Her speech, on what happened lately: when people gave up hope (a mind breaking) | [warm, motherly, smiling] Some of you have lost hope. Do not. Hope is not something you are given. It is something you choose, every morning. |
-| [ ] | `speech_unrest_stern1.wav` | Her speech, on the state of the city: when the Resistance is strong | [stern, cold, slowly] There are those among you who whisper of freedom and mean only chaos. Every one of them you shelter is a debt your whole block will pay. |
-| [ ] | `speech_hunger1.wav` | Her speech, on the state of the city: when supply is low | [warm, motherly, smiling] I know the rations have been thin. I feel every empty bowl as if it were my own. Work your shifts, keep your quotas, and the trains will come. |
-| [ ] | `speech_order_firm1.wav` | Her speech, on the state of the city: when her authority is low | [firm, composed, still kind] Let me be clear, so no one can say they were not told. The rules of this city are not suggestions, and my authority is not in question. |
-| [ ] | `speech_morale1.wav` | Her speech, on the state of the city: when morale is low | [warm, motherly, smiling] I see tired faces, and I understand. But the lights are on, the streets are swept, and not one of you is alone. |
-| [ ] | `speech_calm1.wav` | Her speech, on the state of the city: when nothing much happened (a quiet few days) | [warm, motherly, smiling] These have been quiet days, days of order and honest work. The Union sees it. I see it. |
-| [ ] | `speech_mood_afraid1.wav` | Her speech, on the city's mood: when the city's people are frightened (the minds: stress high) | [warm, motherly, smiling] I can see fear in your faces. You have nothing to fear from me. Only from those who would set you against me. |
-| [ ] | `speech_mood_restless_firm1.wav` | Her speech, on the city's mood: when the city's people are restless (the minds: unrest high) | [firm, composed, still kind] There is a restlessness in this city. I feel it. Restlessness can be turned into work, or into ruin. Choose work. |
-| [ ] | `speech_mood_content1.wav` | Her speech, on the city's mood: when the city's people are at ease (the minds: stress low) | [warm, motherly, smiling] You look well: rested, fed and calm. Good. Keep it so. |
-| [ ] | `speech_close1.wav` | Her speech, the closing | [warm, motherly, smiling] Now go back to your work, and remember: this city is only as strong as each one of you. Glory to the Union. |
-| [ ] | `attempt_furious1.wav` | An attempt on her life at her address, three to five minutes after it (hers with nobody playing her, Overwatch's with a player in the post) | [furious, barely controlled, clipped] Citizens, this is your Administrator. A moment ago someone in this city tried to kill me. I am alive. I am unharmed. And I am not going anywhere. Go to your homes and let Civil Protection do its work. I will speak to you all very soon, and I will have a great deal to say. |
-| [ ] | `speech_attempt_open_stern1.wav` | Her speech after an attempt on her life: the opening | [stern, cold, slowly] Citizens. Look at me. I am still here. Not long ago, on this very spot, someone tried to kill your Administrator. |
-| [ ] | `speech_attempt_martyr_stern1.wav` | Her speech after an attempt on her life: herself | [stern, cold, slowly] I felt how close it came. I will carry that moment for the rest of my life. And do you know what I thought of? Not myself. I thought of you, and of who would look after you if I were gone. |
-| [ ] | `speech_attempt_you_stern1.wav` | Her speech after an attempt on her life: it was aimed at everyone | [stern, cold, slowly] That shot was not meant for me alone. It was aimed at your rations, your homes and your safety. Whoever strikes at me strikes at every one of you. |
-| [ ] | `speech_attempt_hero_stern1.wav` | Her speech after an attempt on her life: a soldier died on the grenade | [stern, cold, slowly] A soldier threw himself on a grenade that was meant for me. He did not hesitate. Ask yourselves whether you would have done the same, and remember him tonight. |
-| [ ] | `speech_attempt_guards_stern1.wav` | Her speech after an attempt on her life: her guards (no soldier died) | [stern, cold, slowly] My guards did not hesitate. They put themselves between me and death, as they do for you every day. Thank them when you pass them. Loudly. |
-| [ ] | `speech_attempt_enemy_stern1.wav` | Her speech after an attempt on her life: who did it | [stern, cold, slowly] And who did this? A coward. One of the so-called Resistance, who call themselves your liberators and shoot at a woman giving a speech. That is their courage. That is all they have to offer you. |
-| [ ] | `speech_attempt_caught_stern1.wav` | Her speech after an attempt on her life: the attacker is dead or in the cells | [stern, cold, slowly] The traitor has been dealt with. There was no mercy, and there will be none for the next one. |
-| [ ] | `speech_attempt_hunt_stern1.wav` | Her speech after an attempt on her life: the attacker is still free | [stern, cold, slowly] The traitor is still among you. Someone here knows the face, the name, the door. Tell Civil Protection and your block will eat well. Stay silent and your block will answer for it. |
-| [ ] | `speech_attempt_measures_stern1.wav` | Her speech after an attempt on her life: what it costs the city | [stern, cold, slowly] I never wanted checkpoints. I never wanted searches or curfews. But I will not apologise for keeping this city safe, and neither should you. Blame the ones who made it necessary. |
-| [ ] | `speech_attempt_resolve_stern1.wav` | Her speech after an attempt on her life: she is not going anywhere | [stern, cold, slowly] They wanted me afraid. They wanted this stand empty. I will stand here again tomorrow, and the day after, for as long as you need me. I am not going anywhere. |
-| [ ] | `question_names_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of a member of the Resistance | [stern, cold, slowly] Who sent you? |
-| [ ] | `question_supplies_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of a member of the Resistance | [stern, cold, slowly] Who armed you? |
-| [ ] | `question_hideout_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of a member of the Resistance | [stern, cold, slowly] Where do they meet? |
-| [ ] | `question_why_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of anyone else | [stern, cold, slowly] You tried to kill me. Why? |
-| [ ] | `question_who_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of anyone else | [stern, cold, slowly] Who put you up to it? |
+| [x] | `black_stand_furious1.wav` | Her last stand begins | [furious, barely controlled, clipped, maniacal] SO, you have come for me huh?[maniacal laughing] Come, then. [extreme maniacal laughing] FACE ME AND DIE! |
+| [x] | `black_crushed_stern1.wav` | The uprising is crushed (time ran out) | [stern, cold, slowly, exhausted] It is over. [long pause]The city is mine again, and we will remember what you all did, [quietly]both good and bad. |
+| [x] | `suppressor_down_furious1.wav` | The suppression device is destroyed | [furious, barely controlled, clipped] The traitors have managed to penetrate Overwatch headquarters and have destroyed the suppression device. [pause] But it changes nothing! [pause]COME FACE ME YOU BALL-LESS BASTARDS! |
+| [x] | `speech_soon1.wav` | Her address is called: the city must gather (Overwatch's when a player Administrator calls it from her tablet; hers when the city gives it) | [warm, motherly, smiling] My dear citizens, I will be speaking to you all in a few minutes. Come and gather together and let us have a heart to heart. I would so hate to miss anyone. |
+| [x] | `speech_open1.wav` | Her speech, the opening | [warm, motherly, welcoming]Citizens, welcome and thank you for coming.[pause] Let us talk about what we have experienced over the previous days, and how we can grow together through these shared experiences. |
+| [x] | `speech_slogan1.wav` | Her speech her slogan, before the closing, every time | [warm, motherly, smiling] Love your neighbour, hate the traitor. |
+| [x] | `speech_ev_deaths_firm1.wav` | Her speech, on what happened lately: when people were killed lately | [firm, composed, still kind] As we are all aware, blood has been spilled on our streets. [long pause][motherly, compassionate, caring]Every life lost to this pointless violence is a life stolen not only from the victim, but from us all. [pause] [firm, composed, still kind]Violence solves nothing and only begets more violence. [firm] Take that as advice and a "warning". [very long pause][pause] [motherly, lecturing, belittling]This is why it is SO important to work with your trusted Civil Protection officers by not only complying and being respectful, but also to inform of any suspicious activity. [suggestive]And as if that wasn't enough, any information that results in justice being served, will result in a credit stipend. |
+| [x] | `speech_ev_arrests_firm1.wav` | Her speech, on what happened lately: when people were taken to the cells | [firm, composed, still kind] Civil Protection has been busy lately. Rest assured, every single person taken to the cells was taken for your protection and the well-being of us all. They chose disorder and harm, and will pay the appropriate price. |
+| [x] | `speech_ev_informers1.wav` | Her speech, on what happened lately: when citizens informed (she knows who) | [warm, motherly, nurturing] To those of you who came forward and told us what you saw: thank you. You know who you are, and so do I. Your secret is safe with us, your loyalty will not be forgotten. [suggestive] And to everyone else, keep in mind that loyalty is its own reward, but a few extra credits never hurt! |
+| [x] | `speech_ev_informer_hurt_stern1.wav` | Her speech, on what happened lately: when the Resistance hurt an informer | [motherly, sympathetic, regretful, slowly] I have been informed that some of you were hurt for helping the city.[pause][motherly, stern, frustrated, protective] Beaten in the dark by cowards who call themselves liberators. [accusingly] Look at what they do to their own neighbours, and ask who your friends really are. [righteous anger] I promise our protectors and myself will avenge you and every innocent citizen those cowards dare to lay a finger on.[long pause] [menacing, threatening, slowly] Traitors BEWARE! |
+| [x] | `speech_ev_taken_stern1.wav` | Her speech, on what happened lately: when the Resistance took someone (the cage, the chair, an execution) | [stern, cold, slowly] Fellow citizens have been taken;[pause] [frustrated, slowly]kidnapped by the so-called "Resistance", who have beaten and caged innocents like rabid animals. [long pause][accusing, aggressive]THAT is the freedom they offer you: a cage and a closed fist. [motherly, pleading] Please inform a Civil Protection unit if you happen to know something, no questions asked. [motherly, tenderly, compassionately]The sooner we find them, the sooner we can save them. |
+| [x] | `speech_ev_escape_stern1.wav` | Her speech, on what happened lately: when someone escaped | [stern, cold, slowly] This may be an uncomfortable topic, but I believe in transparency and honesty. [pause] Some who were incarcerated for endangering you and your neighbours, have escaped. [very long pause] Please do not panic, and rest assured: [emphasised, slowly, firm]They will be found. [firm]And anyone who defends or hides such dregs of society are no better, and will be dealt with accordingly for endangering all our lives. [motherly, pleading] If you have any information relating to their current whereabouts, please inform Civil Protection immediately. [suggestive]Honesty and integrity come with rewards beyond the metaphorical. |
+| [x] | `speech_ev_posters_firm1.wav` | Her speech, on what happened lately: when the city's posters were defaced | [firm, composed, still kind] A traitor has recently defaced the city's notices. [convincingly]Imagine if that traitor instead put their efforts and energies towards helping their neighbours, their city, or even themselves? [motherly, pity, disappointed] It is sad to watch some people fall into derangement and destruction rather than caring and helping their fellow citizens. [motherly, pleading] If you see any of this unfortunate activity, please report it to Civil Protection straight away, and help all of us work together to make our city a better place. |
+| [x] | `speech_ev_theft_firm1.wav` | Her speech, on what happened lately: when there was stealing | [firm, composed, disappointed] Unfortunately there have been thefts lately, from the city and from each other. [firm]Make no mistake, a thief steals from everyone standing here and everyone you care about. [long pause] [convincingly]How can we expect more rations, cleaner water, and a raised standard of living and mutual respect for one another when there are wolves among us, taking what they did not work for? Taking from YOU!? [pause] [motherly, pleading]For the sake of all of us and for yourself, please report any theft or law-breaking of any kind to your nearest Civil Protection unit, [motherly, hopeful]and help make our city a better place. |
+| [x] | `speech_ev_defiance_firm1.wav` | Her speech, on what happened lately: when people shouted at units or accused each other (a mind breaking) | [firm, composed, still kind] Voices have been raised at the officers who keep you safe. [pause] [stern]I understand ignorant and short-sighted frustration happens in our weakest moments but I will not tolerate disrespect. [scolding]Any perpetrators should be ashamed of themselves after all our officers sacrifice for us, every single day. [intense scolding, shaming]Shame on you. |
+| [x] | `speech_ev_sabotage_stern1.wav` | Her speech, on what happened lately: when someone sabotaged the city's work (a mind breaking) | [stern, cold, slowly] Machines have been broken and the city's work undone. Sabotage hurts no one but you. It is your water, your light, your bread, your city, and your well-being. Let's all work together to build rather than destroy. |
+| [x] | `speech_ev_heavyhand_firm1.wav` | Her speech, on what happened lately: when a unit was brutal (a mind breaking) | [cautious, composed, motherly] Some of you have seen our officers act firmly, and abounding in love and care as good neighbours should, you have voiced concern. I applaud you for such empathy and altruism. [pause] [motherly, belittling, firm] But let me be clear: our officers are highly trained professionals, and firmness is a loving kindness, just like a parent firmly disciplining their spawn, sometimes officers must be firm to protect all of us, which includes protecting you. |
+| [x] | `speech_ev_drink1.wav` | Her speech, on what happened lately: when people took to drink (a mind breaking) | [warm, motherly, pity] I hear some of you have found comfort in the bottle, and I do not blame you. You all deserve a reward for your efforts. [warm, motherly, belittling]But keep in mind that we all have a responsibility to ensure our work is not negatively impacted by our leisure. [pause]A clear head when there's work to be done not only improves your productivity, it helps keep everyone safe and alert. So please, drink responsibly. |
+| [x] | `speech_ev_kindness1.wav` | Her speech, on what happened lately: when people shared food or steadied each other (a mind breaking) | [warm, motherly, smiling] And I have seen good things too: neighbours sharing their rations and bread, helping those struggling, and calming each other's nerves. [pause][warm, motherly, uplifting]THAT is the citizen I am proud of. THAT is the city I am proud of. And THAT is the worker we are all proud of. When you show kindness, YOU are the shining star of OUR city. |
+| [x] | `speech_ev_despair1.wav` | Her speech, on what happened lately: when people gave up hope (a mind breaking) | [warm, motherly, pity] I have heard and seen that some of you have lost hope. Please, please do not. [pause][motherly, warm, encouraging]Hope is not something you are given. It is something you choose, every morning. And something that swells up inside you as you help your neighbour and help your city with your important and essential work. [long pause][motherly, warm, smiling, reassuring, slow] Remember: work will set you free. |
+| [x] | `speech_unrest_stern1.wav` | Her speech, on the state of the city: when the Resistance is strong | [stern, suspicious, slowly] There are some who are spreading whispers of "freedom" and "liberation". [motherly, pity]Poor, deluded souls! [contempt, motherly] What is this freedom they have no knowledge of and spout?[short pause][accusing, arguing] Freedom to be torn apart by the infestation? Freedom to be hunted and eaten alive by endless swarms of antlions? Freedom to be enslaved by roving bands of starving, cannibalistic savages? [long pause] [slow, calculated, emphasized]Freedom and liberation mean only chaos. [pause] [motherly, scornful, threatening]Anyone who spreads falsehoods and lies, to ensnare your neighbours in dangerous rhetoric may find themselves liberated of the protection of our walls, outside of which they will be "FREE" to die and suffer as awful a death as they deserve. |
+| [x] | `speech_hunger1.wav` | Her speech, on the state of the city: when supply is low | [motherly, belittling] I know the rations have been thin lately, and I also feel the allure of gluttony; that insatiable desire to always have more and more, no matter the cost. [long pause]But sometimes a little humility is good for us too. If we all work our shifts, keep our quotas, and maintain order, then help will come. [motherly, trustworthy, smiling] I promise. |
+| [x] | `speech_order_firm1.wav` | Her speech, on the state of the city: when her authority is low | [firm, composed, still kind] Let me be clear, so no one can say they were not told. The rules of this city are not suggestions, and my authority is not in question. |
+| [x] | `speech_morale1.wav` | Her speech, on the state of the city: when morale is low | [warm, motherly, smiling] I see tired faces, and I understand. But the lights are on, the streets are swept, and not one of you is alone. Because I am here for you, always. |
+| [x] | `speech_calm1.wav` | Her speech, on the state of the city: when nothing much happened (a quiet few days) | [warm, motherly, smiling] These have been quiet days, days of order and honest work. The Union sees it. I see it. And I SO appreciate it,[pause] thank you for all your hard work and help keeping this city so perfect. |
+| [x] | `speech_mood_afraid1.wav` | Her speech, on the city's mood: when the city's people are frightened (the minds: stress high) | [sympathy, motherly] I can see fear in your faces. [pause][exaggerated smiling, exaggerated kindness]You have nothing to fear from me! [long pause] [intimidating]You only have to fear those who would set you against me. [menacing]And I can assure you, they have MUCH to fear from me. |
+| [x] | `speech_mood_restless_firm1.wav` | Her speech, on the city's mood: when the city's people are restless (the minds: unrest high) | [firm, composed, still kind] There is a restlessness in this city. I feel it. [pause] Restlessness can be turned into productivity, or into ruin. [pause]Choose productivity, and we'll all be happier for it. |
+| [x] | `speech_mood_content1.wav` | Her speech, on the city's mood: when the city's people are at ease (the minds: stress low) | [warm, motherly, smiling] You look well: rested, fed and calm. Good. Keep it so. |
+| [x] | `speech_close1.wav` | Her speech, the closing | [warm, motherly, smiling] Now go back to your work, and remember: this city is only as strong as each one of you. Glory to the Union. |
+| [x] | `attempt_furious1.wav` | An attempt on her life at her address, three to five minutes after it (hers with nobody playing her, Overwatch's with a player in the post) | [furious, barely controlled, clipped] Citizens! This is your Administrator. [long pause]A moment ago someone in this city tried to kill me. I am alive. I am unharmed. And I am not going anywhere. [pause]Stay in your homes and let our protectors do their work. [pause]I will speak to you all very soon, and I will have a great deal to say. [unhinged, clenching teeth, furious] But first, I have traitor scum to deal with! |
+| [x] | `speech_attempt_open_stern1.wav` | Her speech after an attempt on her life: the opening | [stern, cold, slowly] Citizens. Look at me. I am still here. Not long ago, on this very spot, someone tried to kill your Administrator. |
+| [x] | `speech_attempt_martyr_stern1.wav` | Her speech after an attempt on her life: herself | [stern, cold, slowly] I felt how close death came. [very long pause][voice breaking, quietly]I will carry that moment for the rest of my life. [very long pause][warm]And do you know what I thought of? [long pause]Not myself. [pause]No, I thought of all of you, and of who would look after you if I were gone. |
+| [x] | `speech_attempt_you_stern1.wav` | Her speech after an attempt on her life: it was aimed at everyone | [stern, cold, slowly] That shot was not meant for me alone. [very long pause]It was aimed at YOU. [long pause]It was aimed at your rations, your homes, and your safety. Whoever strikes at me strikes at every one of you. [long pause] [warm, slow] We are all in this together. |
+| [x] | `speech_attempt_hero_stern1.wav` | Her speech after an attempt on her life: a soldier died on the grenade | [stern, cold, slowly] A soldier threw himself on a grenade that was meant for me. He did not hesitate. Ask yourselves whether you would have done the same, and remember him tonight. He was, no, he IS the hero of this city; an example of selflessness, honour, and sacrifice. |
+| [x] | `speech_attempt_guards_stern1.wav` | Her speech after an attempt on her life: her guards (every time) | [stern, cold, slowly] Our protectors did not hesitate. They put themselves between me and death, as they do for all of us everyday. I offer my heartfelt thanks and gratitude to them for their bold actions and swift response in this event, and every day. When you pass them, you should feel obliged and compelled to thank them for their service and sacrifice. |
+| [x] | `speech_attempt_enemy_stern1.wav` | Her speech after an attempt on her life: who did it | [stern, cold, slowly] And who did this? A cowardly traitor. One of the so-called Resistance, who falsely call themselves your liberators yet shoot at an unarmed person giving a speech. That is their courage. That is all they have to offer. |
+| [x] | `speech_attempt_caught_stern1.wav` | Her speech after an attempt on her life: the attacker is dead or in the cells | [stern, cold, slowly] The traitor has been dealt with, by me personally. Justice was served, meaning there was no mercy, and there will be none for all traitors. |
+| [x] | `speech_attempt_hunt_stern1.wav` | Her speech after an attempt on her life: the attacker is still free | [stern, cold, slowly] The traitor is still among you. Undoubtedly, someone here knows where the traitor is. Tell Civil Protection and you will be rewarded, both conscientiously and materially. Stay silent and everyone will suffer! |
+| [x] | `speech_attempt_measures_stern1.wav` | Her speech after an attempt on her life: what it costs the city | [stern, cold, slowly] I never wanted checkpoints. I never wanted searches or curfews. But I will not apologise for keeping this city safe, and neither should you. DEATH TO TRAITORS! |
+| [x] | `speech_attempt_resolve_stern1.wav` | Her speech after an attempt on her life: she is not going anywhere | [stern, cold, slowly] They wanted this stand empty. And now they want us afraid. I will stand here again tomorrow, and the day after, and every day after that, for as long as you need me. I am not going anywhere. |
+| [x] | `question_resistance_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of a member of the Resistance | [stern, cold, slowly] Are you a member of the Resistance? A rebel? One of those traitors? |
+| [x] | `question_hideout_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of a member of the Resistance | [stern, cold, slowly] Where do they meet? |
+| [x] | `question_why_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of anyone else | [stern, cold, slowly] You tried to kill me. WHY?! |
+| [x] | `question_who_stern1.wav` | The city's own Administrator questions whoever tried to kill her, in the cells: asked of anyone else | [stern, cold, slowly] Who put you up to it? And where are they?! |
 | [ ] | `shelled_stern1.wav` | Headcrab canisters come down on a district the Resistance hold (as they come in) | [stern, cold, slowly] Some of our city was given over to troublemakers. We are taking it back. Stay indoors, and keep well away from the canisters. |
 | [ ] | `execution_furious1.wav` | A public execution at the wall is called, two minutes ahead (the name is on screen, never in the recording) | [furious, barely controlled, clipped] An enemy of our city will answer for their crimes at the wall. Come and see that justice is done. |
 | [ ] | `rebel_killing_stern1.wav` | The Combine learn the Resistance killed someone (a body found, or witnesses); the name is on screen, never in the recording | [stern, cold, slowly] They took one of our own and murdered them. They call it freedom. Love your neighbour, hate the traitor. |
@@ -272,18 +270,18 @@ Folder: `citizens/`. Paste each line twice: once with the man's voice (save as t
 | [x] | `say_saw_beating_male1` | `say_saw_beating_female1` | [under their breath, tense] Don't look. Just keep walking. |
 | [x] | `say_saw_death_male1` | `say_saw_death_female1` | [horrified, gasping] Oh God. Oh God, no. |
 | | | | **Other** |
-| [ ] | `say_small_button_male1` | `say_small_button_female1` | [casual, absent-minded] I lost a button off my coat. I keep looking down for it. |
-| [ ] | `say_small_cat_male1` | `say_small_cat_female1` | [casual, dreamy] Did you ever have a cat? [pause] I think I had a cat once. |
-| [ ] | `say_small_crust_male1` | `say_small_crust_female1` | [casual, wistful] If you ever find bread with a crust that crunches, tell me. |
-| [ ] | `say_small_neighbor_male1` | `say_small_neighbor_female1` | [casual, tired] My neighbor hums through the wall. Same three notes, every night. |
-| [ ] | `say_small_pigeon_male1` | `say_small_pigeon_female1` | [casual, wry] There's a pigeon on my windowsill. I'm pretty sure it hates me. |
-| [ ] | `say_small_rain_male1` | `say_small_rain_female1` | [casual, resigned] Looks like rain again. [pause] It always looks like rain. |
-| [ ] | `say_small_shoes_male1` | `say_small_shoes_female1` | [casual, mildly annoyed] My shoes squeak now. Both of them. [pause] Since Tuesday. |
-| [ ] | `say_small_soup_male1` | `say_small_soup_female1` | [casual, puzzled] I had the strangest dream about soup last night. |
-| [ ] | `say_small_stairs_male1` | `say_small_stairs_female1` | [casual, grumbling] Lift's broken again. Eight floors. My knees hate me. |
-| [ ] | `say_small_tiles_male1` | `say_small_tiles_female1` | [casual, oddly proud] I counted the tiles in my hallway. Two hundred and twelve. |
-| [ ] | `say_small_tune_male1` | `say_small_tune_female1` | [casual, half laughing] I can't get that tune from the speakers out of my head. |
-| [ ] | `say_small_water_male1` | `say_small_water_female1` | [casual, thoughtful] The water tastes different this week. [pause] Not worse. Just different. |
+| [x] | `say_small_button_male1` | `say_small_button_female1` | [casual, absent-minded] I lost a button off my coat. I think my bunkmate stole it. |
+| [x] | `say_small_cat_male1` | `say_small_cat_female1` | [casual, dreamy] Did you ever have a cat? [pause] I think I had a cat once. |
+| [x] | `say_small_crust_male1` | `say_small_crust_female1` | [casual, wistful] If you ever find bread with a crust that crunches, tell me. |
+| [x] | `say_small_neighbor_male1` | `say_small_neighbor_female1` | [casual, tired] My neighbor hums through the wall. Same three notes, all night every night. |
+| [x] | `say_small_pigeon_male1` | `say_small_pigeon_female1` | [casual, wry] There's a pigeon on my windowsill. I'm pretty sure it hates me. |
+| [x] | `say_small_rain_male1` | `say_small_rain_female1` | [casual, resigned] Looks like rain again. [pause] It always looks like rain. |
+| [x] | `say_small_shoes_male1` | `say_small_shoes_female1` | [casual, mildly annoyed] My shoes squeak now. Both of em. [pause] [sarcastic] I can blame the traitors, eh? |
+| [x] | `say_small_soup_male1` | `say_small_soup_female1` | [casual, puzzled] I had the strangest dream about soup last night. |
+| [x] | `say_small_stairs_male1` | `say_small_stairs_female1` | [casual, grumbling] Lift's broken again. My knees hate me AND the eight flights of stairs. |
+| [x] | `say_small_tiles_male1` | `say_small_tiles_female1` | [casual, oddly proud] I counted the tiles in the hallway. Two hundred and twelve. |
+| [x] | `say_small_tune_male1` | `say_small_tune_female1` | [casual, half laughing] I can't get that tune from the speakers out of my head. |
+| [x] | `say_small_water_male1` | `say_small_water_female1` | [casual, thoughtful] The water tastes different this week. [pause] Not worse. Just different. |
 
 ## What units say
 
@@ -381,32 +379,32 @@ Folder: `resistance/`. Fighters, lookouts, the quartermaster and the medic speak
 
 | Done | File | Paste |
 |---|---|---|
-| [ ] | `busy_male1` | [tired, wary, plain] I'm busy. Ask someone else. |
-| [ ] | `busy_female1` | [tired, wary, plain] I'm busy. Ask someone else. |
-| [ ] | `head_back_male1` | [tired, wary, plain] Right. I'll head back. |
-| [ ] | `head_back_female1` | [tired, wary, plain] Right. I'll head back. |
-| [ ] | `medic_broke_male1` | [tired, wary, plain] You don't have the credits, friend. Sorry. |
-| [ ] | `medic_broke_female1` | [tired, wary, plain] You don't have the credits, friend. Sorry. |
-| [ ] | `medic_charge_male1` | [tired, wary, plain] I hate to charge, but these don't grow on trees. |
-| [ ] | `medic_charge_female1` | [tired, wary, plain] I hate to charge, but these don't grow on trees. |
-| [ ] | `medic_fine_male1` | [tired, wary, plain] You look fine to me. Come back when you're bleeding. |
-| [ ] | `medic_fine_female1` | [tired, wary, plain] You look fine to me. Come back when you're bleeding. |
-| [ ] | `medic_hurt_male1` | [tired, wary, plain] Hurt? I can patch you up. |
-| [ ] | `medic_hurt_female1` | [tired, wary, plain] Hurt? I can patch you up. |
-| [ ] | `meet_there_male1` | [tired, wary, plain] We'll meet you there. |
-| [ ] | `meet_there_female1` | [tired, wary, plain] We'll meet you there. |
-| [ ] | `not_earned_male1` | [tired, wary, plain] Who are you? Get someone who's earned it to ask me. |
-| [ ] | `not_earned_female1` | [tired, wary, plain] Who are you? Get someone who's earned it to ask me. |
-| [ ] | `on_watch_male1` | [tired, wary, plain] I'm on watch. Find someone else. |
-| [ ] | `on_watch_female1` | [tired, wary, plain] I'm on watch. Find someone else. |
-| [ ] | `parade_male1` | [tired, wary, plain] Any more and you're a parade. |
-| [ ] | `parade_female1` | [tired, wary, plain] Any more and you're a parade. |
-| [ ] | `qm_chip_male1` | [tired, wary, plain] Is that a Combine chip? Don't wave it about. Take it to the lab, the doc will decode it. |
-| [ ] | `qm_chip_female1` | [tired, wary, plain] Is that a Combine chip? Don't wave it about. Take it to the lab, the doc will decode it. |
-| [ ] | `qm_greet_male1` | [tired, wary, plain] What do you need? |
-| [ ] | `qm_greet_female1` | [tired, wary, plain] What do you need? |
-| [ ] | `qm_stranger_male1` | [tired, wary, plain] I don't know you. But if you've brought something for the fight, I'll take it. |
-| [ ] | `qm_stranger_female1` | [tired, wary, plain] I don't know you. But if you've brought something for the fight, I'll take it. |
+| [x] | `busy_male1` | [tired, wary, plain] I'm busy. Ask someone else. |
+| [x] | `busy_female1` | [tired, wary, plain] I'm busy. Ask someone else. |
+| [x] | `head_back_male1` | [tired, wary, plain] Right. I'll head back. |
+| [x] | `head_back_female1` | [tired, wary, plain] Right. I'll head back. |
+| [x] | `medic_broke_male1` | [tired, wary, plain] You don't have the credits, friend. Sorry. |
+| [x] | `medic_broke_female1` | [tired, wary, plain] You don't have the credits, friend. Sorry. |
+| [x] | `medic_charge_male1` | [tired, wary, plain] I hate to charge, but these don't grow on trees. |
+| [x] | `medic_charge_female1` | [tired, wary, plain] I hate to charge, but these don't grow on trees. |
+| [x] | `medic_fine_male1` | [tired, wary, plain] You look fine to me. Come back when you're bleeding. |
+| [x] | `medic_fine_female1` | [tired, wary, plain] You look fine to me. Come back when you're bleeding. |
+| [x] | `medic_hurt_male1` | [tired, wary, plain] You hurt? I can patch you up. |
+| [x] | `medic_hurt_female1` | [tired, wary, plain] You hurt? I can patch you up. |
+| [x] | `meet_there_male1` | [tired, wary, plain] We'll meet you there. |
+| [x] | `meet_there_female1` | [tired, wary, plain] We'll meet you there. |
+| [x] | `not_earned_male1` | [tired, wary, plain] Who are you? Get someone who's earned it to ask me. |
+| [x] | `not_earned_female1` | [tired, wary, plain] Who are you? Get someone who's earned it to ask me. |
+| [x] | `on_watch_male1` | [tired, wary, plain] I'm on watch. Find someone else. |
+| [x] | `on_watch_female1` | [tired, wary, plain] I'm on watch. Find someone else. |
+| [x] | `parade_male1` | [tired, wary, plain] Any more and you're a parade. |
+| [x] | `parade_female1` | [tired, wary, plain] Any more and you're a parade. |
+| [x] | `qm_chip_male1` | [tired, wary, plain] Is that a Combine chip? Don't wave it about. Take it to the lab, the doc will decode it. |
+| [x] | `qm_chip_female1` | [tired, wary, plain] Is that a Combine chip? Don't wave it about. Take it to the lab, the doc will decode it. |
+| [x] | `qm_greet_male1` | [tired, wary, plain] What do you need? |
+| [x] | `qm_greet_female1` | [tired, wary, plain] What do you need? |
+| [x] | `qm_stranger_male1` | [tired, wary, plain] I don't know you. But if you've brought something for the fight, I'll take it. |
+| [x] | `qm_stranger_female1` | [tired, wary, plain] I don't know you. But if you've brought something for the fight, I'll take it. |
 | [ ] | `saw_you_male1` | [tired, wary, plain] We saw what you did. You're with us now. |
 | [ ] | `saw_you_female1` | [tired, wary, plain] We saw what you did. You're with us now. |
 
@@ -446,16 +444,14 @@ Folder: `overwatch/`. Overwatch: the same voice as his existing recordings. **Ev
 | [x] | `train_arrival1` | A train arrives | [intimidating, overly enunciating, robotic, very slow] Attention: new arrivals at the platform. Proceed to Civil Intake. |
 | [x] | `welcome1` | Someone joins the server (just for them) | [intimidating, overly enunciating, robotic, very slow] Attention, new resident: report to Civil Intake for registration. |
 | [x] | `ambient1` | General city announcements now and then (also her addresses, with lc_breen_broadcasts 1) | [intimidating, overly enunciating, robotic, very slow] Attention, residents: inaction is conspiracy. Report suspicious behavior. |
-| [ ] | `jog1` | The morning jog | [intimidating, overly enunciating, robotic, very slow] Attention, residents: morning exercise. Assemble for the run. |
-| [ ] | `drill1` | The morning drill | [intimidating, overly enunciating, robotic, very slow] Attention, residents: morning drill. Assemble in the yard. |
-| [ ] | `parade1` | The morning parade | [intimidating, overly enunciating, robotic, very slow] Attention, residents: assemble for the parade. |
-| [ ] | `black_stand1` | Her last stand begins | [intimidating, overly enunciating, robotic, very slow] Overwatch acknowledges incursion at the Nexus. All units, converge and protect the Administrator. |
-| [ ] | `black_fallen1` | She's dead (always Overwatch's: she can't announce her own death) | [intimidating, overly enunciating, robotic, very slow] Administrator biosignal lost. City administration suspended. All units, fall back to the Nexus. |
-| [ ] | `black_crushed1` | The uprising is crushed (time ran out) | [intimidating, overly enunciating, robotic, very slow] Incursion contained. Sociostability restoring. Remain indoors. |
-| [ ] | `suppressor_down1` | The suppression device is destroyed | [intimidating, overly enunciating, robotic, very slow] Alert: Nexus suppression device offline. All units, contain and repair. |
+| [x] | `drill1` | The morning drill | [intimidating, overly enunciating, robotic, very slow] Attention, residents: morning drill. Assemble in the yard. |
+| [x] | `parade1` | The morning parade | [intimidating, overly enunciating, robotic, very slow] Attention, residents: assemble for the parade. |
+| [x] | `black_stand1` | Her last stand begins | [intimidating, overly enunciating, robotic, very slow] Overwatch acknowledges incursion at the Nexus. All units, converge and protect the Administrator. |
+| [x] | `black_fallen1` | She's dead (always Overwatch's: she can't announce her own death) | [intimidating, overly enunciating, robotic, very slow] Administrator biosignal lost. City administration suspended. All units, fall back to the Nexus. |
+| [x] | `black_crushed1` | The uprising is crushed (time ran out) | [intimidating, overly enunciating, robotic, very slow] Incursion contained. Sociostability restoring. Remain indoors. |
+| [x] | `suppressor_down1` | The suppression device is destroyed | [intimidating, overly enunciating, robotic, very slow] Alert: Nexus suppression device offline. All units, contain and repair. |
 | [ ] | `speech_soon1` | Her address is called: the city must gather (Overwatch's when a player Administrator calls it from her tablet; hers when the city gives it) | [intimidating, overly enunciating, robotic, very slow] Attention, all residents: the City Administrator will address the city. Report to the assembly point immediately. Attendance is mandatory. |
-| [ ] | `attempt1` | An attempt on her life at her address, three to five minutes after it (hers with nobody playing her, Overwatch's with a player in the post) | [intimidating, overly enunciating, robotic, very slow] Attention, all units: an attempt has been made on the life of the City Administrator. The Administrator is secure. All sectors are sealed. Locate and apprehend the assailant. |
-| [ ] | `hunt1` | A hunt for whoever tried to kill her begins: Dispatch to the units, heard on their radios only, in sound only (never the PA, no words on screen); give it the unit lines' radio sound | [intimidating, overly enunciating, robotic, very slow] All units: an attempt was made on the Administrator's life. The suspect is at large. Take them alive. |
+| [x] | `attempt1` | An attempt on her life at her address, three to five minutes after it (hers with nobody playing her, Overwatch's with a player in the post) | [intimidating, overly enunciating, robotic, very slow] Attention, all units: an attempt has been made on the life of the City Administrator. The Administrator is secure. All sectors are sealed. Locate and apprehend the assailant. |
 | [ ] | `shelled1` | Headcrab canisters come down on a district the Resistance hold (as they come in) | [intimidating, overly enunciating, robotic, very slow] Biotic ordnance deployed on an anticivil sector. Residents, remain indoors. Do not approach the canisters. |
 | [ ] | `execution1` | A public execution at the wall is called, two minutes ahead (the name is on screen, never in the recording) | [intimidating, overly enunciating, robotic, very slow] Attention: a public execution of an enemy of the city will take place at the wall. Citizens, attend. |
 | [ ] | `rebel_killing1` | The Combine learn the Resistance killed someone (a body found, or witnesses); the name is on screen, never in the recording | [intimidating, overly enunciating, robotic, very slow] Attention: anticivil elements have murdered a citizen. Report all knowledge of their whereabouts. |
@@ -489,51 +485,51 @@ Folder: `dreams/voice/`. Each dream has its own speakers (the column Who); desig
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `cheese_hello1.mp3` | The Heads in the Sky | [a choir of giant floating heads, humming, slow, warm, reverb-heavy and slightly off-key] Cheeeeese. Cheeeeeeeese. |
-| [ ] | `cheese_gold1.mp3` | The Heads in the Sky | [the same choir, suddenly excited, overlapping, high-pitched] The golden cheese! The golden cheese! |
+| [x] | `cheese_hello1.mp3` | The Heads in the Sky | [a choir of giant floating heads, humming, slow, warm, reverb-heavy and slightly off-key] Cheeeeese. Cheeeeeeeese. |
+| [x] | `cheese_gold1.mp3` | The Heads in the Sky | [the same choir, suddenly excited, overlapping, high-pitched] The golden cheese! The golden cheese! |
 
 ### Musical Chairs (`chairs`)
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `chairs_hello1.mp3` | The Music Man | [a cheerful old game-show host, a little too close to the microphone] Ladies and gentlemen, musical chairs! When the music stops... sit. |
-| [ ] | `chairs_sit1.mp3` | The Music Man | [the game-show host, sudden and loud] SIT! |
+| [x] | `chairs_hello1.mp3` | The Music Man | [a cheerful old game-show host, a little too close to the microphone] Ladies and gentlemen, musical chairs! When the music stops... sit. |
+| [x] | `chairs_sit1.mp3` | The Music Man | [the game-show host, sudden and loud] SIT! |
 
 ### Wings (`flying`)
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `flying_hello1.mp3` | A Gentle Voice | [a soft, kind, dreamy narrator, almost whispering] Go on. You always knew you could. Just... flap. |
+| [x] | `flying_hello1.mp3` | A Gentle Voice | [a soft, kind, dreamy narrator, almost whispering] Go on. You always knew you could. Just... flap. |
 
 ### It's Raining Melons (`melons`)
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `melons_hello1.mp3` | The Weatherman | [a chirpy TV weatherman, completely serious about it] Today's forecast: melons. Heavy melons, with a chance of lead. |
+| [x] | `melons_hello1.mp3` | The Weatherman | [a chirpy TV weatherman, completely serious about it] Today's forecast: melons. Heavy melons, with a chance of lead. |
 
 ### Hooves and All (`horse`)
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `horse_intro_male1.mp3` | A Hungry Man | [a weary, starving working man, far away, as if from the end of a long tunnel (replaces Half-Life 2's line)] I'm so hungry... I could eat a horse. |
-| [ ] | `horse_intro_female1.mp3` | A Hungry Woman | [a tired, starving woman, distant and dreamy (replaces Half-Life 2's line)] I'm so hungry... I could eat a horse. |
-| [ ] | `horse_grigori11.mp3` | Father Grigori | [an old, wild-eyed priest with a booming, theatrical voice, laughing between words] Back! Back to the pit, foul beast! |
-| [ ] | `horse_grigori21.mp3` | Father Grigori | [the old priest, delighted and horrified at once] It will not die! Why will it not die?! |
-| [ ] | `horse_grigori31.mp3` | Father Grigori | [the old priest, preaching at the top of his lungs] Eat, my children! Eat, while it stands still! |
-| [ ] | `horse_grigori41.mp3` | Father Grigori | [the old priest, proud and completely mad] I have been shooting this horse since the old days. I will shoot it until the end of days! |
-| [ ] | `horse_grigori51.mp3` | Father Grigori | [the old priest, cackling] Hah! Feel the wrath of the Lord, and buckshot! |
-| [ ] | `horse_grigori61.mp3` | Father Grigori | [the old priest, suddenly quiet and tender] Hooves and all, children. Hooves and all. |
+| [x] | `horse_grigori11.mp3` | Father Grigori | [an old, wild-eyed priest with a booming, theatrical voice, laughing between words] Back! Back to the pit, foul beast! |
+| [x] | `horse_grigori21.mp3` | Father Grigori | [the old priest, delighted and horrified at once] It will not die! Why will it not die?! |
+| [x] | `horse_grigori31.mp3` | Father Grigori | [the old priest, preaching at the top of his lungs] Eat, my children! Eat, while it stands still! |
+| [x] | `horse_grigori41.mp3` | Father Grigori | [the old priest, proud and completely mad] I have been shooting this horse since the old days. I will shoot it until the end of days! |
+| [x] | `horse_grigori51.mp3` | Father Grigori | [the old priest, cackling] Hah! Feel the wrath of the Lord, and buckshot! |
+| [x] | `horse_grigori61.mp3` | Father Grigori | [the old priest, suddenly quiet and tender] Hooves and all, children. Hooves and all. |
+| [x] | `horse_grigori71.mp3` | Father Grigori | [insane yelling] HOOOOOOOOOORSE! |
 
 ### The Main Event (`boxing`)
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `boxing_hello1.mp3` | The Ring Announcer | [a classic big-fight ring announcer, stretching every vowel] Ladies and gentlemen, citizens of all ages... welcome... to the Main Event! |
-| [ ] | `boxing_foe11.mp3` | The Ring Announcer | [the ring announcer, building to a roar] In the far corner, weighing in at four hundred pounds of pure debeaked fury... Lamarr! |
-| [ ] | `boxing_foe21.mp3` | The Ring Announcer | [the ring announcer, deadly serious] And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Soda Machine! |
-| [ ] | `boxing_foe31.mp3` | The Ring Announcer | [the ring announcer, almost screaming] And your final opponent... he's big, he's bald, he's barely a year old... the Baby! |
-| [ ] | `boxing_ko1.mp3` | The Ring Announcer | [the ring announcer, ecstatic] It's a knockout! |
-| [ ] | `boxing_champ1.mp3` | The Ring Announcer | [the ring announcer, over a roaring crowd] Your new... champion... of the world! |
+| [x] | `boxing_hello1.mp3` | The Ring Announcer | [a classic big-fight ring announcer, stretching every vowel] Ladies and gentlemen, citizens of all ages... welcome... to the Main Event! |
+| [x] | `boxing_foe11.mp3` | The Ring Announcer | [the ring announcer, building to a roar] In the far corner, weighing in at four hundred pounds of pure debeaked fury... Lamarr! |
+| [x] | `boxing_foe21.mp3` | The Ring Announcer | [the ring announcer, deadly serious] And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Vending Machine! |
+| [x] | `boxing_foe31.mp3` | The Ring Announcer | [the ring announcer, almost screaming] And your final opponent... he's big, he's bald, he's barely a month old... the Baby! |
+| [x] | `boxing_ko1.mp3` | The Ring Announcer | [the ring announcer, ecstatic] K.O.! |
+| [ ] | `boxing_ko21.mp3` | The Ring Announcer | [the ring announcer, ecstatic] They're down and out! |
+| [x] | `boxing_champ1.mp3` | The Ring Announcer | [the ring announcer, over a roaring crowd] Your new... champion... of the world! |
 
 ### The Exam (`exam`)
 
@@ -820,13 +816,13 @@ Folder: `dreams/voice/`. Each dream has its own speakers (the column Who); desig
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `battleline_hello1.mp3` | The Administrator | [her own voice] My brave citizens! The terrorists are coming. Take up arms beside my soldiers and hold the line! |
-| [ ] | `battleline_giant1.mp3` | The Administrator | [her own voice] Look at the size of that one! Everyone, fire! |
-| [ ] | `battleline_traitor1.mp3` | The Administrator | [her own voice] You fired on MY soldiers? Manhacks! Deal with this traitor. |
-| [ ] | `battleline_turned1.mp3` | The Administrator | [her own voice] A traitor wants to be a rebel? Then be one. Forever. |
-| [ ] | `battleline_doom1.mp3` | Overwatch | [] Sector overrun. Hostiles beyond containment. Requesting immediate air support. |
-| [ ] | `battleline_air1.mp3` | The Administrator | [her own voice] Did you think I would abandon you? Behold my wings! |
-| [ ] | `battleline_held1.mp3` | The Administrator | [her own voice] The line held! Every one of you is a hero of my city. |
+| [x] | `battleline_hello1.mp3` | The Administrator | [her own voice] My brave citizens! The terrorists are coming. Take up arms beside my soldiers and hold the line! |
+| [x] | `battleline_giant1.mp3` | The Administrator | [her own voice] Look at the size of that one! Everyone, fire! |
+| [x] | `battleline_traitor1.mp3` | The Administrator | [her own voice] You fired on MY soldiers? Manhacks! Deal with this traitor. |
+| [x] | `battleline_turned1.mp3` | The Administrator | [her own voice] A traitor wants to be a rebel? Then be one. Forever. |
+| [x] | `battleline_doom1.mp3` | Overwatch | [] Sector overrun. Ground unit containment failure. Requesting immediate air support. |
+| [x] | `battleline_air1.mp3` | The Administrator | [her own voice] Did you think I would abandon you? Behold our heroes of the sky! |
+| [x] | `battleline_held1.mp3` | The Administrator | [her own voice] The line held! Every one of you is a hero of our city. |
 
 ### vortwar (`vortwar`)
 
@@ -837,23 +833,23 @@ Folder: `dreams/voice/`. Each dream has its own speakers (the column Who); desig
 | [ ] | `vortwar_answer21.mp3` | A Vortigaunt | [] Her smile is painted on. Look closer. |
 | [ ] | `vortwar_answer31.mp3` | A Vortigaunt | [] We were chained as you are chained. We are free. You can be. |
 | [ ] | `vortwar_answer41.mp3` | A Vortigaunt | [] The dream is hers. The waking is yours. |
-| [ ] | `vortwar_loyal1.mp3` | The Administrator | [her own voice] Begone, false spirits! These citizens are MINE. |
+| [x] | `vortwar_loyal1.mp3` | The Administrator | [her own voice] Begone, false spirits! These citizens are MINE. |
 | [ ] | `vortwar_shatter1.mp3` | A Vortigaunt | [] Her light was never yours. Wake, and see. |
 
 ### The Loyalty Quiz's questions (`quiz`)
 
 | Done | File | Who | Paste |
 |---|---|---|---|
-| [ ] | `quiz_q11.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Who keeps you safe at night? |
-| [ ] | `quiz_q21.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What do we do when an officer speaks to us? |
-| [ ] | `quiz_q31.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Where does your ration come from? |
-| [ ] | `quiz_q41.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What are the people who call themselves the Resistance? |
-| [ ] | `quiz_q51.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Complete the phrase: Compliance is... |
-| [ ] | `quiz_q61.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] How would you describe the Administrator? |
-| [ ] | `quiz_q71.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What should you do if you see a rebel? |
-| [ ] | `quiz_q81.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Who is your best friend? |
-| [ ] | `quiz_q91.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What happens to those who disobey? |
-| [ ] | `quiz_q101.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What is the most important thing a citizen can be? |
+| [x] | `quiz_q11.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Who keeps you safe at night? |
+| [x] | `quiz_q21.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What do we do when an officer speaks to us? |
+| [x] | `quiz_q31.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Where does your ration come from? |
+| [x] | `quiz_q41.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What are the people who call themselves the Resistance? |
+| [x] | `quiz_q51.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Complete the phrase: Compliance is... |
+| [x] | `quiz_q61.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] How would you describe the Administrator? |
+| [x] | `quiz_q71.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What should you do if you see a rebel? |
+| [x] | `quiz_q81.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] Who is your best friend? |
+| [x] | `quiz_q91.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What happens to those who disobey? |
+| [x] | `quiz_q101.mp3` | The Administrator | [her own voice: warm, regal, a little vain, a quizmaster] What is the most important thing a citizen can be? |
 
 ## Citizens showing the way
 
@@ -959,9 +955,9 @@ The ration dispenser and the vending machines, in a flat machine voice (a Combin
 | [ ] | `vending_blackout1.wav` | Vending machine | Power failure. Service unavailable. |
 | [ ] | `vending_credits1.wav` | Vending machine | Insufficient credits. |
 
-## The Colonel
+## The Captain
 
-The ghost by the quartermaster at the Resistance camp, seen only by the Resistance (the Lost Coast fisherman's head on a citizen's body, `lc_colonel_model`). Not Colonel Cubbage (Odessa's face, who answers her speeches) and not the old-timer in the city (the same head, his own lines above): weary, dry, kind underneath, a ghost who doesn't quite know it at first. Folder: **`garrysmod/sound/livingcity/colonel/`**. Only the player he's talking to hears these. Without a recording he's silent and the words show. `job_unit` names a unit's designation where it says %s: record it without the number ("Designation... still walking around").
+The ghost by the quartermaster at the Resistance camp, seen only by the Resistance (called the Colonel until 29 November; Half-Life 2's balding grey citizen, `lc_colonel_model`). Not Colonel Cubbage (Odessa's face, who answers her speeches) and not the old-timer in the city (his own lines above): weary, dry, kind underneath, a ghost who doesn't quite know it at first. Folder: **`garrysmod/sound/livingcity/colonel/`**. Only the player he's talking to hears these. Without a recording he's silent and the words show. `job_unit` names a unit's designation where it says %s: record it without the number ("Designation... still walking around").
 
 | Done | File | When | Paste |
 |---|---|---|---|

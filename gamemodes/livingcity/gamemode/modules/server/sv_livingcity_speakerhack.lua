@@ -133,7 +133,7 @@ function LC.UseUtilityBox(ply, box)
             if not IsValid(sp) then return end
             sp:SetNW2Float("lc_hacked_until", CurTime() + LC.SpeakerHackSecs)
             box:EmitSound("buttons/button19.wav", 55)
-            if LC.Notice then LC.Notice(p, "info", "The loudspeaker is ours", "When the Colonel next answers her, he'll be heard from here too.", 7) end
+            if LC.Notice then LC.Notice(p, "info", "The loudspeaker is ours", "When Cubbage next answers her, he'll be heard from here too.", 7) end
             hook.Run("LivingCitySpeakerHacked", p, sp)
         end)
     end

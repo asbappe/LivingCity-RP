@@ -96,6 +96,11 @@ function LC.InterrogationIntel(prisoner, key, truth)
         return truth and "\"I wasn't thinking. It won't happen again.\"" or "\"It wasn't like that. I was set upon.\""
     end
     if key == "who" and truth then return "\"Nobody. It was just me.\"" end -- (a lie: a name, as below)
+    -- the Administrator's own question, "Are you a member of the Resistance?" (sv_livingcity_adminquestioning.lua)
+    if key == "resistance" then
+        if truth then return knows and "\"Yes. And I'd do it again.\"" or "\"No. I'm nobody, I swear it.\"" end
+        return "\"No. Never.\""
+    end
     if key == "hideout" or key == "supplies" then
         if truth then
             if not knows then return "\"I don't know anything about that. I swear.\"" end

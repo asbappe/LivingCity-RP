@@ -12576,7 +12576,7 @@ local nCit, nOpen, bad = 0, 0, nil
 for id, l in pairs(LC.StreetLines) do
     if string.sub(id, 1, 10) ~= "say_small_" then nCit = nCit + 1 end -- (small talk, 12 November, counted apart)
     if string.sub(id, 1, 9) == "say_open_" then nOpen = nOpen + 1 end
-    if string.sub(id, 1, 4) ~= "say_" or type(l[1]) ~= "string" or #l[1] > 70 or l[2] == nil or string.find(l[1], "\226\128\148", 1, true) then bad = id end
+    if string.sub(id, 1, 4) ~= "say_" or type(l[1]) ~= "string" or #l[1] > (string.sub(id, 1, 10) == "say_small_" and 80 or 70) or l[2] == nil or string.find(l[1], "\226\128\148", 1, true) then bad = id end
 end
 ok(nCit >= 60 and nCit <= 90 and nOpen == 6 and not bad, "a citizen's bank: under 90 short lines, six of them openers, each with when it is said", tostring(nCit) .. " " .. tostring(bad))
 local nUnit = 0
@@ -13584,7 +13584,7 @@ do
     local S2 = LC.SpeechSession()
     _run(12) -- (the muster)
     local said0 = S2.said or 0
-    _run(8)
+    for _ = 1, 40 do _run(1) if (S2.said or 0) > said0 then break end end -- (her pieces are longer since 29 November: the owner's words)
     ok((S2.said or 0) > said0 and (S2.said or 0) < #S2.pieces, "she says it piece by piece, not all at once", S2.said)
     _run(90)
     ok(S2.said == #S2.pieces, "and every piece in turn", S2.said)
@@ -34524,8 +34524,8 @@ ok(trig.attempt and not LC.AnnounceHersOnly.attempt, "and an announcement of it,
 local a1 = LC.SpeechCompose({}, {}, nil, { hero = true })
 local order = {}
 for _, p in ipairs(a1) do order[#order + 1] = p.id end
-ok(table.concat(order, " ") == "attempt_open attempt_martyr attempt_you attempt_hero attempt_enemy attempt_hunt attempt_measures attempt_resolve slogan close",
-    "a soldier died on the grenade, the attacker still free: every angle, in order, then her slogan", table.concat(order, " "))
+ok(table.concat(order, " ") == "attempt_open attempt_martyr attempt_you attempt_hero attempt_guards attempt_enemy attempt_hunt attempt_measures attempt_resolve slogan close",
+    "a soldier died on the grenade, the attacker still free: every angle, in order (her guards too, every time: the owner, 29 November), then her slogan", table.concat(order, " "))
 local a2, tense = LC.SpeechCompose({}, {}, nil, { caught = true })
 ok(a2[4].id == "attempt_guards" and a2[6].id == "attempt_caught" and tense == true, "no soldier died and the attacker is dealt with: her guards, and no mercy; stern throughout")
 ok(LC.SpeechCompose({}, {}, nil)[1].id == "open", "(with no attempt, her usual address)")
@@ -35436,9 +35436,9 @@ ok(adm:HasWeapon(BATON) and door.lcHeldOpen == true, "at the cell she is handed 
 ok(it and it.byPlayer == adm and it.admin == true, "and the interrogation is hers to lead")
 local cp = _lastnet("lc_intr_cp")
 local panel = cp and util.JSONToTable(cp.data[1] or "") or {}
-ok(panel.questions and #panel.questions == 3 and panel.questions[1] == "Who sent you?", "her own questions are on her menu", panel.questions and panel.questions[1])
+ok(panel.questions and #panel.questions == 2 and panel.questions[1] == "Are you a member of the Resistance? A rebel? One of those traitors?", "her own questions are on her menu", panel.questions and panel.questions[1])
 LC.PlayerInterrogationDo(adm, "ask", 1)
-ok(lastQ().text == "Who sent you?", "her question reaches the prisoner, on the questioning menu they know", tostring(lastQ().text))
+ok(lastQ().text == "Are you a member of the Resistance? A rebel? One of those traitors?", "her question reaches the prisoner, on the questioning menu they know", tostring(lastQ().text))
 adm.chat = {}
 LC.InterrogationAnswer(reb, "silent")
 ok(has(adm.chat, "says nothing") and it.resolve == 2, "silence comes back to her, and costs the prisoner", it.resolve)
@@ -35451,14 +35451,12 @@ ok(reb:Health() >= 1 and reb:Alive() and it.hits == 8, "(however many: past eigh
 ok(not has(adm.chat, "Any more"), "(and she isn't told so at every swing)")
 ok(LC.AdminQuestioningBlow(cop, reb) == false, "(anyone else's stunstick is only a stunstick)")
 it.resolve = 1
+ledger = {}
 LC.PlayerInterrogationDo(adm, "ask", 2)
 reb.chat, adm.chat = {}, {}
 LC.InterrogationAnswer(reb, "lie")
 ok(has(reb.chat, "You tell her the truth"), "with one resolve left a lie can't be held: the truth comes out")
 ok(has(adm.chat, "[Interrogation] "), "and the answer comes back to her")
-ledger = {}
-LC.PlayerInterrogationDo(adm, "ask", 3)
-LC.InterrogationAnswer(reb, "truth")
 ok(LC.Interrogations[reb] == nil and not LC.AdminQuestioningHolds(reb), "her questions done, it is over")
 ok(ledger.authority == 3, "they broke: her authority rises", ledger.authority)
 ok(not adm:HasWeapon(BATON) and not door.lcHeldOpen, "her stunstick is taken back, and the door shuts")
@@ -35546,10 +35544,10 @@ local function ask2()
     return lastQ()
 end
 local a1 = ask2()
-ok(a1.text == "You tried to kill me. Why?" and a1.by == "The Administrator", "a prisoner who is not Resistance is asked why", tostring(a1.text), tostring(a1.by))
+ok(a1.text == "You tried to kill me. WHY?!" and a1.by == "The Administrator", "a prisoner who is not Resistance is asked why", tostring(a1.text), tostring(a1.by))
 LC.InterrogationAnswer(cit, "silent")
 local a2 = ask2()
-ok(a2.text == "Who put you up to it?", "then who put them up to it", tostring(a2.text))
+ok(a2.text == "Who put you up to it? And where are they?!", "then who put them up to it", tostring(a2.text))
 ledger, cit.chat = {}, {}
 LC.InterrogationAnswer(cit, "silent")
 ok(LC.Interrogations[cit] == nil and has(cit.chat, "The Administrator leaves"), "her questions done, she leaves")
@@ -35639,7 +35637,7 @@ local s = LC.NPCInterrogations[adm]
 cp = _lastnet("lc_intr_cp")
 panel = cp and util.JSONToTable(cp.data[1] or "") or {}
 ok(s ~= nil and s.npc == n1 and adm:HasWeapon(BATON), "she questions it the way a guard questions a prisoner who isn't a player, stunstick in hand")
-ok(panel.questions and panel.questions[1] == "Who sent you?" and #panel.questions == 3, "with her own questions", panel.questions and panel.questions[1])
+ok(panel.questions and panel.questions[1] == "Are you a member of the Resistance? A rebel? One of those traitors?" and #panel.questions == 2, "with her own questions", panel.questions and panel.questions[1])
 n1:SetHealth(14)
 ok(LC.AdminQuestioningBlow(adm, n1) == true and n1:Health() >= 10, "(a blow of her stunstick never kills it)", n1:Health())
 if s then s.resolve = 0 end
@@ -35919,8 +35917,9 @@ _run(4)
 ok(LC.AdminHunts[plain] == nil and LC.AdminHunts[killer] == nil and #squads == 0, "nobody marked: no hunt, no squads")
 
 -- Dispatch's recording for a hunt (the owner, 17 November): Overwatch's only, in sound only
-ok(LC.AnnounceHisOnly.hunt == true and LC.AnnounceHersOnly.hunt == nil, "the hunt's Dispatch line is Overwatch's only")
-ok(LC.AdminHuntDispatch() == 0, "not recorded: nothing is played")
+-- (gone 29 November, the owner: "redundant with attempt1": the attempt's own announcement says it)
+ok(LC.AnnounceHisOnly.hunt == nil and not table.HasValue(LC.AnnounceTriggers, "hunt") and table.HasValue(LC.AnnounceRetired, "hunt"), "the hunt has no Dispatch line of its own any more")
+ok(LC.AdminHuntDispatch() == 0, "nothing is played")
 local dispatch, realPick, realEmit = {}, LC.PickAnnounceClip, cop.EmitSound
 LC.PickAnnounceClip = function(voice, trig, ...)
     if voice == "overwatch" and trig == "hunt" then return "livingcity/overwatch/hunt1.wav" end
@@ -35936,7 +35935,7 @@ LC.AdminAttacker(killer)
 _run(4)
 ok(LC.AdminHuntOf(killer) ~= nil and LC.AdminHunted(killer), "a player who tried to kill her, free in the city, is hunted")
 ok(heard(cop, "tried to kill the Administrator") == 0 and heard(cop, "hunting") == 0, "the units' radio is told nothing in words (the owner, 17 November: no more text)", table.concat(cop.chat or {}, " | "))
-ok(#dispatch == 1 and dispatch[1] == "livingcity/overwatch/hunt1.wav", "recorded: Dispatch's line is heard on the unit's radio, once, in sound alone", #dispatch)
+ok(#dispatch == 0, "even with a hunt1 recording, nothing more on the unit's radio (the attempt's announcement says it)", #dispatch)
 ok(#(killer.chat or {}) == 0 or heard(killer, "Overwatch is hunting") == 0, "and nothing is put on the assassin's own screen about it")
 ok(#squads == 0, "(no squad the same second)")
 killer:SetPos(AWAY) -- (they get away, unseen)
@@ -36010,7 +36009,7 @@ cop.chat = {}
 free(killer)
 _run(4)
 ok(LC.AdminHunts[killer] ~= nil, "free again: hunted again")
-ok(#dispatch == 1, "(Dispatch's recording is not played a second time so soon)", #dispatch)
+ok(#dispatch == 0, "(and nothing on the radio this time either)", #dispatch)
 LC.PickAnnounceClip = realPick
 cop.EmitSound = realEmit
 _run(17) sim()
@@ -36094,7 +36093,7 @@ for _, list in ipairs({ LC.AdminQuestions, LC.AdminQuestionsNobody }) do
         if not (have["question_" .. q.key] and LC.AnnounceHersOnly["question_" .. q.key] and LC.AnnounceBaseTier["question_" .. q.key] == 3) then all = false end
     end
 end
-ok(all and #LC.AdminQuestions + #LC.AdminQuestionsNobody == 5, "each of her five questions has a recording of hers to look for, in her stern tone, and none of Overwatch's")
+ok(all and #LC.AdminQuestions + #LC.AdminQuestionsNobody == 4, "each of her four questions (two became one, 29 November) has a recording of hers to look for, in her stern tone, and none of Overwatch's")
 local pris = newPlayer("VoicedPrisoner", "citizen")
 local her = ents.Create("npc_citizen")
 her:Spawn()
@@ -36104,9 +36103,9 @@ local it = { qs = LC.AdminQuestions, admin = true }
 LC.AdminQuestioning[pris] = { it = it, party = { { npc = her } } }
 local realPick, asked = LC.PickAnnounceClip, {}
 LC.PickAnnounceClip = function(voice, trig, chance, tier) asked[#asked + 1] = voice .. "/" .. trig .. "/" .. tostring(tier) return nil end
-ok(LC.AdminQuestionSpoken(pris, it, 1) == false and #heard == 0 and asked[1] == "administrator/question_names/3", "not recorded: she says nothing aloud (the words are on the panel as before)", asked[1])
+ok(LC.AdminQuestionSpoken(pris, it, 1) == false and #heard == 0 and asked[1] == "administrator/question_resistance/3", "not recorded: she says nothing aloud (the words are on the panel as before)", asked[1])
 LC.PickAnnounceClip = function(voice, trig) return "livingcity/administrator/" .. trig .. "_stern1.wav" end
-ok(LC.AdminQuestionSpoken(pris, it, 2) == true and heard[1] == "livingcity/administrator/question_supplies_stern1.wav", "recorded: the city's own Administrator says it where she stands", heard[1])
+ok(LC.AdminQuestionSpoken(pris, it, 2) == true and heard[1] == "livingcity/administrator/question_hideout_stern1.wav", "recorded: the city's own Administrator says it where she stands", heard[1])
 it.byPlayer = pris
 ok(LC.AdminQuestionSpoken(pris, it, 3) == false and #heard == 1, "a player in the post speaks for herself: no recording")
 it.byPlayer = nil
@@ -47213,6 +47212,58 @@ function Nov28_DreamDanceTests()
     if IsValid(p) then p:Remove() end
 end
 Nov28_DreamDanceTests()
+
+function Nov29_InformEscapeeTests()
+section("29 November: informing on an escapee")
+LC.EndEvent(true)
+local savedWalls = _walls
+_walls = {}
+local O = Vector(-356000, 155000, 0)
+local function sent(name, needle)
+    local m = _lastnet(name)
+    for _, v in ipairs(m and m.data or {}) do if string.find(tostring(v), needle, 1, true) then return true end end
+    return false
+end
+local cit = newPlayer("EscInformer", "citizen")
+local esc = newPlayer("EscRunner", "citizen")
+_run(0.5)
+cit:SetPos(O) esc:SetPos(O + Vector(1500, 0, 0))
+cit.aim = Vector(1, 0, 0)
+LC.InformSightTick()
+ok(not LC.EscapeeFree(esc) and LC.InformSeenEscapee(cit) == nil, "nobody has escaped: nothing to report")
+hook.Run("LivingCityEscaped", esc)
+ok(LC.EscapeeFree(esc), "out of the cells, alive and free: sought")
+LC.InformSightTick()
+ok(LC.InformSeenEscapee(cit) == esc and cit:GetNW2Bool("lc_inform_can", false), "seen since the escape: the citizen can report it")
+local early = newPlayer("EscEarly", "citizen")
+early.lcSawEscapee = { [esc:SteamID64()] = os.time() - 100 }
+esc.lcEscapedAt = os.time() - 10
+ok(LC.InformSeenEscapee(early) == nil, "seen before the escape: it doesn't count")
+local cop, cst = LC.SpawnCop(cit:GetPos() + Vector(70, 0, 4))
+ok(LC.InformOpen(cit, cop) and sent("lc_inform", "I know where an escapee is (100 credits, 100 standing)"), "E on a unit: 'I know where an escapee is', with its reward")
+local credits0, standing0 = LC.Credits(cit), LC.Standing(cit)
+local okDo, whyDo = LC.InformDo(cit, cop, "escapee")
+local q = LC.QuestOf[cit]
+ok(okDo and q and q.title == "Lead Civil Protection to the escapee", "chosen: the job 'Lead Civil Protection to the escapee'", tostring(whyDo))
+cop:SetPos(esc:GetPos() + Vector(-200, 0, 0))
+LC.InformLeadTick(CurTime())
+ok(q and q.done and LC.InformLeads[cit] == nil, "a unit within 50 feet of the escapee: done")
+ok(LC.Credits(cit) - credits0 == 100 and LC.Standing(cit) - standing0 == 100, "paid 100 credits and 100 Civil Standing",
+    (LC.Credits(cit) - credits0) .. " / " .. (LC.Standing(cit) - standing0))
+esc.lcEscapedAt = os.time() - 1801
+ok(not LC.EscapeeFree(esc), "half an hour after the escape: no longer sought this way")
+-- the Captain's face (the owner, 29 November: "the oldest citizen face"), even where the old default was saved
+local faceWas = GetConVar("lc_colonel_model"):GetString()
+_setcvar("lc_colonel_model", "models/Humans/Group01/male_07.mdl")
+ok(LC.CaptainModel() == "models/Humans/Group01/male_09.mdl", "the Captain: a server that kept the old default gets the oldest citizen face", LC.CaptainModel())
+_setcvar("lc_colonel_model", "models/odessa.mdl")
+ok(LC.CaptainModel() == "models/odessa.mdl", "(a face set on purpose is kept)")
+_setcvar("lc_colonel_model", faceWas)
+for _, p in ipairs({ cit, esc, early }) do if IsValid(p) and p.Remove then p:Remove() end end
+if IsValid(cop) then cop:Remove() end
+_walls = savedWalls
+end
+Nov29_InformEscapeeTests()
 
 section("Stop")
 LC.Stop(admin)

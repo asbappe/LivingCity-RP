@@ -152,7 +152,7 @@ local GUIDE = {
         "Lost, hungry or thirsty? Chat with a citizen: they may point you the way, and one who likes you will walk you there.",
         "Questions about the rules? The Citizen Information clerk answers them (the official version), and marks the way to Civil Intake, Housing, Labor, the Commissary and the dispenser. Your orientation pamphlet (in your pockets) says the same.",
         "Realistic survival: you can catch a cold in the rain, a stomach bug from raw meat or dirty water, and a fever from a cold left alone (no running, no fists, and at midday it knocks you down into a fever dream that breaks it). Union medicine from the Commissary cures a cold or a fever.",
-        "The Resistance: an old fighter they call the Colonel keeps watch at the camp. He knows what's coming before the radio does.",
+        "The Resistance: an old fighter they call the Captain keeps watch at the camp. He knows what's coming before the radio does.",
         "After the City Administrator gives an address, Colonel Cubbage answers her a few minutes later from the Resistance's camp, point by point. Stand near him, or tune a radio to Freq 7, to hear it.",
         "While she gives her address the Resistance's board offers its Fighters and up Kill the Administrator (with a leader playing, the leader orders it instead: F2 > Resistance, 300 credits each from the Resistance's fund or the leader's own). Hold either, and our fighters open fire when you do. The fund grows when convoys are raided and people are freed. Someone who tries it alone and gets away is taken in by the Resistance.",
         "Some of the city's posters hint at a dream: tonight's, or one the city had lately. Read them closely (E) and guess.",

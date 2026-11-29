@@ -306,21 +306,11 @@ local function EndHunt(ply, h, now)
     hook.Run("LivingCityAdminHunt", ply, false)
 end
 
--- Dispatch's recording, on the radio of every unit who can hear the Combine's band (not where it is jammed, and
--- not the one hunted): in sound only, from their own radio, to them alone. How many heard it (0: not recorded).
+-- Dispatch's recording on the units' radios: none since 29 November (the owner: "redundant with attempt1 ... just
+-- use attempt1 instead for all over loudspeakers"; the attempt's announcement says it to everyone). Kept so a
+-- caller still gets an answer: how many heard it, always 0.
 function LC.AdminHuntDispatch(hunted)
-    local path = LC.PickAnnounceClip and LC.PickAnnounceClip("overwatch", "hunt")
-    if not path then return 0 end
-    local n = 0
-    for _, p in ipairs(player.GetAll()) do
-        if p ~= hunted and p:Alive() and LC.HearsBand and LC.HearsBand(p, "cp") and not (LC.Jammed and LC.Jammed(p:GetPos())) then
-            local only = RecipientFilter and RecipientFilter() or nil
-            if only then only:AddPlayer(p) end
-            p:EmitSound(path, 60, 100, 1, CHAN_AUTO or 0, 0, 0, only)
-            n = n + 1
-        end
-    end
-    return n
+    return 0
 end
 
 local function StartHunt(ply, now)

@@ -130,8 +130,8 @@ local COP = "models/police.mdl"
 ------------------------------------------------------------------------
 
 do
-    -- ("I'm so hungry I could eat a horse": Half-Life 2's citizens. A recording named horse_intro_male /
-    -- horse_intro_female in sound/livingcity/dreams/voice/ takes their place.)
+    -- ("I'm so hungry I could eat a horse": Half-Life 2's citizens, always; the owner, 29 November: "use the
+    -- HL2 citizen line", so no recording of our own is asked for.)
     LC.HorseLines = { male = "vo/npc/male01/question09.wav", female = "vo/npc/female01/question09.wav" }
     LC.HorseStun = 1.8 -- (seconds a shot stops the horse)
     LC.HorseShot = { 1.8, 2.8 } -- (seconds between Father Grigori's shots)
@@ -159,7 +159,7 @@ do
         Plain(g, dream, 3, function(i, j) return (i + j) % 2 == 0 and Color(38, 44, 40) or Color(30, 34, 32) end)
         local c = dream.pos
         g.introUntil = g.t0 + def.introSecs
-        def.introLines = { Voice("horse_intro_male", LC.HorseLines.male), Voice("horse_intro_female", LC.HorseLines.female) }
+        def.introLines = { LC.HorseLines.male, LC.HorseLines.female } -- (always Half-Life 2's own line: the owner, 29 November)
         -- the wrecked ship on the rocks, at the edge
         local ship = Model(SHIP)
         if ship then
@@ -209,7 +209,7 @@ do
         local h = g.h
         if now >= g.nextShot then Shoot(g, now) end
         if now >= g.nextLine then
-            SayAs(g, "horse_grigori" .. math.random(1, 6))
+            SayAs(g, "horse_grigori" .. math.random(1, 7))
             g.nextLine = now + math.Rand(9, 15)
         end
         if IsValid(g.monk) then g.monk:SetAngles(Angle(0, Yaw(g.monkAt, h.pos), 0)) end
@@ -393,7 +393,7 @@ do
                 if g.foeHP <= 0 then
                     g.phase, g.at = "ko", now + 4
                     if IsValid(g.foe) then g.foe:SetAngles(Angle(0, g.foe:GetAngles().y, 90)) Snd(g.foe, "ambient/alarms/warningbell1.wav", 95, 90) end
-                    SayAs(g, "boxing_ko")
+                    SayAs(g, math.random(1, 2) == 1 and "boxing_ko" or "boxing_ko2")
                     break
                 end
             end
@@ -1347,19 +1347,19 @@ end)
 ------------------------------------------------------------------------
 
 LC.StrangeAddCues({
-    horse_intro_male = { "A Hungry Man", "I'm so hungry... I could eat a horse.", "a weary, starving working man, far away, as if from the end of a long tunnel (replaces Half-Life 2's line)" },
-    horse_intro_female = { "A Hungry Woman", "I'm so hungry... I could eat a horse.", "a tired, starving woman, distant and dreamy (replaces Half-Life 2's line)" },
     horse_grigori1 = { "Father Grigori", "Back! Back to the pit, foul beast!", "an old, wild-eyed priest with a booming, theatrical voice, laughing between words" },
     horse_grigori2 = { "Father Grigori", "It will not die! Why will it not die?!", "the old priest, delighted and horrified at once" },
     horse_grigori3 = { "Father Grigori", "Eat, my children! Eat, while it stands still!", "the old priest, preaching at the top of his lungs" },
     horse_grigori4 = { "Father Grigori", "I have been shooting this horse since the old days. I will shoot it until the end of days!", "the old priest, proud and completely mad" },
     horse_grigori5 = { "Father Grigori", "Hah! Feel the wrath of the Lord, and buckshot!", "the old priest, cackling" },
     horse_grigori6 = { "Father Grigori", "Hooves and all, children. Hooves and all.", "the old priest, suddenly quiet and tender" },
+    horse_grigori7 = { "Father Grigori", "HOOOOOOOOOORSE!", "insane yelling" },
     boxing_hello = { "The Ring Announcer", "Ladies and gentlemen, citizens of all ages... welcome... to the Main Event!", "a classic big-fight ring announcer, stretching every vowel" },
     boxing_foe1 = { "The Ring Announcer", "In the far corner, weighing in at four hundred pounds of pure debeaked fury... Lamarr!", "the ring announcer, building to a roar" },
-    boxing_foe2 = { "The Ring Announcer", "And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Soda Machine!", "the ring announcer, deadly serious" },
-    boxing_foe3 = { "The Ring Announcer", "And your final opponent... he's big, he's bald, he's barely a year old... the Baby!", "the ring announcer, almost screaming" },
-    boxing_ko = { "The Ring Announcer", "It's a knockout!", "the ring announcer, ecstatic" },
+    boxing_foe2 = { "The Ring Announcer", "And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Vending Machine!", "the ring announcer, deadly serious" },
+    boxing_foe3 = { "The Ring Announcer", "And your final opponent... he's big, he's bald, he's barely a month old... the Baby!", "the ring announcer, almost screaming" },
+    boxing_ko = { "The Ring Announcer", "K.O.!", "the ring announcer, ecstatic" },
+    boxing_ko2 = { "The Ring Announcer", "They're down and out!", "the ring announcer, ecstatic" },
     boxing_champ = { "The Ring Announcer", "Your new... champion... of the world!", "the ring announcer, over a roaring crowd" },
     exam_hello = { "Doctor Kleiner", "Good morning, class. Pencils ready. Oh dear. You did study, didn't you? And... where are your trousers?", "an elderly, fussy, kindly professor, absent-minded and a little alarmed" },
     exam_q1 = { "Doctor Kleiner", "Next question. Take your time. Actually, don't.", "the old professor, peering over his glasses" },
