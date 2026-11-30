@@ -1,0 +1,372 @@
+<title>City 18 Vertex Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a tool. Numbers on top, one row of filters, the 3D map beside a ranked table of the worst blocks. */
+:root {
+  --bg: #f4f6f9; --panel: #ffffff; --fg: #17202b; --muted: #5b6776; --line: #d9dfe7; --accent: #1b64be; --focus: #0f4a96;
+  --scene: #ffffff; --outline: #7d8794; --pick: #c2410c;
+  --r0: #cce3fd; --r1: #b6d5f8; --r2: #9dc8f7; --r3: #84b9f3; --r4: #6aabf1; --r5: #519ced; --r6: #338ced;
+  --r7: #257de0; --r8: #2370cd; --r9: #1b64be; --r10: #1757ac; --r11: #0f4a96; --r12: #0e3d7e;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: Inter, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --panel: #191e26; --fg: #e8edf3; --muted: #9aa5b3; --line: #2c3440; --accent: #6aabf1; --focus: #9dc8f7;
+    --scene: #191919; --outline: #6f7a88; --pick: #fb923c;
+    --r0: #0e3d7e; --r1: #0f4a96; --r2: #1757ac; --r3: #1b64be; --r4: #2370cd; --r5: #257de0; --r6: #338ced;
+    --r7: #519ced; --r8: #6aabf1; --r9: #84b9f3; --r10: #9dc8f7; --r11: #b6d5f8; --r12: #cce3fd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --panel: #191e26; --fg: #e8edf3; --muted: #9aa5b3; --line: #2c3440; --accent: #6aabf1; --focus: #9dc8f7;
+  --scene: #191919; --outline: #6f7a88; --pick: #fb923c;
+  --r0: #0e3d7e; --r1: #0f4a96; --r2: #1757ac; --r3: #1b64be; --r4: #2370cd; --r5: #257de0; --r6: #338ced;
+  --r7: #519ced; --r8: #6aabf1; --r9: #84b9f3; --r10: #9dc8f7; --r11: #b6d5f8; --r12: #cce3fd;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.45; }
+.wrap { max-width: 1500px; margin: 0 auto; padding-block: 20px 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0; }
+.lede { margin: 4px 0 0; color: var(--muted); max-width: 70ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.fact b { font-family: var(--display); font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; display: block; }
+.fact span { color: var(--muted); font-size: 0.85rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: flex-end; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .field > .lab { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; padding: 6px 12px; background: transparent; color: var(--fg); border: 0; border-right: 1px solid var(--line); cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+input[type="range"] { width: 190px; max-width: 100%; accent-color: var(--accent); }
+.val { font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+button:focus-visible, input:focus-visible, tr:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 16px; align-items: start; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.stage { position: relative; background: var(--scene); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+#view { display: block; width: 100%; height: min(72vh, 680px); min-height: 380px; touch-action: none; }
+.hint { position: absolute; left: 10px; bottom: 8px; font-size: 0.75rem; color: var(--muted); background: var(--scene); padding: 2px 6px; border-radius: 4px; }
+.legend { position: absolute; right: 10px; top: 10px; background: var(--scene); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 0.75rem; width: 190px; }
+.legend .bar { height: 10px; border-radius: 3px; margin: 6px 0 3px; background: linear-gradient(90deg, var(--r0), var(--r1), var(--r2), var(--r3), var(--r4), var(--r5), var(--r6), var(--r7), var(--r8), var(--r9), var(--r10), var(--r11), var(--r12)); }
+.legend .ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; color: var(--muted); }
+#tip { position: absolute; pointer-events: none; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 0.8rem; max-width: 260px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
+#tip b { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+td.mono { white-space: nowrap; }
+td.what { overflow-wrap: anywhere; min-width: 9em; }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.card p { margin: 4px 0 8px; color: var(--muted); font-size: 0.85rem; }
+.scroll { overflow: auto; max-height: 430px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+th, td { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; position: sticky; top: 0; background: var(--panel); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr.pickable { cursor: pointer; }
+tbody tr.pickable:hover { background: var(--bg); }
+tbody tr.on td { color: var(--pick); }
+#pin { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+#pin .mono { user-select: all; }
+.btn { font: inherit; font-size: 0.85rem; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+#status { color: var(--muted); font-size: 0.85rem; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>City 18 Vertex Map</h1>
+    <p class="lede">Where the compiled map spends its vertices. Each cube is one block of the map: bigger and deeper in colour means more vertices in that block. Built from <span class="mono">MAPNAME</span>, compiled with your vbsp++.</p>
+  </header>
+
+  <div class="facts" id="facts"></div>
+
+  <div class="filters" role="group" aria-label="What the map shows">
+    <div class="field"><span class="lab">Block size</span>
+      <div class="seg" id="size"><button type="button" data-v="128">128</button><button type="button" data-v="256" aria-pressed="true">256</button><button type="button" data-v="512">512</button></div></div>
+    <div class="field"><span class="lab">Count</span>
+      <div class="seg" id="metric"><button type="button" data-v="3" aria-pressed="true">Vertices</button><button type="button" data-v="5">Brushes</button></div></div>
+    <div class="field"><label for="min">Hide blocks under</label><input id="min" type="range" min="1" max="200" value="20"><span class="val" id="minv"></span></div>
+    <div class="field"><label for="top">Hide everything above height</label><input id="top" type="range" min="-1968" max="3312" step="16" value="3312"><span class="val" id="topv"></span></div>
+    <label class="check" for="lines"><input id="lines" type="checkbox" checked> Map outline</label>
+  </div>
+
+  <div class="main">
+    <div class="stage">
+      <canvas id="view" aria-label="3D map of vertex counts by block"></canvas>
+      <div class="legend"><span id="legt">Vertices in a block</span><div class="bar"></div><div class="ticks" id="legticks"></div></div>
+      <div class="hint">Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move. Click a cube to pin it.</div>
+      <div id="tip" hidden></div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h2>Pinned block</h2>
+        <div id="pin"><span id="status">Loading the map…</span></div>
+      </div>
+      <div class="card">
+        <h2 id="worsth">Worst blocks</h2>
+        <p>Click a row to fly there. The coordinates are the block's centre: in Hammer, View, Go to Coordinates.</p>
+        <div class="scroll"><table><thead><tr><th class="n">#</th><th class="n" id="colv">Vertices</th><th class="n">Share</th><th>Centre (x y z)</th><th>Mostly</th></tr></thead><tbody id="worst"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>What the vertices are on</h2>
+        <p>Vertices by the texture of the faces that use them, whole map.</p>
+        <div class="scroll" style="max-height:300px"><table><thead><tr><th>Texture</th><th class="n">Vertices</th><th class="n">Share</th></tr></thead><tbody id="mats"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SUMMARY = /*SUMMARY*/null/*END*/;
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
+  var state = { size: 256, metric: 3, min: 20, top: SUMMARY.hi[2], lines: true, cells: {}, rows: [], shown: [], pin: null, vmax: 1 };
+  var css = function (name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); };
+
+  // the numbers on top
+  var used = SUMMARY.vertices, raw = SUMMARY.raw_vertices, lim = SUMMARY.limit;
+  $("facts").innerHTML = [
+    ["" + fmt(used), "vertices in use, " + Math.round(100 * used / lim) + "% of the " + fmt(lim) + " limit"],
+    ["" + fmt(raw), "in the compile log (it also counts " + fmt(raw - used) + " leftovers no face uses)"],
+    ["" + fmt(SUMMARY.faces), "faces"],
+    ["" + fmt(SUMMARY.brushes), "brushes"]
+  ].map(function (f) { return '<div class="fact"><b>' + f[0] + "</b><span>" + f[1] + "</span></div>"; }).join("");
+  $("mats").innerHTML = SUMMARY.by_material.map(function (m) {
+    return "<tr><td>" + m[0] + '</td><td class="n">' + fmt(m[1]) + '</td><td class="n">' + (100 * m[1] / used).toFixed(1) + "%</td></tr>";
+  }).join("");
+
+  // the 3D scene: the map's own axes (x east, y north, z up), as in Hammer
+  var canvas = $("view"), renderer = null, scene, camera, controls, mesh = null, lines = null, box = null, ok3d = true;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  } catch (e) { ok3d = false; }
+  var ramp = [];
+  function readTheme() {
+    ramp = [];
+    for (var i = 0; i <= 12; i++) ramp.push(new THREE.Color(css("--r" + i)));
+    if (!ok3d) return;
+    renderer.setClearColor(new THREE.Color(css("--scene")), 1);
+    if (lines) lines.material.color.set(css("--outline"));
+    if (box) box.material.color.set(css("--pick"));
+  }
+  function colourAt(t) {
+    var x = Math.max(0, Math.min(1, t)) * 12, i = Math.min(11, Math.floor(x));
+    return ramp[i].clone().lerp(ramp[i + 1], x - i);
+  }
+  var clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), state.top);
+  if (ok3d) {
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.localClippingEnabled = true;
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(50, 1, 50, 90000);
+    camera.up.set(0, 0, 1);
+    var c0 = [(SUMMARY.lo[0] + SUMMARY.hi[0]) / 2, (SUMMARY.lo[1] + SUMMARY.hi[1]) / 2, 600];
+    camera.position.set(c0[0] - 4200, c0[1] - 7400, 6200);
+    controls = new THREE.OrbitControls(camera, canvas);
+    controls.target.set(c0[0] + 1500, c0[1], c0[2]);
+    controls.enableDamping = false;
+    controls.screenSpacePanning = true;
+    controls.addEventListener("change", draw);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.82));
+    var sun = new THREE.DirectionalLight(0xffffff, 0.3);
+    sun.position.set(-0.4, -0.7, 1);
+    scene.add(sun);
+    box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0xff0000 }));
+    box.visible = false;
+    scene.add(box);
+  }
+  readTheme();
+  function resize() {
+    if (!ok3d) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    draw();
+  }
+  function draw() { if (ok3d) renderer.render(scene, camera); }
+
+  // which blocks show, and the cubes for them
+  function rebuild() {
+    var all = state.cells[state.size];
+    if (!all) return;
+    var m = state.metric, s = state.size, vmax = 1, i;
+    for (i = 0; i < all.length; i++) if (all[i][m] > vmax) vmax = all[i][m];
+    state.vmax = vmax;
+    var shown = all.filter(function (r) { return r[m] >= state.min && r[2] < state.top; });
+    state.shown = shown;
+    var total = m === 3 ? SUMMARY.vertices : SUMMARY.brushes, held = 0;
+    for (i = 0; i < shown.length; i++) held += shown[i][m];
+    var word = m === 3 ? "vertices" : "brushes";
+    $("minv").textContent = state.min + " " + word + ": " + fmt(shown.length) + " blocks shown, holding " + Math.round(100 * held / total) + "% of the " + word;
+    $("topv").textContent = state.top >= SUMMARY.hi[2] ? "nothing hidden" : "z " + state.top + " and up hidden";
+    $("legt").textContent = (m === 3 ? "Vertices" : "Brushes") + " in a block of " + s;
+    $("legticks").innerHTML = [0, 0.25, 0.5, 0.75, 1].map(function (t) { return "<span>" + fmt(vmax * t * t) + "</span>"; }).join("");
+    $("colv").textContent = m === 3 ? "Vertices" : "Brushes";
+    $("worsth").textContent = "Worst blocks of " + s;
+    if (ok3d) {
+      if (mesh) { scene.remove(mesh); mesh.dispose && mesh.dispose(); }
+      var mat = new THREE.MeshLambertMaterial({ clippingPlanes: [] });
+      mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, Math.max(1, shown.length));
+      mesh.count = shown.length;
+      var o = new THREE.Object3D();
+      for (i = 0; i < shown.length; i++) {
+        var r = shown[i], t = Math.sqrt(r[m] / vmax), k = s * (0.3 + 0.7 * t);
+        o.position.set(r[0] + s / 2, r[1] + s / 2, r[2] + s / 2);
+        o.scale.set(k, k, k);
+        o.updateMatrix();
+        mesh.setMatrixAt(i, o.matrix);
+        mesh.setColorAt(i, colourAt(t));
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      scene.add(mesh);
+    }
+    // the table: the 40 worst, whatever is hidden above
+    var worst = all.filter(function (r) { return r[2] < state.top; }).slice().sort(function (a, b) { return b[m] - a[m]; }).slice(0, 40);
+    state.rows = worst;
+    $("worst").innerHTML = worst.map(function (r, n) {
+      return '<tr class="pickable" tabindex="0" data-n="' + n + '"><td class="n">' + (n + 1) + '</td><td class="n">' + fmt(r[m]) + '</td><td class="n">' + (100 * r[m] / total).toFixed(1) +
+        '%</td><td class="mono">' + centre(r) + '</td><td class="what">' + mostly(r) + "</td></tr>";
+    }).join("");
+    markRows();
+    draw();
+  }
+  function centre(r) { var h = state.size / 2; return (r[0] + h) + " " + (r[1] + h) + " " + (r[2] + h); }
+  function mostly(r) {
+    var out = [];
+    if (r.length > 6) out.push(SUMMARY.materials[r[6]]);
+    if (r.length > 7) out.push(SUMMARY.materials[r[7]]);
+    return out.length ? out.join(", ") : "(no drawn faces)";
+  }
+  function markRows() {
+    var trs = $("worst").children;
+    for (var i = 0; i < trs.length; i++) trs[i].className = "pickable" + (state.pin && state.rows[i] === state.pin ? " on" : "");
+  }
+  function pin(r, fly) {
+    state.pin = r;
+    var s = state.size;
+    if (ok3d) {
+      box.visible = true;
+      box.position.set(r[0] + s / 2, r[1] + s / 2, r[2] + s / 2);
+      box.scale.set(s, s, s);
+      if (fly) {
+        var dir = camera.position.clone().sub(controls.target).normalize();
+        controls.target.set(r[0] + s / 2, r[1] + s / 2, r[2] + s / 2);
+        camera.position.copy(controls.target).add(dir.multiplyScalar(s * 5 + 900));
+        controls.update();
+      }
+    }
+    $("pin").innerHTML = "<span><b>" + fmt(r[3]) + "</b> vertices, <b>" + fmt(r[4]) + "</b> faces, <b>" + fmt(r[5]) + "</b> brushes</span>" +
+      '<span class="mono" id="pinxyz">' + centre(r) + '</span><button type="button" class="btn" id="copy">Copy coordinates</button><span style="color:var(--muted)">' + mostly(r) + "</span>";
+    $("copy").addEventListener("click", function () {
+      var text = $("pinxyz").textContent, b = $("copy");
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy coordinates"; }, 1400); };
+      var fall = function () { var rg = document.createRange(); rg.selectNodeContents($("pinxyz")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); b.textContent = "Selected: press Ctrl+C"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fall); else fall();
+    });
+    markRows();
+    draw();
+  }
+
+  // hover and click on the cubes
+  var ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = $("tip"), downAt = null;
+  function hit(ev) {
+    if (!ok3d || !mesh || !mesh.count) return null;
+    var b = canvas.getBoundingClientRect();
+    mouse.set(((ev.clientX - b.left) / b.width) * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    var h = ray.intersectObject(mesh);
+    return h.length ? state.shown[h[0].instanceId] : null;
+  }
+  canvas.addEventListener("pointermove", function (ev) {
+    if (ev.buttons) { tip.hidden = true; return; }
+    var r = hit(ev);
+    if (!r) { tip.hidden = true; canvas.style.cursor = ""; return; }
+    canvas.style.cursor = "pointer";
+    tip.innerHTML = "<b>" + fmt(r[3]) + "</b> vertices, <b>" + fmt(r[4]) + "</b> faces, <b>" + fmt(r[5]) + '</b> brushes<br><span class="mono">' + centre(r) + "</span><br>" + mostly(r);
+    tip.hidden = false;
+    var b = canvas.getBoundingClientRect(), x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14;
+    tip.style.left = Math.min(x, b.width - tip.offsetWidth - 6) + "px";
+    tip.style.top = Math.min(y, b.height - tip.offsetHeight - 6) + "px";
+  });
+  canvas.addEventListener("pointerleave", function () { tip.hidden = true; });
+  canvas.addEventListener("pointerdown", function (ev) { downAt = [ev.clientX, ev.clientY]; });
+  canvas.addEventListener("pointerup", function (ev) {
+    if (!downAt || Math.abs(ev.clientX - downAt[0]) + Math.abs(ev.clientY - downAt[1]) > 5) return;
+    var r = hit(ev);
+    if (r) pin(r, false);
+  });
+  $("worst").addEventListener("click", function (ev) { var tr = ev.target.closest("tr"); if (tr) pin(state.rows[+tr.dataset.n], true); });
+  $("worst").addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { var tr = ev.target.closest("tr"); if (tr) { ev.preventDefault(); pin(state.rows[+tr.dataset.n], true); } } });
+
+  // the filters
+  function seg(id, key, after) {
+    $(id).addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      Array.prototype.forEach.call($(id).children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      state[key] = +b.dataset.v;
+      after();
+    });
+  }
+  seg("size", "size", function () {
+    state.pin = null;
+    if (ok3d) box.visible = false;
+    $("pin").innerHTML = '<span id="status">Click a cube or a row.</span>';
+    setMin({ 128: 10, 256: 20, 512: 40 }[state.size], { 128: 120, 256: 200, 512: 300 }[state.size]);
+    load(state.size);
+  });
+  seg("metric", "metric", function () {
+    var v = state.metric === 3;
+    setMin(v ? { 128: 10, 256: 20, 512: 40 }[state.size] : { 128: 3, 256: 6, 512: 12 }[state.size], v ? { 128: 120, 256: 200, 512: 300 }[state.size] : { 128: 30, 256: 60, 512: 120 }[state.size]);
+    rebuild();
+  });
+  function setMin(v, max) { $("min").max = max; $("min").value = v; state.min = v; }
+  $("min").addEventListener("input", function () { state.min = +this.value; rebuild(); });
+  $("top").addEventListener("input", function () {
+    state.top = +this.value;
+    clip.constant = state.top;
+    rebuild();
+  });
+  $("lines").addEventListener("change", function () { state.lines = this.checked; if (lines) lines.visible = state.lines; draw(); });
+
+  function load(size) {
+    if (state.cells[size]) { rebuild(); return; }
+    fetch("cells" + size + ".json").then(function (r) { return r.json(); }).then(function (rows) {
+      state.cells[size] = rows;
+      if (state.size === size) rebuild();
+      if ($("status")) $("status").textContent = "Click a cube or a row.";
+    }).catch(function () { if ($("status")) $("status").textContent = "The map's data did not load. Reload the page."; });
+  }
+  if (!ok3d) $("status").textContent = "This browser has no 3D graphics here. The tables still work.";
+  load(256);
+  if (ok3d) {
+    fetch("edges.json").then(function (r) { return r.json(); }).then(function (ed) {
+      var pos = new Float32Array(ed.length * 6);
+      for (var i = 0; i < ed.length; i++) for (var k = 0; k < 6; k++) pos[i * 6 + k] = ed[i][k];
+      var g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      lines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: css("--outline"), transparent: true, opacity: 0.28, clippingPlanes: [clip] }));
+      lines.visible = state.lines;
+      scene.add(lines);
+      draw();
+    }).catch(function () {});
+  }
+  window.addEventListener("resize", resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+  var retheme = function () { readTheme(); rebuild(); };
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", retheme); }
+  resize();
+})();
+</script>
