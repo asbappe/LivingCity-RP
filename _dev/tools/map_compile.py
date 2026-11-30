@@ -6,6 +6,7 @@ passed vvis's limit of 32,768 portals; with this the right answer was found in a
     python3 map_compile.py setup FILE.vmf        the game folder: gameinfo.txt and this map's materials
     python3 map_compile.py vbsp FILE.vmf         compile it: clusters, portals, the errors that matter
     python3 map_compile.py vvis FILE [--fast] [--limit SECONDS]       its vis: time, or how far it got
+    python3 map_compile.py counts A.bsp [B.bsp ...]                    each compiled map against the engine's limits, and their sum
 
 What it needs, once in a chat:
   - Wine:  apt-get update && apt-get install -y --no-install-recommends wine64 wine
@@ -119,13 +120,37 @@ def vvis(base, fast=False, limit=None):
             "average": int(avg.group(1)) if avg else None, "errors": [ln for ln in log.split("\n") if re.search(r"overflow|Error|failed", ln)][:4]}
 
 
+# what a compiled map holds, lump by lump, and Garry's Mod's limit for each (as the owner's vrad++ prints them)
+LIMITS = (("vertexes", 3, 12, 65536), ("faces", 7, 56, 65536), ("planes", 1, 20, 65536), ("nodes", 5, 32, 65536), ("leaves", 10, 32, 65536),
+          ("leaffaces", 16, 2, 65536), ("leafbrushes", 17, 2, 65536), ("primindices", 39, 2, 65536), ("brushes", 18, 12, 65536),
+          ("brushsides", 19, 8, 655350), ("texinfos", 6, 72, 32768), ("dispinfos", 26, 176, 16384), ("overlays", 45, 352, 8192),
+          ("edges", 12, 4, 256000), ("surfedges", 13, 4, 512000), ("entdata", 0, 1, 393216))
+
+
+def counts(paths):
+    """Each map's counts against the limits; with several, their sum too (what one map of them all would need, about)."""
+    import struct
+    cols = []
+    for p in paths:
+        d = open(p, "rb").read()
+        lumps = [struct.unpack_from("<ii", d, 8 + 16 * k) for k in range(64)]
+        cols.append((os.path.basename(p)[:-4][:20], {name: lumps[k][1] // size for name, k, size, _lim in LIMITS}))
+    print("%-12s %8s " % ("", "limit") + " ".join("%20s" % n for n, _ in cols) + ("  %14s" % "all together" if len(cols) > 1 else ""))
+    for name, _k, _size, lim in LIMITS:
+        vals = [t[name] for _, t in cols]
+        print("%-12s %8d " % (name, lim) + " ".join("%13d (%3.0f%%)" % (v, 100.0 * v / lim) for v in vals) + ("  %7d (%3.0f%%)" % (sum(vals), 100.0 * sum(vals) / lim) if len(cols) > 1 else ""))
+
+
 def main():
     ap = argparse.ArgumentParser(description="Run the owner's vbsp++ and vvis++ under Wine: count portals and time vis before sending a map.")
-    ap.add_argument("what", choices=("setup", "vbsp", "vvis"))
-    ap.add_argument("file")
+    ap.add_argument("what", choices=("setup", "vbsp", "vvis", "counts"))
+    ap.add_argument("file", nargs="+")
     ap.add_argument("--fast", action="store_true")
     ap.add_argument("--limit", type=float)
     a = ap.parse_args()
+    if a.what == "counts":
+        return counts(a.file)
+    a.file = a.file[0]
     if a.what == "setup":
         return setup(a.file)
     if a.what == "vbsp":
