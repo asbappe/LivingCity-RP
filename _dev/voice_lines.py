@@ -204,7 +204,7 @@ def scripts_folder(heading):
     for key, f in (("administrator's announcements", "administrator/"), ("what named citizens say", "citizens/"), ("what units say", "units/"),
                    ("not real clips", "gman/"), ("cubbage", "cubbage/"), ("overwatch's announcements", "overwatch/"), ("## the radio", "radio/"),
                    ("the dreams' lines", "dreams/voice/"), ("citizens showing the way", "citizens/"), ("information clerk", "clerk/"),
-                   ("the old-timer", "oldtimer/"), ("machines", "machines/"), ("the resistance's people", "resistance/"), ("## the captain", "colonel/")):
+                   ("the old-timer", "oldtimer/"), ("machines", "machines/"), ("the resistance's people", "resistance/"), ("## the captain", "captain/")):
         if key in h:
             return f
     return None
@@ -637,8 +637,8 @@ def main():
         return "Between answers"
     rs = sorted([r for r in rows if r[0] == "colonel"], key=lambda r: r[1])
     doc.extend(["", "## 9. The Captain", "",
-                "The ghost by the quartermaster at the Resistance camp, seen only by the Resistance (called the Colonel until 29 November; Half-Life 2\'s balding grey citizen, `lc_colonel_model`). Not Colonel Cubbage (Odessa's face, who answers her speeches) and not the old-timer in the city (his own lines above): weary, dry, kind underneath, a ghost who doesn't quite know it at first. "
-                "Folder: **`garrysmod/sound/livingcity/colonel/`**. Only the player he's talking to hears these. Without a recording he's silent and the words show. "
+                "The ghost by the quartermaster at the Resistance camp, seen only by the Resistance (called the Colonel until 29 November; Half-Life 2\'s balding grey citizen, `lc_captain_model`). Not Colonel Cubbage (Odessa's face, who answers her speeches) and not the old-timer in the city (his own lines above): weary, dry, kind underneath, a ghost who doesn't quite know it at first. "
+                "Folder: **`garrysmod/sound/livingcity/captain/`** (`colonel/` until 30 November: files still there play until you move them). Only the player he's talking to hears these. Without a recording he's silent and the words show. "
                 "`job_unit` names a unit's designation where it says %s: record it without the number (\"Designation... still walking around\").",
                 "", "| Done | File | When | Says |", "|---|---|---|---|"])
     for r in rs:

@@ -468,7 +468,7 @@ local function Say(voice, trig, only, force, tier)
             net.WriteString(path)
             net.WriteFloat(secs)
             net.Send(hear)
-            if text then for _, p in ipairs(hear) do p:ChatPrint("[" .. (LC.AdministratorName and LC.AdministratorName() or "The Administrator") .. "] \"" .. text .. "\"") end end
+            if text and LC.Subtitle then LC.Subtitle(hear, LC.AdministratorName and LC.AdministratorName() or "The Administrator", text, secs) end -- (a subtitle, never chat: the owner, 30 November)
         end
     end
     hook.Run("LivingCityCustomAnnouncement", voice, trig, path, used)

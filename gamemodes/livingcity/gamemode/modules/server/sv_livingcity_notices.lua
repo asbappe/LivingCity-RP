@@ -61,6 +61,56 @@ function LC.Notice(ply, kind, title, text, secs)
     queue[#queue + 1] = { ply = ply, kind = kind or "info", title = tostring(title or ""), text = string.sub(text, 1, 400), secs = secs or 0 }
 end
 
+-- A spoken line as a subtitle, low in the middle of the screen (the owner, 30 November: "voice line subtitles should
+-- NOT show in chat ... like the HL2 subtitles"). Never in chat. who: the speaker's name; secs: how long the voice
+-- takes (nil: by its words). A long line goes up a sentence or two at a time, one after another, timed to the voice.
+-- Each player keeps the last few (ply.lcSubs: { who, text }) for the tests.
+local SUB_CHARS = 150
+function LC.SubtitleChunks(text)
+    text = tostring(text or "")
+    local sentences, pos = {}, 1
+    while true do
+        local _, b = string.find(text, "[%.%!%?]+[\"']?%s+", pos)
+        if not b then break end
+        sentences[#sentences + 1] = string.Trim(string.sub(text, pos, b))
+        pos = b + 1
+    end
+    local tail = string.Trim(string.sub(text, pos))
+    if tail ~= "" then sentences[#sentences + 1] = tail end
+    local out, cur = {}, ""
+    for _, x in ipairs(sentences) do
+        if cur ~= "" and #cur + 1 + #x > SUB_CHARS then out[#out + 1] = cur cur = x else cur = cur == "" and x or (cur .. " " .. x) end
+    end
+    if cur ~= "" then out[#out + 1] = cur end
+    return out
+end
+
+function LC.Subtitle(to, who, text, secs)
+    text = tostring(text or "")
+    if text == "" then return end
+    if not istable(to) or to.IsPlayer then to = { to } end -- (one player, or a list of them)
+    local n = 0
+    for _ in string.gmatch(text, "%S+") do n = n + 1 end
+    secs = (secs and secs > 0.2) and secs or math.max(3, n / 2.6)
+    local chunks = LC.SubtitleChunks(text)
+    local at = 0
+    for _, c in ipairs(chunks) do
+        local d = math.max(1.5, secs * #c / #text)
+        local function Show()
+            for _, p in ipairs(to) do
+                if IsValid(p) and p:IsPlayer() then
+                    LC.Notice(p, "speech", who, c, d + 0.3)
+                    p.lcSubs = p.lcSubs or {}
+                    p.lcSubs[#p.lcSubs + 1] = { who = who, text = c }
+                    if #p.lcSubs > 30 then table.remove(p.lcSubs, 1) end
+                end
+            end
+        end
+        if at <= 0 then Show() else timer.Simple(at, Show) end
+        at = at + d
+    end
+end
+
 function LC.FlushNotices()
     if #queue == 0 then return end
     local q = queue

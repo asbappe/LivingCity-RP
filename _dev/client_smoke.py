@@ -1489,7 +1489,7 @@ do
     if LC_CL.ColonelHead("models/Humans/Group01/male_09.mdl") ~= nil then problems[#problems + 1] = "the Captain was given the fisherman's head (the old-timer's alone since 29 November)" end
     -- made afresh: one model, his own
     _globals.lc_colonel_here = false run("Think")
-    _globals.lc_colonel_model = "models/Humans/Group01/male_09.mdl"
+    _globals.lc_captain_model = "models/Humans/Group01/male_09.mdl"
     local before = colonelMade
     _globals.lc_colonel_here = true run("Think")
     if colonelMade - before ~= 1 then problems[#problems + 1] = "the Captain should be one model, his own face (models made: " .. tostring(colonelMade - before) .. ")" end

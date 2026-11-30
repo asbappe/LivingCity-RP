@@ -4,7 +4,7 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 9506b0fb. Admin-only console messages and log lines are left out.
+Made from version 57dac21c. Admin-only console messages and log lines are left out.
 
 13710 lines, from 401 files.
 
@@ -203,7 +203,7 @@ Made from version 9506b0fb. Admin-only console messages and log lines are left o
 - [the City Administrator's office, and idle players (the owner, 1 November)](#the-city-administrators-office-and-idle-players-the-owner-1-november-svlivingcitycityadminlua) (75)
 - [weedkiller against the infestation, and against the Combine (the owner, 2026-11-01)](#weedkiller-against-the-infestation-and-against-the-combine-the-owner-2026-11-01-svlivingcitycleanuplua) (28)
 - [the collapse (sociostability BLACK) and the Administrator's last stand](#the-collapse-sociostability-black-and-the-administrators-last-stand-svlivingcitycollapselua) (99)
-- [the Captain (called the Colonel until 29 November; his code, settings and sound folder keep](#the-captain-called-the-colonel-until-29-november-his-code-settings-and-sound-folder-keep-svlivingcitycolonellua) (56)
+- [the Captain (called the Colonel until 29 November; his settings and sound folder renamed](#the-captain-called-the-colonel-until-29-november-his-settings-and-sound-folder-renamed-svlivingcitycolonellua) (56)
 - [the Combine's own ground](#the-combines-own-ground-svlivingcitycombinegroundlua) (2)
 - [Half-Life: Alyx-style Combine models](#half-life-alyx-style-combine-models-svlivingcitycombinemodelslua) (5)
 - [conduct (anti-RDM and anti-combat-logging)](#conduct-anti-rdm-and-anti-combat-logging-svlivingcityconductlua) (26)
@@ -6451,7 +6451,7 @@ Made from version 9506b0fb. Admin-only console messages and log lines are left o
 > Note for you (not shown in game): part of: say
 
 - "[{or}] "{text}""  (chat message, line 455)
-- "[{or}] "{text}""  (chat message, line 471)
+- "The Administrator"  (text, line 471)
 
 > Note for you (not shown in game): a timer (regularly)
 
@@ -8329,87 +8329,87 @@ Made from version 9506b0fb. Admin-only console messages and log lines are left o
 
 - "[Collapse] {why}"  (chat message, line 1925)
 
-## the Captain (called the Colonel until 29 November; his code, settings and sound folder keep (sv_livingcity_colonel.lua)
+## the Captain (called the Colonel until 29 November; his settings and sound folder renamed (sv_livingcity_colonel.lua)
 
 `gamemodes/livingcity/gamemode/modules/server/sv_livingcity_colonel.lua`
 
-- "Another one. Sit, if you like. Nobody else does."  (text, line 85)
-- "You came back. Most don't."  (text, line 86)
-- "The quartermaster won't look at me, you know. Hasn't for years. Sit."  (text, line 87)
-- "You've worked it out by now, haven't you. Nobody else can see me. I didn't get out of the first camp. None of us did, not really. But you keep coming, so I keep telling you what I know."  (text, line 88)
-- "Our wounded are in a bad way. Three of the Union's medicines would see them through."  (text, line 89)
-- "That'll keep them breathing. Good. You think of others. That's rarer than courage."  (text, line 90)
-- "They took my brother's tags when they took him. They keep things like that on their own ground. I'd like them back."  (text, line 91)
-- "His. His name, scratched in by hand. Here. He'd want you to have this. It never missed for him."  (text, line 92)
-- "One more thing. The unit who lit the first camp. Designation %s. Still walking around."  (text, line 93)
-- "There's a unit I'd like to see in the ground. When he's back on the streets, I'll tell you his number."  (text, line 94)
-- "Is it done? ...It is. I can feel it. Thank you. I don't think I'll need anything else."  (text, line 95)
-- "They're coming into our ground. Now. Clear what you can carry and go."  (text, line 96)
-- "They're walking one of ours to the cells. Right now. You can still get to them."  (text, line 97)
-- "Supply drop coming in. Guarded, but not well. Go."  (text, line 98)
-- "That one. They're with us, they just don't know it yet. Ask them to keep watch."  (text, line 99)
-- "Quiet. Too quiet. Rest while you can."  (text, line 100)
-- "Clean. Nobody saw you, nobody followed you home. That's how it's done."  (text, line 101)
-- "You got it done, and half the city knows your face. Next time, slower."  (text, line 102)
-- "We lost that one. Learn why before you try again."  (text, line 103)
-- "Nothing to report? Then go and do something worth reporting."  (text, line 104)
-- "That's not what I need."  (text, line 105)
-- "Happening? I'm old. Old men look how they look. Ask me something useful."  (text, line 106)
-- "You're tired, and the light's bad in here. That's all it is. Don't stare, it's rude."  (text, line 107)
-- "You've seen the others don't answer me. I saw it too, a long time ago. I stopped asking why. Leave it alone a while longer."  (text, line 108)
-- "All right. You've earned it. I didn't get out of the first camp. They burned it with us inside, my brother and me both. Nobody here can see me but the ones who keep coming back. I don't know what that makes me. I know I'm still here, and I know you can hear me. That'll have to do for the pair of us."  (text, line 109)
-- "When the streets run red fast enough, a dozen dead in a few minutes, something comes down out of the sky. Something with wings."  (text, line 110)
-- "Do the morning drill, five of you or more, and do it perfectly. Not one mistake. Then look up."  (text, line 111)
-- "Kill the city's lights and keep them dead for a quarter of an hour. Somebody starts a party in the dark, and nobody can stop it."  (text, line 112)
-- "Six people dancing in a ring, in this city. Imagine it. They say the whole city joins in."  (text, line 113)
-- "Set fifteen fires burning at once. Then watch what the city does."  (text, line 114)
-- "The master core, the big one from their nexus. Get it to our scientist and let him crack it open. All their screens change."  (text, line 115)
-- "When the dead pile up faster than they can be carried off, or the infested hold half the city, the bones get restless."  (text, line 116)
-- "Let the weeds take the streets, every crack full, and leave them be. The city starts to dance."  (text, line 117)
-- "There's a priest who'd swallow anything holy. Feed him the master core and pray for rain. A lot of rain."  (text, line 118)
-- "Keep the city red for three quarters of an hour straight. The crowd starts wanting a show."  (text, line 119)
-- "Nothing you haven't heard from me already."  (text, line 120)
+- "Another one. Sit, if you like. Nobody else does."  (text, line 87)
+- "You came back. Most don't."  (text, line 88)
+- "The quartermaster won't look at me, you know. Hasn't for years. Sit."  (text, line 89)
+- "You've worked it out by now, haven't you. Nobody else can see me. I didn't get out of the first camp. None of us did, not really. But you keep coming, so I keep telling you what I know."  (text, line 90)
+- "Our wounded are in a bad way. Three of the Union's medicines would see them through."  (text, line 91)
+- "That'll keep them breathing. Good. You think of others. That's rarer than courage."  (text, line 92)
+- "They took my brother's tags when they took him. They keep things like that on their own ground. I'd like them back."  (text, line 93)
+- "His. His name, scratched in by hand. Here. He'd want you to have this. It never missed for him."  (text, line 94)
+- "One more thing. The unit who lit the first camp. Designation %s. Still walking around."  (text, line 95)
+- "There's a unit I'd like to see in the ground. When he's back on the streets, I'll tell you his number."  (text, line 96)
+- "Is it done? ...It is. I can feel it. Thank you. I don't think I'll need anything else."  (text, line 97)
+- "They're coming into our ground. Now. Clear what you can carry and go."  (text, line 98)
+- "They're walking one of ours to the cells. Right now. You can still get to them."  (text, line 99)
+- "Supply drop coming in. Guarded, but not well. Go."  (text, line 100)
+- "That one. They're with us, they just don't know it yet. Ask them to keep watch."  (text, line 101)
+- "Quiet. Too quiet. Rest while you can."  (text, line 102)
+- "Clean. Nobody saw you, nobody followed you home. That's how it's done."  (text, line 103)
+- "You got it done, and half the city knows your face. Next time, slower."  (text, line 104)
+- "We lost that one. Learn why before you try again."  (text, line 105)
+- "Nothing to report? Then go and do something worth reporting."  (text, line 106)
+- "That's not what I need."  (text, line 107)
+- "Happening? I'm old. Old men look how they look. Ask me something useful."  (text, line 108)
+- "You're tired, and the light's bad in here. That's all it is. Don't stare, it's rude."  (text, line 109)
+- "You've seen the others don't answer me. I saw it too, a long time ago. I stopped asking why. Leave it alone a while longer."  (text, line 110)
+- "All right. You've earned it. I didn't get out of the first camp. They burned it with us inside, my brother and me both. Nobody here can see me but the ones who keep coming back. I don't know what that makes me. I know I'm still here, and I know you can hear me. That'll have to do for the pair of us."  (text, line 111)
+- "When the streets run red fast enough, a dozen dead in a few minutes, something comes down out of the sky. Something with wings."  (text, line 112)
+- "Do the morning drill, five of you or more, and do it perfectly. Not one mistake. Then look up."  (text, line 113)
+- "Kill the city's lights and keep them dead for a quarter of an hour. Somebody starts a party in the dark, and nobody can stop it."  (text, line 114)
+- "Six people dancing in a ring, in this city. Imagine it. They say the whole city joins in."  (text, line 115)
+- "Set fifteen fires burning at once. Then watch what the city does."  (text, line 116)
+- "The master core, the big one from their nexus. Get it to our scientist and let him crack it open. All their screens change."  (text, line 117)
+- "When the dead pile up faster than they can be carried off, or the infested hold half the city, the bones get restless."  (text, line 118)
+- "Let the weeds take the streets, every crack full, and leave them be. The city starts to dance."  (text, line 119)
+- "There's a priest who'd swallow anything holy. Feed him the master core and pray for rain. A lot of rain."  (text, line 120)
+- "Keep the city red for three quarters of an hour straight. The crowd starts wanting a show."  (text, line 121)
+- "Nothing you haven't heard from me already."  (text, line 122)
 
 > Note for you (not shown in game): in place of his greeting while the Resistance's fund has been under 50 credits for ten minutes (sv_livingcity_fundplea.lua)
 
-- "The fund is empty. Our fighters are going out with crowbars. Give what you can at the screen in the camp."  (text, line 122)
-- "I can't arm anyone on promises. If you have credits, the fund needs them."  (text, line 123)
-- "There's nothing left for rounds. Not a credit. Whatever you can spare, put it in at the screen."  (text, line 124)
-- "Another fighter just went out with nothing but a crowbar. Every credit at that screen helps."  (text, line 125)
+- "The fund is empty. Our fighters are going out with crowbars. Give what you can at the screen in the camp."  (text, line 124)
+- "I can't arm anyone on promises. If you have credits, the fund needs them."  (text, line 125)
+- "There's nothing left for rounds. Not a credit. Whatever you can spare, put it in at the screen."  (text, line 126)
+- "Another fighter just went out with nothing but a crowbar. Every credit at that screen helps."  (text, line 127)
 
 > Note for you (not shown in game): an NPC dying
 
-- "Somewhere at the camp, an old man lets out a breath he's been holding for years."  (chat message, line 308)
+- "Somewhere at the camp, an old man lets out a breath he's been holding for years."  (chat message, line 310)
 
 > Note for you (not shown in game): part of: menu
 
-- "What's the word?"  (text, line 348)
-- "Give him something from your pockets"  (text, line 348)
-- "Debrief me"  (text, line 349)
-- "Heard anything strange?"  (text, line 350)
-- "What's happening to you?"  (text, line 351)
-- "The Captain"  (title, line 352)
-- "A grey-haired fighter in an old coat, standing by the quartermaster. Nobody else looks at him."  (text, line 353)
+- "What's the word?"  (text, line 359)
+- "Give him something from your pockets"  (text, line 359)
+- "Debrief me"  (text, line 360)
+- "Heard anything strange?"  (text, line 361)
+- "What's happening to you?"  (text, line 362)
+- "The Captain"  (title, line 363)
+- "A grey-haired fighter in an old coat, standing by the quartermaster. Nobody else looks at him."  (text, line 364)
 
 > Note for you (not shown in game): anyone else near sees someone talking to nobody
 
-- "* {or} is talking quietly to an empty corner."  (chat message, line 383)
+- "* {or} is talking quietly to an empty corner."  (chat message, line 394)
 
 > Note for you (not shown in game): Live intel: the first of these that's true right now, marked.
 
-- "Where they're sweeping"  (text, line 401)
-- "The prisoner march"  (text, line 404)
+- "Where they're sweeping"  (text, line 412)
+- "The prisoner march"  (text, line 415)
 
 > Note for you (not shown in game): part of: colonel intel
 
-- "The supply drop"  (text, line 407)
+- "The supply drop"  (text, line 418)
 
 > Note for you (not shown in game): part of: colonel
 
-- "the Captain's wounded"  (text, line 439)
-- "the Captain's brother"  (text, line 441)
-- "the first camp, avenged"  (text, line 445)
-- "a clean job, debriefed"  (text, line 458)
+- "the Captain's wounded"  (text, line 450)
+- "the Captain's brother"  (text, line 452)
+- "the first camp, avenged"  (text, line 456)
+- "a clean job, debriefed"  (text, line 469)
 
 ## the Combine's own ground (sv_livingcity_combineground.lua)
 
@@ -16179,51 +16179,51 @@ Made from version 9506b0fb. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): Where each kind of place is, for this person: pos, label (or nil and why not).
 
-- "Civil Protection Commissary"  (text, line 199)
-- "Commissary (Civil Protection units are issued supplies here)"  (text, line 201)
-- "There's no Civil Protection Commissary in this city yet. Your grenades are topped up when you go on duty. (Staff: Miscount Editor > Fixture: Civil Protection Commissary.)"  (text, line 202)
+- "Civil Protection Commissary"  (text, line 249)
+- "Commissary (Civil Protection units are issued supplies here)"  (text, line 251)
+- "There's no Civil Protection Commissary in this city yet. Your grenades are topped up when you go on duty. (Staff: Miscount Editor > Fixture: Civil Protection Commissary.)"  (text, line 252)
 
 > Note for you (not shown in game): part of: intake
 
-- "Civil Intake"  (text, line 206)
-- "This city has no Civil Intake desk."  (text, line 207)
+- "Civil Intake"  (text, line 256)
+- "This city has no Civil Intake desk."  (text, line 257)
 
 > Note for you (not shown in game): part of: housing
 
-- "Housing Allocation"  (text, line 211)
-- "This city has no Housing Allocation desk."  (text, line 212)
+- "Housing Allocation"  (text, line 261)
+- "This city has no Housing Allocation desk."  (text, line 262)
 
 > Note for you (not shown in game): part of: labor
 
-- "Labor Assignment"  (text, line 216)
-- "This city has no Labor Assignment terminal: ask for work on your board (F4)."  (text, line 217)
+- "Labor Assignment"  (text, line 266)
+- "This city has no Labor Assignment terminal: ask for work on your board (F4)."  (text, line 267)
 
 > Note for you (not shown in game): part of: home
 
-- "Your block isn't on the map."  (text, line 223)
-- "You have no room yet."  (text, line 223)
+- "Your block isn't on the map."  (text, line 273)
+- "You have no room yet."  (text, line 273)
 
 > Note for you (not shown in game): part of: speech
 
-- "The Administrator's address"  (text, line 227)
-- "There's no address right now."  (text, line 228)
+- "The Administrator's address"  (text, line 277)
+- "There's no address right now."  (text, line 278)
 
 > Note for you (not shown in game): part of: lab
 
-- "The lab"  (text, line 232)
-- "No cell has a lab yet. (Staff: Miscount Editor > Fixture: Resistance lab.)"  (text, line 233)
+- "The lab"  (text, line 282)
+- "No cell has a lab yet. (Staff: Miscount Editor > Fixture: Resistance lab.)"  (text, line 283)
 
 > Note for you (not shown in game): Point them at a place by kind. True, or false and why not.
 
-- "[Miscount] {label}"  (chat message, line 245)
+- "[Miscount] {label}"  (chat message, line 295)
 
 > Note for you (not shown in game): a block's middle can be in mid air or between wings: being inside the block is arriving
 
-- ": it's marked on your screen."  (on-screen notice, line 251)
+- ": it's marked on your screen."  (on-screen notice, line 301)
 
 > Note for you (not shown in game): a timer (regularly)
 
-- "You're here: {or}."  (on-screen notice, line 265)
+- "You're here: {or}."  (on-screen notice, line 315)
 
 ## citizens and the weapons lying about, and no weapon in custody (sv_livingcity_npcweapons.lua)
 
@@ -21894,7 +21894,7 @@ Made from version 9506b0fb. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): part of: speaker hack say
 
-- "[Loudspeaker] Colonel Cubbage: {words}"  (chat message, line 162)
+- "Colonel Cubbage (loudspeaker)"  (text, line 165)
 
 > Note for you (not shown in game): part of: speaker summary
 
@@ -22023,29 +22023,29 @@ Made from version 9506b0fb. Admin-only console messages and log lines are left o
 - "The Administrator's address"  (chat message, line 581)
 - "Attendance is mandatory. F1 > What now? > Show me the way."  (chat message, line 581)
 
-> Note for you (not shown in game): The next piece of her speech: its recording from her at the podium, its words in chat. Returns seconds it takes.
+> Note for you (not shown in game): (a subtitle, never chat: the owner, 30 November)
 
-- "[The City Administrator, from the stand] {words}"  (chat message, line 634)
+- "The City Administrator"  (text, line 642)
 
 > Note for you (not shown in game): Out cold, then they come to in the crowd. Carried there while the screen is black (the owner, 23 November: "I saw myself get teleported ... can we have that happen DURING THE BLACK?!"): the black fades back in over its last second and a half (cl_livingcity_kick.lua), so the move is a second in.
 
-- "Out cold"  (text, line 685)
-- "The stick again, and again. Everything goes black."  (text, line 685)
+- "Out cold"  (text, line 686)
+- "The stick again, and again. Everything goes black."  (text, line 686)
 
 > Note for you (not shown in game): a timer (regularly)
 
-- "You come to"  (chat message, line 694)
-- "Standing in the crowd in front of the stand, held up by the people either side of you. Your head is pounding."  (chat message, line 694)
+- "You come to"  (chat message, line 695)
+- "Standing in the crowd in front of the stand, held up by the people either side of you. Your head is pounding."  (chat message, line 695)
 
 > Note for you (not shown in game): part of: hunt
 
-- "Civil Protection"  (chat message, line 738)
-- "The Administrator is addressing the city. Move. (F1 > What now? > Show me the way.)"  (chat message, line 738)
+- "Civil Protection"  (chat message, line 739)
+- "The Administrator is addressing the city. Move. (F1 > What now? > Show me the way.)"  (chat message, line 739)
 
 > Note for you (not shown in game): part of: speech think
 
-- "The Administrator's address"  (chat message, line 778)
-- "The address is cancelled. Go about your business."  (chat message, line 778)
+- "The Administrator's address"  (chat message, line 779)
+- "The address is cancelled. Go about your business."  (chat message, line 779)
 
 ## the Resistance answers her speeches (sv_livingcity_speechanswer.lua)
 
@@ -22101,22 +22101,25 @@ Made from version 9506b0fb. Admin-only console messages and log lines are left o
 
 - "They dropped headcrabs on our own people rather than face us. Remember that the next time she talks about order. Clear them out, and help your neighbours do the same."  (text, line 89)
 
+> Note for you (not shown in game): heard as subtitles, never chat (the owner, 30 November): near him, or on Freq 7
+
+- "Colonel Cubbage"  (text, line 189)
+
 > Note for you (not shown in game): part of: say
 
-- "[Freq 7] Colonel Cubbage:"  (text, line 179)
-- "[Colonel Cubbage, at the camp]"  (text, line 179)
+- "Colonel Cubbage (Freq 7)"  (text, line 190)
 
 > Note for you (not shown in game): He answers now (pieces: what she said, or nil). True, or false and why not.
 
-- "He's already speaking."  (text, line 211)
-- "Off (lc_speech_answer 0)."  (text, line 212)
-- "There's no Resistance camp."  (text, line 215)
-- "The Combine are in the camp."  (text, line 216)
+- "He's already speaking."  (text, line 216)
+- "Off (lc_speech_answer 0)."  (text, line 217)
+- "There's no Resistance camp."  (text, line 220)
+- "The Combine are in the camp."  (text, line 221)
 
 > Note for you (not shown in game): part of: speech answer
 
-- "Colonel Cubbage answers her"  (on-screen notice, line 235)
-- "He's speaking at the camp now, and on Freq 7."  (on-screen notice, line 235)
+- "Colonel Cubbage answers her"  (on-screen notice, line 240)
+- "He's speaking at the camp now, and on Freq 7."  (on-screen notice, line 240)
 
 ## squad sizes and backup by radio (sv_livingcity_squads.lua) (sv_livingcity_squads.lua)
 

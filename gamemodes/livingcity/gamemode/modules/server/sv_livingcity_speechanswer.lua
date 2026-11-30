@@ -21,7 +21,7 @@
     no answer.
 
     The ghost by the quartermaster (sv_livingcity_colonel.lua) now wears another old man's face
-    (lc_colonel_model, a Half-Life 2 citizen), so the two are never the same man; lc_colonel_model
+    (lc_captain_model, a Half-Life 2 citizen), so the two are never the same man; lc_captain_model
     models/odessa.mdl puts the old face back.
 
     Recordings, if you make them: garrysmod/sound/livingcity/cubbage/, named for the line
@@ -37,7 +37,7 @@ local FLAGS = bit.bor(FCVAR_ARCHIVE, FCVAR_REPLICATED)
 local cvOn     = CreateConVar("lc_speech_answer", "1", FLAGS, "Colonel Cubbage answers the Administrator's addresses from the Resistance's camp (and on Freq 7)")
 local cvDelay  = CreateConVar("lc_speech_answer_delay", "240", FLAGS, "Seconds after her address ends before Colonel Cubbage answers it")
 local cvRadius = CreateConVar("lc_speech_answer_radius", "900", FLAGS, "How far from Colonel Cubbage his answer is heard (besides on Freq 7)")
-local cvGhost  = CreateConVar("lc_colonel_model", "models/Humans/Group01/male_09.mdl", FLAGS,
+local cvGhost  = CreateConVar("lc_captain_model", "models/Humans/Group01/male_09.mdl", FLAGS,
     "The face of the Captain, the ghost only the Resistance sees (models/odessa.mdl: Odessa Cubbage's, as it was; Cubbage himself now answers her speeches)")
 
 LC.CubbageVoiceRoot = "livingcity/cubbage/"
@@ -140,9 +140,9 @@ function LC.CaptainModel()
     if string.lower(m) == "models/humans/group01/male_07.mdl" then m = "models/Humans/Group01/male_09.mdl" end
     return m
 end
-local function GhostFace() if SetGlobal2String then SetGlobal2String("lc_colonel_model", LC.CaptainModel()) end end
+local function GhostFace() if SetGlobal2String then SetGlobal2String("lc_captain_model", LC.CaptainModel()) end end
 GhostFace()
-if cvars and cvars.AddChangeCallback then cvars.AddChangeCallback("lc_colonel_model", function() GhostFace() end, "LivingCitySpeechAnswer") end
+if cvars and cvars.AddChangeCallback then cvars.AddChangeCallback("lc_captain_model", function() GhostFace() end, "LivingCitySpeechAnswer") end
 
 ------------------------------------------------------------------------
 -- Answering
@@ -172,20 +172,25 @@ local function Say(line)
     local clip = LC.CubbageClip(line.id)
     if clip and IsValid(A.man) then A.man:EmitSound(clip, 90, 100) end
     if clip and LC.Freq7CutIn then LC.Freq7CutIn(clip, line.words) end
-    local heard = {}
-    for _, h in ipairs(LC.SpeechAnswerHearers(A.pos)) do
-        local p, how = h[1], h[2]
-        heard[p] = true
-        p:ChatPrint((how == "radio" and "[Freq 7] Colonel Cubbage: " or "[Colonel Cubbage, at the camp] ") .. line.words)
-    end
-    -- and from every loudspeaker the Resistance's hackers have spliced into (sv_livingcity_speakerhack.lua)
-    if LC.SpeakerHackSay then LC.SpeakerHackSay(clip, line.words, heard) end
     local secs = clip and LC.AnnounceKnownSecs and LC.AnnounceKnownSecs(clip) or 0
     if secs <= 0.2 then
         local n = 0
         for _ in string.gmatch(line.words, "%S+") do n = n + 1 end
         secs = math.max(3, n / 2.6)
     end
+    -- heard as subtitles, never chat (the owner, 30 November): near him, or on Freq 7
+    local heard, near, radio = {}, {}, {}
+    for _, h in ipairs(LC.SpeechAnswerHearers(A.pos)) do
+        local p, how = h[1], h[2]
+        heard[p] = true
+        if how == "radio" then radio[#radio + 1] = p else near[#near + 1] = p end
+    end
+    if LC.Subtitle then
+        LC.Subtitle(near, "Colonel Cubbage", line.words, secs)
+        LC.Subtitle(radio, "Colonel Cubbage (Freq 7)", line.words, secs)
+    end
+    -- and from every loudspeaker the Resistance's hackers have spliced into (sv_livingcity_speakerhack.lua)
+    if LC.SpeakerHackSay then LC.SpeakerHackSay(clip, line.words, heard, secs) end
     return secs
 end
 

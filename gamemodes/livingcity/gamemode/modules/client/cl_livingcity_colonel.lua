@@ -1,7 +1,7 @@
 --[[
     Living City (client): the Colonel (sv_livingcity_colonel.lua)
 
-    Drawn only here, only for the Resistance: an old man's face (lc_colonel_model,
+    Drawn only here, only for the Resistance: an old man's face (lc_captain_model,
     a Half-Life 2 citizen since 13 November, when Odessa Cubbage himself began
     answering her speeches: sv_livingcity_speechanswer.lua), standing by the
     quartermaster. He's a model on your own screen and nowhere else:
@@ -23,9 +23,9 @@
 
 LC_CL = LC_CL or {}
 
-local MODEL = "models/odessa.mdl" -- (as it was; the server's lc_colonel_model is used, sent as a global)
+local MODEL = "models/odessa.mdl" -- (as it was; the server's lc_captain_model is used, sent as a global)
 local function Model()
-    local m = GetGlobal2String and GetGlobal2String("lc_colonel_model", "") or ""
+    local m = GetGlobal2String and GetGlobal2String("lc_captain_model", "") or ""
     return m ~= "" and m or MODEL
 end
 local REACH = 140
