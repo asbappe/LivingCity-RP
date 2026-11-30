@@ -631,7 +631,6 @@ local function SayPiece(p)
     if LC.PickAnnounceClip then path, txt = LC.PickAnnounceClip("administrator", "speech_" .. p.id, false, S.tense and 3 or p.tier) end
     local words = txt or p.words
     if path and IsValid(S.her) then S.her:EmitSound(path, 100, 100) end
-    for _, q in ipairs(player.GetAll()) do q:ChatPrint("[The City Administrator, from the stand] " .. words) end
     S.said = (S.said or 0) + 1
     local secs = path and LC.AnnounceKnownSecs and LC.AnnounceKnownSecs(path) or 0
     if secs <= 0.2 then
@@ -639,6 +638,8 @@ local function SayPiece(p)
         for _ in string.gmatch(words, "%S+") do n = n + 1 end
         secs = math.max(3, n / 2.6)
     end
+    -- (a subtitle, never chat: the owner, 30 November)
+    if LC.Subtitle then LC.Subtitle(player.GetAll(), "The City Administrator", words, secs) end
     return secs
 end
 local function SpeakOn(now)

@@ -8013,9 +8013,9 @@ hook.t.LivingCityQuestAccepted.LivingCityColonel(fighter, { title = "Lost one" }
 hook.t.LivingCityQuestFailed.LivingCityColonel(fighter, { title = "Lost one" })
 ok(LC.DialogDo(fighter, "debrief") == "debrief_failed", "a failed job: a dressing-down")
 LC.AddXP = realXP2
-_setcvar("lc_colonel", 0)
-ok(not LC.ColonelTick(), "lc_colonel 0: he's gone")
-_setcvar("lc_colonel", 1)
+_setcvar("lc_captain", 0)
+ok(not LC.ColonelTick(), "lc_captain 0: he's gone")
+_setcvar("lc_captain", 1)
 for _, e in ipairs({ qm, sym, tcop }) do if IsValid(e) then e:Remove() end end
 for _, p in ipairs({ fighter, nosy, copNear }) do p:SetPos(Vector(-30000, 30000, 0)) end
 for _, e in ipairs({ clerk, old, dsp }) do if IsValid(e) then e:Remove() end end
@@ -13755,7 +13755,8 @@ local okA = LC.SpeechAnswer({ P.open, P.ev_arrests, P.close })
 local st = LC.SpeechAnswerState()
 ok(okA and st and IsValid(st.man) and st.man:GetModel() == "models/odessa.mdl", "Colonel Cubbage stands up at the camp to answer her")
 for i = 1, 60 do LC.SpeechAnswerThink(CurTime()) _advance(1) end
-ok(has(near.chat, "Colonel Cubbage") and #far.chat == 0, "heard near him, not across the city")
+ok(near.lcSubs and #near.lcSubs > 0 and near.lcSubs[1].who == "Colonel Cubbage" and #(far.lcSubs or {}) == 0, "heard near him, not across the city", near.lcSubs and #near.lcSubs)
+ok(not has(near.chat, "Colonel Cubbage"), "as subtitles, never in chat (the owner, 30 November)")
 ok(LC.SpeechAnswerState() == nil and not IsValid(st.man), "and when he's done, he's gone")
 -- her address over: his answer is due a few minutes later
 _setcvar("lc_speech_answer_delay", 5)
@@ -13780,7 +13781,7 @@ _setcvar("lc_speech_answer", 0)
 ok(not LC.SpeechAnswer(nil), "lc_speech_answer 0: no answer")
 _setcvar("lc_speech_answer", 1)
 _setcvar("lc_speech_answer_delay", 240)
-ok(GetConVar("lc_colonel_model"):GetString() ~= "models/odessa.mdl", "and the ghost by the quartermaster wears another old man's face")
+ok(GetConVar("lc_captain_model"):GetString() ~= "models/odessa.mdl", "and the ghost by the quartermaster wears another old man's face")
 for _, x in ipairs({ near, far }) do x:SetPos(CA0 + Vector(50000, 0, 0)) end
 LC.ColonelSpot, LC.SpeechSession, LC.FundLow = spotWas, sessWas, fundLowWas
 end
@@ -39442,9 +39443,9 @@ do
     ok(LC.SpeechAnswer({ P.open, P.ev_arrests, P.close }), "(he stands up to answer her)")
     for _ = 1, 120 do LC.SpeechAnswerThink(CurTime()) _advance(1) end
     local heard
-    for _, l in ipairs(near.chat) do heard = heard or plea(LC.SpeechAnswerLines, l) and l end
-    ok(heard and string.find(heard, "[Colonel Cubbage, at the camp] ", 1, true) == 1 and LC.SpeechAnswerState() == nil,
-        "heard as the rest of his answer is, near him, in his own words and nothing more", tostring(heard))
+    for _, l in ipairs(near.lcSubs or {}) do heard = heard or plea(LC.SpeechAnswerLines, l.text) and l end
+    ok(heard and heard.who == "Colonel Cubbage" and LC.SpeechAnswerState() == nil,
+        "heard as the rest of his answer is, near him, in his own words and nothing more", heard and heard.text)
     LC.ColonelSpot = spotWas
     hook.Run("PlayerDisconnected", near) near:Remove()
     setFund(500)
@@ -47253,12 +47254,33 @@ ok(LC.Credits(cit) - credits0 == 100 and LC.Standing(cit) - standing0 == 100, "p
 esc.lcEscapedAt = os.time() - 1801
 ok(not LC.EscapeeFree(esc), "half an hour after the escape: no longer sought this way")
 -- the Captain's face (the owner, 29 November: "the oldest citizen face"), even where the old default was saved
-local faceWas = GetConVar("lc_colonel_model"):GetString()
-_setcvar("lc_colonel_model", "models/Humans/Group01/male_07.mdl")
+local faceWas = GetConVar("lc_captain_model"):GetString()
+_setcvar("lc_captain_model", "models/Humans/Group01/male_07.mdl")
 ok(LC.CaptainModel() == "models/Humans/Group01/male_09.mdl", "the Captain: a server that kept the old default gets the oldest citizen face", LC.CaptainModel())
-_setcvar("lc_colonel_model", "models/odessa.mdl")
+_setcvar("lc_captain_model", "models/odessa.mdl")
 ok(LC.CaptainModel() == "models/odessa.mdl", "(a face set on purpose is kept)")
-_setcvar("lc_colonel_model", faceWas)
+_setcvar("lc_captain_model", faceWas)
+-- his recordings (the owner, 30 November: the folder renamed): captain/ first, the old colonel/ still read
+local findWas, have = file.Find, {}
+file.Find = function(pat) local out = {} for _, n in ipairs(have[string.match(pat, "^sound/(.-)[^/]*$")] or {}) do out[#out + 1] = n end return out end
+ok(LC.ColonelClip("greet") == nil, "the Captain: no recording anywhere, nothing")
+have["livingcity/colonel/"] = { "greet1.wav" }
+ok(LC.ColonelClip("greet") == "livingcity/colonel/greet1.wav", "a recording still in the old colonel/ folder plays", LC.ColonelClip("greet"))
+have["livingcity/captain/"] = { "greet1.mp3" }
+ok(LC.ColonelClip("greet") == "livingcity/captain/greet1.mp3", "one in the new captain/ folder comes first", LC.ColonelClip("greet"))
+file.Find = findWas
+-- spoken lines are subtitles, never chat (the owner, 30 November: "voice line subtitles should NOT show in chat")
+local subP = newPlayer("SubtitleListener", "citizen")
+subP.chat, subP.lcSubs = {}, {}
+local long = "There are some who are spreading whispers of freedom and liberation. Poor, deluded souls! What is this freedom they have no knowledge of? Freedom to be torn apart by the infestation? Freedom to be hunted and eaten alive by endless swarms of antlions?"
+LC.Subtitle(subP, "The City Administrator", long, 20)
+ok(#subP.lcSubs == 1 and subP.lcSubs[1].who == "The City Administrator" and #subP.chat == 0, "a spoken line: the first piece on screen at once, nothing in chat", #subP.lcSubs)
+_run(25)
+local joined = {}
+for _, x in ipairs(subP.lcSubs) do joined[#joined + 1] = x.text ok(#x.text <= 150, "(each piece a sentence or two: " .. #x.text .. " characters)") end
+ok(#subP.lcSubs >= 2 and table.concat(joined, " ") == long and not has(subP.chat, "deluded souls"), "a long one a sentence or two at a time, one after another, every word of it, and none of it in chat", table.concat(joined, " | "))
+subP:Remove()
+ok(GetConVar("lc_captain") and GetConVar("lc_captain_debrief_xp") and GetConVar("lc_captain_model") and not GetConVar("lc_colonel"), "his settings are lc_captain, lc_captain_debrief_xp and lc_captain_model")
 for _, p in ipairs({ cit, esc, early }) do if IsValid(p) and p.Remove then p:Remove() end end
 if IsValid(cop) then cop:Remove() end
 _walls = savedWalls

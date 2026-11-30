@@ -1,6 +1,7 @@
 --[[
-    Living City: the Captain (called the Colonel until 29 November; his code, settings and sound folder keep
-    the old name, so recordings in sound/livingcity/colonel/ still play)
+    Living City: the Captain (called the Colonel until 29 November; his settings and sound folder renamed
+    30 November, the owner: "update those too please": lc_captain*, sound/livingcity/captain/. Recordings
+    still in the old sound/livingcity/colonel/ play until they are moved. His code keeps the old name.)
 
     A weary old fighter at the Resistance camp, by the quartermaster (Odessa
     Cubbage's face), who knows things nobody should (the owner, 10 November).
@@ -51,19 +52,19 @@
                             brother's revolver), and each lets him tell you
                             more, until he tells you what he is.
       Debrief me            after a Resistance job: clean (no warrant, nobody
-                            down, nobody taken) is lc_colonel_debrief_xp (25)
+                            down, nobody taken) is lc_captain_debrief_xp (25)
                             XP and a nod; messy or failed, a dressing-down.
       Heard anything strange?  once you've done him a favour: whispers that
                             point, crooked, at the city's secret endings
                             (the ways the city itself can set them off,
                             sv_livingcity_directives.lua).
 
-    Recordings, if you make them: garrysmod/sound/livingcity/colonel/,
+    Recordings, if you make them: garrysmod/sound/livingcity/captain/,
     named for the line (greet1.wav, whisper_base1.wav). Every line:
     VOICE_SCRIPTS.md (LC.ColonelLines). Only the player he's talking
     to hears them. Without one, nothing: he's in your head.
 
-    Setting: lc_colonel (1; 0 and he's gone).
+    Setting: lc_captain (1; 0 and he's gone).
 ]]
 
 if CLIENT then return end
@@ -74,12 +75,13 @@ util.AddNetworkString("lc_colonel_use")
 util.AddNetworkString("lc_colonel_say")
 
 local FLAGS = bit.bor(FCVAR_ARCHIVE, FCVAR_REPLICATED)
-local cvOn = CreateConVar("lc_colonel", "1", FLAGS, "The Captain (once the Colonel): an old fighter at the Resistance camp only the Resistance can see (intel, jobs, debriefs, whispers)")
-local cvDebrief = CreateConVar("lc_colonel_debrief_xp", "25", FLAGS, "XP the Captain gives for a clean Resistance job when you debrief with him")
+local cvOn = CreateConVar("lc_captain", "1", FLAGS, "The Captain (once the Colonel): an old fighter at the Resistance camp only the Resistance can see (intel, jobs, debriefs, whispers)")
+local cvDebrief = CreateConVar("lc_captain_debrief_xp", "25", FLAGS, "XP the Captain gives for a clean Resistance job when you debrief with him")
 
 local REACH = 170
 local DEBRIEF_WINDOW = 2700
-LC.ColonelVoiceRoot = "livingcity/colonel/"
+LC.ColonelVoiceRoot = "livingcity/captain/"
+LC.ColonelVoiceRootOld = "livingcity/colonel/" -- (his folder until 30 November: still read, after the new one)
 
 LC.ColonelLines = {
     greet = "Another one. Sit, if you like. Nobody else does.",
@@ -313,13 +315,22 @@ end)
 -- Talking to him
 ------------------------------------------------------------------------
 
-local function Say(ply, id)
+-- His recording of a line: captain/ first, then the old colonel/; nil if neither has it.
+function LC.ColonelClip(id)
     local clip
-    local list = LC.PreferWav(file.Find("sound/" .. LC.ColonelVoiceRoot .. id .. "*", "GAME"))
-    for _, n in ipairs(list) do
-        local ext = string.lower(string.match(n, "%.(%w+)$") or "")
-        if ext == "wav" or ext == "mp3" or ext == "ogg" then clip = LC.ColonelVoiceRoot .. n break end
+    for _, root in ipairs({ LC.ColonelVoiceRoot, LC.ColonelVoiceRootOld }) do
+        local list = LC.PreferWav(file.Find("sound/" .. root .. id .. "*", "GAME"))
+        for _, n in ipairs(list) do
+            local ext = string.lower(string.match(n, "%.(%w+)$") or "")
+            if ext == "wav" or ext == "mp3" or ext == "ogg" then clip = root .. n break end
+        end
+        if clip then break end
     end
+    return clip
+end
+
+local function Say(ply, id)
+    local clip = LC.ColonelClip(id)
     if not clip then return end
     net.Start("lc_colonel_say") net.WriteString(clip) net.Send(ply)
 end
