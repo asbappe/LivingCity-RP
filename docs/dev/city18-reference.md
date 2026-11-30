@@ -4206,7 +4206,7 @@ City 18's compiled map has 9,270 leaves and a player can be in about 3,100; the 
 
 About a quarter of a compiled map's vertex lump is leftovers nothing uses, and vbsp++ drops them by itself when the limit is reached. Before telling the owner a map is full, or what fits beside what, compile with vbsp++ -cullall (or count the vertices an edge uses) and give that number. Where the vertices are: map_heat.py (the owner's interactive 3D map), run again after every cut and published to the same address.
 
-- **Why:** The owner, 30 November, of vrad's 'vertexes 60020/65536 (91.6%) VERY FULL!': "crap that's not good; we don't even have the canal ring nor bunker nor cave added; how are we that full?" They were told for hours that the city alone nearly filled a map and that hiding faces was the way; the city's faces used 47,000 of those, 43,451 after a first cut.
+- **Why:** The owner, 30 November, of vrad's 'vertexes 60020/65536 (91.6%) VERY FULL!': "crap that's not good; we don't even have the canal ring nor bunker nor cave added; how are we that full?" They were told for hours that the city alone nearly filled a map and that hiding faces was the way; the city's faces used 45,836 of those, 43,451 after a first cut.
 - **How:** vbsp++.exe -cullall -game GAME MAP.vmf, then python3 _dev/tools/map_compile.py counts MAP.bsp; python3 _dev/tools/map_heat.py MAP.bsp MAP.vmf OUTDIR.
 - **Checked by:** map_compile.py counts on a -cullall compile
 - **Tags:** owner, geometry, check
