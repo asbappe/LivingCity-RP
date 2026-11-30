@@ -257,8 +257,8 @@ def cast(eyes, dirs, step, far, workers, per=24):
     return seen, prot
 
 
-def walk(psolid, seeds, drop=12):
-    """Everywhere a player's feet can be, walked from the seeds on the grid: a step or a jump of two cells up, a drop of
+def walk(psolid, seeds, drop=12, climb=2):
+    """Everywhere a player's feet can be, walked from the seeds on the grid: a step or a jump of 'climb' cells up, a drop of
     up to 'drop' cells, never onto the sky box's own floor. Returns the cells stood on, (N, 3)."""
     n = np.array(psolid.shape)
     seen = np.zeros(psolid.shape, dtype=bool)
@@ -301,7 +301,7 @@ def walk(psolid, seeds, drop=12):
         seen[front[:, 0], front[:, 1], front[:, 2]] = True
         nxt = []
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            for dk in (0, 1, 2):
+            for dk in range(climb + 1):
                 src = front
                 if dk:
                     src = src[air(src + up * (dk + 1))]
