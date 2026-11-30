@@ -4546,6 +4546,18 @@
    "why": "The owner, 30 November, of vrad's 'vertexes 60020/65536 (91.6%) VERY FULL!': \"crap that's not good; we don't even have the canal ring nor bunker nor cave added; how are we that full?\" They were told for hours that the city alone nearly filled a map and that hiding faces was the way; the city's faces used 45,836 of those, 43,451 after a first cut.",
    "how": "vbsp++.exe -cullall -game GAME MAP.vmf, then python3 _dev/tools/map_compile.py counts MAP.bsp; python3 _dev/tools/map_heat.py MAP.bsp MAP.vmf OUTDIR.",
    "check": "map_compile.py counts on a -cullall compile"
+  },
+  {
+   "id": "owner-hammer-origins-leak",
+   "tags": [
+    "owner",
+    "geometry"
+   ],
+   "title": "A brush entity's middle must be inside the map: Hammer writes it as the origin, and vbsp tests it for leaks",
+   "rule": "When the owner saves a file in Hammer, every brush entity gets an \"origin\" key, the middle of its brushes, and vbsp's leak test floods to that point. A trigger or other brush entity whose middle lies in the void (a box reaching over a buried chain's roof, past a wall into nothing) makes the map leak, though the generator's own file (no origin keys) compiled. Size each brush entity so its middle is in the map's air or inside solid, and run map_leak_points.py on every file before sending it.",
+   "why": "The owner's compile of 27 November, of their Hammer-saved walk map: \"Entity trigger_multiple (3392.00 -6016.00 656.00) leaked!\": the test map's module-name trigger over the crypt's buried inlet reached 1536 over the canal's floor, its middle on the inlet roof's top face.",
+   "how": "map_modules.name_sign: the box from 1024 under the floor to 1280 over it (its middle 128 over the floor); map_leak_points.py, run by map_ring_walk.py.",
+   "check": "python3 map_leak_points.py FILE.vmf prints 0."
   }
  ]
 }
