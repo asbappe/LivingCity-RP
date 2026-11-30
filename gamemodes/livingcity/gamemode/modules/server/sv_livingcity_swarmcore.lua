@@ -25,7 +25,8 @@
                      (res_thumpers).
     The map gives it by name: lc_core_machine (only that the map has a core, and where: Valve's digger, a func_tracktrain,
     or an info_target at it; never driven from here), lc_core_stop and lc_core_start (logic_relays: everything the machine
-    does: its beams, the reactor's look, the pistons), lc_core_panel_1 to _3 (info_targets 72 out from the consoles,
+    does: its beams, the reactor's look, the pistons), lc_core_reactor_ball (what the reactor's own loop sounds from, if
+    the map has it: Episode One's core sounds, played by each client), lc_core_panel_1 to _3 (info_targets 72 out from the consoles,
     facing them), lc_core_button, lc_core_room (the chamber's centre), lc_core_combine_way. On a map without lc_core_machine nothing here happens, and the Swarm is as it was.
     It works whatever lc_swarm says (like the nest's guardians). Saved in the Swarm's own file
     (data/livingcity/<map>_swarm.json, W.ClockSave): running or not, which consoles are cut and for how long.
@@ -382,6 +383,13 @@ function W.CoreTick(now)
         W.CoreFx()
         Grid()
     end
+    -- (the reactor's own sound is each player's own to play: cl_livingcity_swarm.lua, SW.CoreLoop. Told here: how the
+    --  core stands, 1 running or 2 stopped, and what it sounds from: the map's lc_core_reactor_ball, else the machine)
+    local stands = (c.running == false) and 2 or 1
+    if GetGlobal2Int("lc_core", 0) ~= stands then SetGlobal2Int("lc_core", stands) end
+    local src = Named("lc_core_reactor_ball")
+    if not IsValid(src) then src = W.CoreMachine() end
+    if GetGlobal2Entity("lc_core_src") ~= src then SetGlobal2Entity("lc_core_src", src) end
     -- (the multitool's own line says so while its holder stands at a console to cut: weapon_lc_multitool.lua)
     local ours = Ours()
     for _, p in ipairs(player.GetAll()) do

@@ -46936,6 +46936,19 @@ function Nov27_CoreTests() -- (the owner, 27 November, agreed: a Combine suppres
     end
     W.CityOurs = oursWas
 
+    -- the reactor's own sound is each client's to play (cl_livingcity_swarm.lua): the server says how the core stands
+    -- and what it sounds from (the owner, 30 November: Episode One's own core sounds)
+    W.CoreTick(CurTime())
+    ok(GetGlobal2Int("lc_core", 0) == 1 and GetGlobal2Entity("lc_core_src") == machine, "running: told to every client (lc_core 1), sounding from the machine where the map has no reactor ball")
+    local ball = Ent("prop_dynamic", "lc_core_reactor_ball", R0 + Vector(0, 0, 64))
+    W.CoreStop()
+    W.CoreTick(CurTime())
+    ok(GetGlobal2Int("lc_core", 0) == 2 and GetGlobal2Entity("lc_core_src") == ball, "stopped: told too (lc_core 2), sounding from the reactor ball where the map has one")
+    W.CoreStart()
+    W.CoreTick(CurTime())
+    ok(W.CoreRunning() and GetGlobal2Int("lc_core", 0) == 1, "started again: lc_core 1")
+    ball:Remove()
+
     -- a map without the core: nothing of it
     machine:SetName("")
     ok(not W.HasCore() and not W.CoreRunning() and W.DefencesDown() == W.AllStopped() and W.Status().core == nil, "without lc_core_machine: no core, the swarm's gate is the thumpers alone")

@@ -94,3 +94,33 @@ function SW.Thud()
     SW.thudAt = CurTime()
 end
 net.Receive("lc_core_thud", function() LC.Try(SW.Thud) end)
+
+-- The reactor's own sound (the owner, 30 November: "the EP1 reactor core had it's own sounds so idk why you didn't
+-- just copy those over from EP1?"): Episode One's core loops by Valve's own names, the stable one while the core runs,
+-- the unstable one while it is stopped. Played here and not by the map: a looping ambient_generic is never heard by
+-- whoever joins after it started, and one that names a sound script ignores the map's own reach (the script's is the
+-- whole city). The server says how the core stands (lc_core: 1 runs, 2 stopped) and what it sounds from (lc_core_src).
+-- Each: Valve's name, and a wave file every Garry's Mod has for a game that does not know the name.
+SW.CORE_LOOP = { [1] = { "citadel_ep01.Core_Stable_Loop", "ambient/levels/canals/generator_ambience_loop1.wav" },
+    [2] = { "citadel_ep01.Core_Unstable_Loop", "ambient/energy/electric_loop.wav" }, level = 80, vol = 0.6, reach = 2200, fade = 1.5 }
+function SW.CoreLoop()
+    if not (CreateSound and GetGlobal2Int and GetGlobal2Entity) then return end
+    local me, C = LocalPlayer(), SW.CORE_LOOP
+    local st, src = GetGlobal2Int("lc_core", 0), GetGlobal2Entity("lc_core_src")
+    local near = IsValid(me) and IsValid(src) and me:GetPos():DistToSqr(src:GetPos()) <= C.reach * C.reach
+    local want = near and C[st] or nil
+    local cur = SW.coreLoop
+    if cur and (cur.st ~= (want and st) or cur.src ~= src) then
+        cur.patch:FadeOut(C.fade)
+        SW.coreLoop, cur = nil, nil
+    end
+    if want and not cur then
+        local name = (sound and sound.GetProperties and sound.GetProperties(want[1])) and want[1] or want[2]
+        local patch = CreateSound(src, name)
+        if not patch then return end
+        if patch.SetSoundLevel then patch:SetSoundLevel(C.level) end
+        patch:PlayEx(C.vol, 100)
+        SW.coreLoop = { st = st, src = src, patch = patch, name = name }
+    end
+end
+if timer and timer.Create then timer.Create("LivingCitySwarmCoreLoop", 1, 0, function() LC.Try(SW.CoreLoop) end) end
