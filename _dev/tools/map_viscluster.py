@@ -26,7 +26,9 @@ Leaves with water, leaves of an areaportal and leaves too thin for a brush are l
 
 After the map changes: the old clusters stay harmless (they still only say "may be seen"), but what is built where a
 dead pocket was is drawn with that pocket's whole cluster: compile with vbsp, run this again (it takes its own old
-brushes out first). The brushes are in the visgroup "LC: vis clusters (map_viscluster.py)": hide it in Hammer.
+brushes out first). The brushes are in the visgroup "LC: vis clusters (map_viscluster.py)". IT MUST BE SHOWN WHEN THE
+MAP IS SAVED FOR A COMPILE: vbsp does not compile what is hidden (tried with the owner's vbsp++, 30 November: the
+entities saved as hidden, and the map was back at 9,270 clusters). The same goes for the sky box's visgroup.
 vbsp++ prints "The func_viscluster entity is deprecated!": on a map built as it should be, yes; on City 18 it is the
 difference between a vis that ends and one that does not. Needs numpy and scipy."""
 import argparse
