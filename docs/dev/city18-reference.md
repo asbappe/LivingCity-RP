@@ -4184,12 +4184,21 @@ The owner's City 18 (a decompile of rp_c18_ug) was built inside a box: most of i
 - **Checked by:** map_leak.py --void all --entities; map_areas.py
 - **Tags:** owner, geometry, check
 
-### Never add world brushes to speed vis; count the portals on a real compile before sending (`owner-c18-count-portals-before-sending`)
+### Never add world brushes to speed vis; compile with the owner's own vbsp++ and vvis++ before sending (`owner-c18-count-portals-before-sending`)
 
-On City 18 every world brush adds leaves, wherever it stands: about 2 to 4 leaves and 7 to 17 portals each, and vvis stops at 32,768 portals (the working file 1128k has 30,656). Solid blocks in the dead space inside the sky box add leaves too: each free-standing block turns one leaf of empty air into several round it. Only fewer world brushes (func_detail) bring the count down (193 small ones: 1,356 portals fewer). No change made for vis goes to the owner on a guess: vbsp++ counts clusters and portals in six seconds, so count first (the owner's exes under Wine in the chat, or ask for the log and the .prt). Never vvis -fast there.
+On City 18 every world brush adds leaves, wherever it stands: about 2 to 4 leaves and 7 to 17 portals each, and vvis stops at 32,768 portals (1128k has 30,656). Solid blocks in the dead space add leaves too: each free-standing block turns one leaf of empty air into several round it. No change made for vis goes to the owner on a guess: map_compile.py runs the owner's own vbsp++ and vvis++ in the chat under Wine (vbsp takes ten seconds), and its count matches theirs to the leaf. Never vvis -fast on the unclustered map.
 
-- **Why:** The owner, 29 November: "we've been on Portal Flow for like 6 hours and barely at 65%. is this normal?" Two answers sent blind both passed the limit: 277 func_detail brushes made world (1129b: "The map overflows the max portal count (33814 of max 32768)!"), then 200 sky blocks in the dead space (1129c: 33,975 portals, 10,076 clusters; 806 leaves and 3,319 portals more than 1128k).
-- **How:** vbsp++ under Wine with a small game folder (gameinfo.txt and the map's materials from dl/ValveVMTs): read 'portalclusters' and 'numportals' from vvis++'s first lines, and its PortalFlow time, before a file is sent. map_fill.py, map_world.py and map_lidwalls.py are not for City 18.
-- **Checked by:** numportals under 32,768 on a real vbsp++ and vvis++ run
+- **Why:** The owner, 29 November: "we've been on Portal Flow for like 6 hours and barely at 65%. is this normal?" Two answers sent blind both passed the limit: 277 func_detail brushes made world (1129b: "The map overflows the max portal count (33814 of max 32768)!"), then 200 sky blocks in the dead space (1129c: 33,975 portals). With the compilers in the chat the next day, the answer that works was found and proved before it was sent.
+- **How:** python3 _dev/tools/map_compile.py setup FILE.vmf, then vbsp FILE.vmf, then vvis FILE (its first lines say what it needs: Wine by apt, and the two exes from the owner's GarrysMod/bin/win64, asked for as one zip). map_fill.py, map_world.py and map_lidwalls.py are not for City 18.
+- **Checked by:** map_compile.py vbsp: portals under 32,768, no areaportal error; map_compile.py vvis: done
+- **Tags:** owner, geometry, check
+
+### City 18's vis ends because its leaves are merged into clusters (map_viscluster.py) (`owner-c18-vis-clusters`)
+
+City 18's compiled map has 9,270 leaves and a player can be in about 3,100; the rest are dead pockets behind walls, over the sky lids and under the streets, joined to one another and to the streets through the decompile's func_detail walls, and a full vis of every leaf does not end (six hours to 65%). The map carries func_viscluster entities made from its own compiled tree: the dead leaves one cluster for each area, each room behind areaportals one cluster, the walkable leaves outside by blocks of 512 by 256. The geometry does not change by a byte (the same faces and vertices); a cluster only ever says 'may be seen' more often. After any change to the map's world brushes: compile with vbsp, run map_viscluster.py again (it takes its own old brushes out), compile for good.
+
+- **Why:** Measured on 30 November with the owner's own compilers: 904 clusters and 10,346 portals where there were 9,270 and 30,656; a full vvis++ in 5 minutes on 4 cores; from where a player stands 45% of the map's faces in view on average. With --dead-block 2048: 20 minutes and 37%. vbsp++ prints 'The func_viscluster entity is deprecated!': true for a map built as it should be, not for this one.
+- **How:** python3 _dev/tools/map_viscluster.py IN.vmf IN.bsp OUT.vmf (IN.bsp from vbsp alone); then map_compile.py vbsp and vvis on OUT.vmf: vvis must end.
+- **Checked by:** map_compile.py vvis OUT: done; the face and vertex counts of OUT.bsp are those of IN.bsp
 - **Tags:** owner, geometry, check
 
