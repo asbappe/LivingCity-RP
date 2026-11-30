@@ -51,4 +51,6 @@ Read `CLAUDE.md` (house rules) and `CORE.md` (what must not change) first, then 
   ~47,632 vertices. Stitched with City 18 and the cave: ~95,700 vertices, over the limit (TODO). Not run in game.
   27 Nov: four thumpers (lc_thumper_ by the checkpoint, 2_ the old one with the owner's own button and cable, 3_ west, 4_ south) carried into the owner's walk map;
   a stopped one sends antlions into its stretch of canal (the cave chat's trickle; the run between the turns where the map has lc_thumperN_area marks: wildlife.md).
+  27 Nov, last sent: lc_ring_walk owner14 (leak fixed: test triggers end 1280 over the floor). Next carry-over: BEFORE =
+  map_ring_walk.py --forest <owner's bunker file> at commit 48a7d674 (= full14), OWNER = their latest file; map_leak_points.py before sending.
 - Owner's c18_lc.vmf and Valve's VMF zip: their Drive. Bunker map chat: map_owner_delta.py, map_hidden_faces, map_areas.py (fixes5 sent). Cave: now the owner's file (carry over with map_owner_delta.py, builds with PYTHONHASHSEED=0); power, crank lift, tunnel dressing, the hill behind the shed (lc_forest_cave_yours_1127_tunnel sent, not compiled).
