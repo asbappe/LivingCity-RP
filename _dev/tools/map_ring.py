@@ -151,12 +151,8 @@ class Channel:
                 if kind == "bank":
                     cuts.setdefault((axis, line, side), []).append((p - 82, p + 82))
         for (axis, line, side, a, b) in trims:
-            dz = 1 if axis == "y" else 0      # (trims along y sit inside those along x where they cross at a corner: no shared face to flicker)
-            start = a
-            for c1, c2 in sorted(c for c in cuts.get((axis, line, side), []) if a < c[1] and c[0] < b) + [(b, b)]:
-                if min(c1, b) > start:
-                    boxes.append(along(axis, start, min(c1, b), min(line, line + side * (16 - dz)), max(line, line + side * (16 - dz)), rz + dz, rz + 16 - dz))
-                start = max(start, c2)
+            # (no trim along the walls' tops since 30 November, the 16 by 16 lip that ran there: the owner, "delete all the trim in
+            #  that group for now; the trim is ugly, inconsistent, and a waste". The ribs and the outfalls stay)
             for at in range(a + 256, b - 128, 512):
                 rib = along(axis, at - 24, at + 24, min(line, line + side * 24), max(line, line + side * 24), fz + 96, rz)
                 if fits(rib):
