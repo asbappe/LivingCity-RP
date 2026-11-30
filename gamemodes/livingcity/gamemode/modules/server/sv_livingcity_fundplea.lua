@@ -13,7 +13,7 @@
                 so a restart doesn't reset it.
     The Colonel the ghost only the Resistance sees (sv_livingcity_colonel.lua): E on him while it's
                 low, and he asks for it in place of his greeting (LC.ColonelLines fund_*, recorded
-                in sound/livingcity/colonel/), at most once a player in TALK_GAP (5 minutes), never
+                in sound/livingcity/captain/), at most once a player in TALK_GAP (5 minutes), never
                 the same line twice running.
     Cubbage     his answer to her address (sv_livingcity_speechanswer.lua) ends with one more
                 piece while it's low (LC.SpeechAnswerLines fund_*, recorded as

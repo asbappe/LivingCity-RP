@@ -8013,9 +8013,9 @@ hook.t.LivingCityQuestAccepted.LivingCityColonel(fighter, { title = "Lost one" }
 hook.t.LivingCityQuestFailed.LivingCityColonel(fighter, { title = "Lost one" })
 ok(LC.DialogDo(fighter, "debrief") == "debrief_failed", "a failed job: a dressing-down")
 LC.AddXP = realXP2
-_setcvar("lc_colonel", 0)
-ok(not LC.ColonelTick(), "lc_colonel 0: he's gone")
-_setcvar("lc_colonel", 1)
+_setcvar("lc_captain", 0)
+ok(not LC.ColonelTick(), "lc_captain 0: he's gone")
+_setcvar("lc_captain", 1)
 for _, e in ipairs({ qm, sym, tcop }) do if IsValid(e) then e:Remove() end end
 for _, p in ipairs({ fighter, nosy, copNear }) do p:SetPos(Vector(-30000, 30000, 0)) end
 for _, e in ipairs({ clerk, old, dsp }) do if IsValid(e) then e:Remove() end end
@@ -12576,7 +12576,7 @@ local nCit, nOpen, bad = 0, 0, nil
 for id, l in pairs(LC.StreetLines) do
     if string.sub(id, 1, 10) ~= "say_small_" then nCit = nCit + 1 end -- (small talk, 12 November, counted apart)
     if string.sub(id, 1, 9) == "say_open_" then nOpen = nOpen + 1 end
-    if string.sub(id, 1, 4) ~= "say_" or type(l[1]) ~= "string" or #l[1] > 70 or l[2] == nil or string.find(l[1], "\226\128\148", 1, true) then bad = id end
+    if string.sub(id, 1, 4) ~= "say_" or type(l[1]) ~= "string" or #l[1] > (string.sub(id, 1, 10) == "say_small_" and 80 or 70) or l[2] == nil or string.find(l[1], "\226\128\148", 1, true) then bad = id end
 end
 ok(nCit >= 60 and nCit <= 90 and nOpen == 6 and not bad, "a citizen's bank: under 90 short lines, six of them openers, each with when it is said", tostring(nCit) .. " " .. tostring(bad))
 local nUnit = 0
@@ -13584,7 +13584,7 @@ do
     local S2 = LC.SpeechSession()
     _run(12) -- (the muster)
     local said0 = S2.said or 0
-    _run(8)
+    for _ = 1, 40 do _run(1) if (S2.said or 0) > said0 then break end end -- (her pieces are longer since 29 November: the owner's words)
     ok((S2.said or 0) > said0 and (S2.said or 0) < #S2.pieces, "she says it piece by piece, not all at once", S2.said)
     _run(90)
     ok(S2.said == #S2.pieces, "and every piece in turn", S2.said)
@@ -13755,7 +13755,8 @@ local okA = LC.SpeechAnswer({ P.open, P.ev_arrests, P.close })
 local st = LC.SpeechAnswerState()
 ok(okA and st and IsValid(st.man) and st.man:GetModel() == "models/odessa.mdl", "Colonel Cubbage stands up at the camp to answer her")
 for i = 1, 60 do LC.SpeechAnswerThink(CurTime()) _advance(1) end
-ok(has(near.chat, "Colonel Cubbage") and #far.chat == 0, "heard near him, not across the city")
+ok(near.lcSubs and #near.lcSubs > 0 and near.lcSubs[1].who == "Colonel Cubbage" and #(far.lcSubs or {}) == 0, "heard near him, not across the city", near.lcSubs and #near.lcSubs)
+ok(not has(near.chat, "Colonel Cubbage"), "as subtitles, never in chat (the owner, 30 November)")
 ok(LC.SpeechAnswerState() == nil and not IsValid(st.man), "and when he's done, he's gone")
 -- her address over: his answer is due a few minutes later
 _setcvar("lc_speech_answer_delay", 5)
@@ -13780,7 +13781,7 @@ _setcvar("lc_speech_answer", 0)
 ok(not LC.SpeechAnswer(nil), "lc_speech_answer 0: no answer")
 _setcvar("lc_speech_answer", 1)
 _setcvar("lc_speech_answer_delay", 240)
-ok(GetConVar("lc_colonel_model"):GetString() ~= "models/odessa.mdl", "and the ghost by the quartermaster wears another old man's face")
+ok(GetConVar("lc_captain_model"):GetString() ~= "models/odessa.mdl", "and the ghost by the quartermaster wears another old man's face")
 for _, x in ipairs({ near, far }) do x:SetPos(CA0 + Vector(50000, 0, 0)) end
 LC.ColonelSpot, LC.SpeechSession, LC.FundLow = spotWas, sessWas, fundLowWas
 end
@@ -22049,6 +22050,10 @@ _run(0.2)
 a:SetPos(g.tail)
 _run(0.5)
 ok((g.pl[a].groove or 0) > 0 and g.pl[a].inside, "Conga!: in the glow at the tail, the groove grows")
+ok(table.concat(g.def.state(g, a).walkers or {}, ",") == tostring(a:EntIndex()), "Conga!: everyone's game is told who is in the glow (they walk the conga too)")
+a:SetPos(g.tail + Vector(900, 0, 0))
+_run(0.3)
+ok(#(g.def.state(g, a).walkers or { 1 }) == 0, "Conga!: out of the glow, no longer")
 Stop(d)
 
 -- Shh!
@@ -34520,8 +34525,8 @@ ok(trig.attempt and not LC.AnnounceHersOnly.attempt, "and an announcement of it,
 local a1 = LC.SpeechCompose({}, {}, nil, { hero = true })
 local order = {}
 for _, p in ipairs(a1) do order[#order + 1] = p.id end
-ok(table.concat(order, " ") == "attempt_open attempt_martyr attempt_you attempt_hero attempt_enemy attempt_hunt attempt_measures attempt_resolve slogan close",
-    "a soldier died on the grenade, the attacker still free: every angle, in order, then her slogan", table.concat(order, " "))
+ok(table.concat(order, " ") == "attempt_open attempt_martyr attempt_you attempt_hero attempt_guards attempt_enemy attempt_hunt attempt_measures attempt_resolve slogan close",
+    "a soldier died on the grenade, the attacker still free: every angle, in order (her guards too, every time: the owner, 29 November), then her slogan", table.concat(order, " "))
 local a2, tense = LC.SpeechCompose({}, {}, nil, { caught = true })
 ok(a2[4].id == "attempt_guards" and a2[6].id == "attempt_caught" and tense == true, "no soldier died and the attacker is dealt with: her guards, and no mercy; stern throughout")
 ok(LC.SpeechCompose({}, {}, nil)[1].id == "open", "(with no attempt, her usual address)")
@@ -35432,9 +35437,9 @@ ok(adm:HasWeapon(BATON) and door.lcHeldOpen == true, "at the cell she is handed 
 ok(it and it.byPlayer == adm and it.admin == true, "and the interrogation is hers to lead")
 local cp = _lastnet("lc_intr_cp")
 local panel = cp and util.JSONToTable(cp.data[1] or "") or {}
-ok(panel.questions and #panel.questions == 3 and panel.questions[1] == "Who sent you?", "her own questions are on her menu", panel.questions and panel.questions[1])
+ok(panel.questions and #panel.questions == 2 and panel.questions[1] == "Are you a member of the Resistance? A rebel? One of those traitors?", "her own questions are on her menu", panel.questions and panel.questions[1])
 LC.PlayerInterrogationDo(adm, "ask", 1)
-ok(lastQ().text == "Who sent you?", "her question reaches the prisoner, on the questioning menu they know", tostring(lastQ().text))
+ok(lastQ().text == "Are you a member of the Resistance? A rebel? One of those traitors?", "her question reaches the prisoner, on the questioning menu they know", tostring(lastQ().text))
 adm.chat = {}
 LC.InterrogationAnswer(reb, "silent")
 ok(has(adm.chat, "says nothing") and it.resolve == 2, "silence comes back to her, and costs the prisoner", it.resolve)
@@ -35447,14 +35452,12 @@ ok(reb:Health() >= 1 and reb:Alive() and it.hits == 8, "(however many: past eigh
 ok(not has(adm.chat, "Any more"), "(and she isn't told so at every swing)")
 ok(LC.AdminQuestioningBlow(cop, reb) == false, "(anyone else's stunstick is only a stunstick)")
 it.resolve = 1
+ledger = {}
 LC.PlayerInterrogationDo(adm, "ask", 2)
 reb.chat, adm.chat = {}, {}
 LC.InterrogationAnswer(reb, "lie")
 ok(has(reb.chat, "You tell her the truth"), "with one resolve left a lie can't be held: the truth comes out")
 ok(has(adm.chat, "[Interrogation] "), "and the answer comes back to her")
-ledger = {}
-LC.PlayerInterrogationDo(adm, "ask", 3)
-LC.InterrogationAnswer(reb, "truth")
 ok(LC.Interrogations[reb] == nil and not LC.AdminQuestioningHolds(reb), "her questions done, it is over")
 ok(ledger.authority == 3, "they broke: her authority rises", ledger.authority)
 ok(not adm:HasWeapon(BATON) and not door.lcHeldOpen, "her stunstick is taken back, and the door shuts")
@@ -35542,10 +35545,10 @@ local function ask2()
     return lastQ()
 end
 local a1 = ask2()
-ok(a1.text == "You tried to kill me. Why?" and a1.by == "The Administrator", "a prisoner who is not Resistance is asked why", tostring(a1.text), tostring(a1.by))
+ok(a1.text == "You tried to kill me. WHY?!" and a1.by == "The Administrator", "a prisoner who is not Resistance is asked why", tostring(a1.text), tostring(a1.by))
 LC.InterrogationAnswer(cit, "silent")
 local a2 = ask2()
-ok(a2.text == "Who put you up to it?", "then who put them up to it", tostring(a2.text))
+ok(a2.text == "Who put you up to it? And where are they?!", "then who put them up to it", tostring(a2.text))
 ledger, cit.chat = {}, {}
 LC.InterrogationAnswer(cit, "silent")
 ok(LC.Interrogations[cit] == nil and has(cit.chat, "The Administrator leaves"), "her questions done, she leaves")
@@ -35635,7 +35638,7 @@ local s = LC.NPCInterrogations[adm]
 cp = _lastnet("lc_intr_cp")
 panel = cp and util.JSONToTable(cp.data[1] or "") or {}
 ok(s ~= nil and s.npc == n1 and adm:HasWeapon(BATON), "she questions it the way a guard questions a prisoner who isn't a player, stunstick in hand")
-ok(panel.questions and panel.questions[1] == "Who sent you?" and #panel.questions == 3, "with her own questions", panel.questions and panel.questions[1])
+ok(panel.questions and panel.questions[1] == "Are you a member of the Resistance? A rebel? One of those traitors?" and #panel.questions == 2, "with her own questions", panel.questions and panel.questions[1])
 n1:SetHealth(14)
 ok(LC.AdminQuestioningBlow(adm, n1) == true and n1:Health() >= 10, "(a blow of her stunstick never kills it)", n1:Health())
 if s then s.resolve = 0 end
@@ -35915,8 +35918,9 @@ _run(4)
 ok(LC.AdminHunts[plain] == nil and LC.AdminHunts[killer] == nil and #squads == 0, "nobody marked: no hunt, no squads")
 
 -- Dispatch's recording for a hunt (the owner, 17 November): Overwatch's only, in sound only
-ok(LC.AnnounceHisOnly.hunt == true and LC.AnnounceHersOnly.hunt == nil, "the hunt's Dispatch line is Overwatch's only")
-ok(LC.AdminHuntDispatch() == 0, "not recorded: nothing is played")
+-- (gone 29 November, the owner: "redundant with attempt1": the attempt's own announcement says it)
+ok(LC.AnnounceHisOnly.hunt == nil and not table.HasValue(LC.AnnounceTriggers, "hunt") and table.HasValue(LC.AnnounceRetired, "hunt"), "the hunt has no Dispatch line of its own any more")
+ok(LC.AdminHuntDispatch() == 0, "nothing is played")
 local dispatch, realPick, realEmit = {}, LC.PickAnnounceClip, cop.EmitSound
 LC.PickAnnounceClip = function(voice, trig, ...)
     if voice == "overwatch" and trig == "hunt" then return "livingcity/overwatch/hunt1.wav" end
@@ -35932,7 +35936,7 @@ LC.AdminAttacker(killer)
 _run(4)
 ok(LC.AdminHuntOf(killer) ~= nil and LC.AdminHunted(killer), "a player who tried to kill her, free in the city, is hunted")
 ok(heard(cop, "tried to kill the Administrator") == 0 and heard(cop, "hunting") == 0, "the units' radio is told nothing in words (the owner, 17 November: no more text)", table.concat(cop.chat or {}, " | "))
-ok(#dispatch == 1 and dispatch[1] == "livingcity/overwatch/hunt1.wav", "recorded: Dispatch's line is heard on the unit's radio, once, in sound alone", #dispatch)
+ok(#dispatch == 0, "even with a hunt1 recording, nothing more on the unit's radio (the attempt's announcement says it)", #dispatch)
 ok(#(killer.chat or {}) == 0 or heard(killer, "Overwatch is hunting") == 0, "and nothing is put on the assassin's own screen about it")
 ok(#squads == 0, "(no squad the same second)")
 killer:SetPos(AWAY) -- (they get away, unseen)
@@ -36006,7 +36010,7 @@ cop.chat = {}
 free(killer)
 _run(4)
 ok(LC.AdminHunts[killer] ~= nil, "free again: hunted again")
-ok(#dispatch == 1, "(Dispatch's recording is not played a second time so soon)", #dispatch)
+ok(#dispatch == 0, "(and nothing on the radio this time either)", #dispatch)
 LC.PickAnnounceClip = realPick
 cop.EmitSound = realEmit
 _run(17) sim()
@@ -36090,7 +36094,7 @@ for _, list in ipairs({ LC.AdminQuestions, LC.AdminQuestionsNobody }) do
         if not (have["question_" .. q.key] and LC.AnnounceHersOnly["question_" .. q.key] and LC.AnnounceBaseTier["question_" .. q.key] == 3) then all = false end
     end
 end
-ok(all and #LC.AdminQuestions + #LC.AdminQuestionsNobody == 5, "each of her five questions has a recording of hers to look for, in her stern tone, and none of Overwatch's")
+ok(all and #LC.AdminQuestions + #LC.AdminQuestionsNobody == 4, "each of her four questions (two became one, 29 November) has a recording of hers to look for, in her stern tone, and none of Overwatch's")
 local pris = newPlayer("VoicedPrisoner", "citizen")
 local her = ents.Create("npc_citizen")
 her:Spawn()
@@ -36100,9 +36104,9 @@ local it = { qs = LC.AdminQuestions, admin = true }
 LC.AdminQuestioning[pris] = { it = it, party = { { npc = her } } }
 local realPick, asked = LC.PickAnnounceClip, {}
 LC.PickAnnounceClip = function(voice, trig, chance, tier) asked[#asked + 1] = voice .. "/" .. trig .. "/" .. tostring(tier) return nil end
-ok(LC.AdminQuestionSpoken(pris, it, 1) == false and #heard == 0 and asked[1] == "administrator/question_names/3", "not recorded: she says nothing aloud (the words are on the panel as before)", asked[1])
+ok(LC.AdminQuestionSpoken(pris, it, 1) == false and #heard == 0 and asked[1] == "administrator/question_resistance/3", "not recorded: she says nothing aloud (the words are on the panel as before)", asked[1])
 LC.PickAnnounceClip = function(voice, trig) return "livingcity/administrator/" .. trig .. "_stern1.wav" end
-ok(LC.AdminQuestionSpoken(pris, it, 2) == true and heard[1] == "livingcity/administrator/question_supplies_stern1.wav", "recorded: the city's own Administrator says it where she stands", heard[1])
+ok(LC.AdminQuestionSpoken(pris, it, 2) == true and heard[1] == "livingcity/administrator/question_hideout_stern1.wav", "recorded: the city's own Administrator says it where she stands", heard[1])
 it.byPlayer = pris
 ok(LC.AdminQuestionSpoken(pris, it, 3) == false and #heard == 1, "a player in the post speaks for herself: no recording")
 it.byPlayer = nil
@@ -39439,9 +39443,9 @@ do
     ok(LC.SpeechAnswer({ P.open, P.ev_arrests, P.close }), "(he stands up to answer her)")
     for _ = 1, 120 do LC.SpeechAnswerThink(CurTime()) _advance(1) end
     local heard
-    for _, l in ipairs(near.chat) do heard = heard or plea(LC.SpeechAnswerLines, l) and l end
-    ok(heard and string.find(heard, "[Colonel Cubbage, at the camp] ", 1, true) == 1 and LC.SpeechAnswerState() == nil,
-        "heard as the rest of his answer is, near him, in his own words and nothing more", tostring(heard))
+    for _, l in ipairs(near.lcSubs or {}) do heard = heard or plea(LC.SpeechAnswerLines, l.text) and l end
+    ok(heard and heard.who == "Colonel Cubbage" and LC.SpeechAnswerState() == nil,
+        "heard as the rest of his answer is, near him, in his own words and nothing more", heard and heard.text)
     LC.ColonelSpot = spotWas
     hook.Run("PlayerDisconnected", near) near:Remove()
     setFund(500)
@@ -46565,6 +46569,736 @@ function Nov27_SwarmTests() -- (the owner, 27 November: the Swarm, "they functio
     LC.RefreshPower()
 end
 Nov27_SwarmTests()
+
+function Nov27_CoreTests() -- (the owner, 27 November, agreed: a Combine suppression core under the Nexus, the city's own Citadel-style thumper)
+    section("27 November: the suppression core under the Nexus, the Swarm's second gate")
+    local W, A, C = LC.Swarm, LC.Antlions, LC.Chapter
+    local C0 = Vector(160000, -160000, 0)
+    local SFILE = "livingcity/" .. game.GetMap() .. "_swarm.json"
+    local sfileWas, coreWas, clockWas, cWas = _files[SFILE], W.core, W.clock, C.S
+    local noticeWas, soundWas, oursWas = LC.Notice, sound, W.CityOurs
+    local forcedWas, fxWas = LC.ForcedDark, W.coreFx
+    LC.ForcedDark, W.coreFx = nil, {}
+    local outWas, stoppedWas, calmWas = A.out, A.stopped, A.calm
+    A.out, A.stopped, A.calm = {}, {}, {}
+    local told, heard = {}, {}
+    LC.Notice = function(p, _, title, text) told[#told + 1] = { p = p, title = title, text = text } end
+    local function toldTo(p, title) for _, t in ipairs(told) do if t.p == p and (not title or t.title == title) then return t.text end end return nil end
+    sound = { Play = function(path, pos, level, pitch) heard[#heard + 1] = { path = path, pos = pos, level = level, pitch = pitch } end }
+    local function Heard(word) for _, h in ipairs(heard) do if string.find(h.path, word, 1, true) then return h end end return nil end
+    if LC.Event then LC.EndEvent(true) end
+    C.S = { state = "normal", elapsed = 0, cooldown = 0, lock = false }
+    C.retake, C.pendingAt, C.pendingBy = nil, nil, nil
+    W.End()
+    W.clock = { flown = 0 }
+    W.core = { running = true, cut = {}, cutAt = {} }
+    LC.CheckCityGrid()
+    local made, zones, points = {}, {}, {}
+    local function Ent(cls, name, pos) local e = ents.Create(cls) if name then e:SetName(name) end e:SetPos(pos) e:Spawn() made[#made + 1] = e return e end
+    local function Has(t, v) for _, x in ipairs(t or {}) do if x == v then return true end end return false end
+    local function Out(kind) local n = 0 for e, k in pairs(W.S.out) do if k == kind and IsValid(e) and e:Health() > 0 then n = n + 1 end end return n end
+    local function Thuds(p)
+        local n = 0
+        for _, m in ipairs(net.sent) do if m.name == "lc_core_thud" and type(m.to) == "table" and Has(m.to, p) then n = n + 1 end end
+        return n
+    end
+    local function Tmpl(id) for _, t in ipairs(LC.QuestTemplates) do if t.id == id then return t end end end
+    local function Posted(id, f) for _, p in ipairs(LC.Postings[f] or {}) do if p.tmpl and p.tmpl.id == id and not p.dead and not p.q then return p end end end
+
+    -- the city (a housing block) over the chamber, and the map's pieces of the core, found by name
+    local block = LC.AddZone(C0, 400, "block", 9960) zones[#zones + 1] = block
+    local R0 = C0 + Vector(0, 0, -512)
+    local machine = Ent("func_tracktrain", "lc_core_machine", R0 + Vector(0, 400, 96))
+    local room = Ent("info_target", "lc_core_room", R0)
+    local stopR = Ent("logic_relay", "lc_core_stop", R0 + Vector(0, 0, -40))
+    local startR = Ent("logic_relay", "lc_core_start", R0 + Vector(16, 0, -40))
+    local panels = {}
+    for i, off in ipairs({ Vector(-300, 0, 0), Vector(0, 300, 0), Vector(300, 0, 0) }) do panels[i] = Ent("info_target", "lc_core_panel_" .. i, R0 + off) end
+    local button = Ent("func_button", "lc_core_button", R0 + Vector(0, -300, 40))
+    local way = Ent("info_target", "lc_core_combine_way", R0 + Vector(0, -1400, 0))
+    Ent("info_target", "lc_core_breach", R0 + Vector(1400, 0, 0))
+    ok(W.HasCore() and W.CoreRunning() and W.CorePos() == room:GetPos(), "the map has a core (Valve's digger, a func_tracktrain): it runs, and it is where its chamber is")
+    machine:SetName("lc_core_digger_1")
+    local mark = Ent("info_target", "lc_core_machine", R0 + Vector(0, 400, 0))
+    ok(W.HasCore(), "(an info_target at the machine will do as well)")
+    mark:Remove()
+    machine:SetName("lc_core_machine")
+
+    local cit = newPlayer("CoreCitizen", "citizen")
+    local far = newPlayer("CoreForest", "citizen")
+    local reb = newPlayer("CoreRebel", "resistance", nil, 400)
+    local cop = newPlayer("CoreCop", "cp")
+    local function Places() cit:SetPos(C0 + Vector(200, 200, 0)) far:SetPos(C0 + Vector(0, 30000, 0)) end
+    Places()
+    reb:SetPos(C0 + Vector(600, 600, 0)) cop:SetPos(C0 + Vector(-600, 600, 0))
+
+    -- the heartbeat: in the city, never in the forests; every 4 to 6 seconds
+    net.sent = {}
+    W.core.applied, W.core.thudAt = true, 0
+    _run(0.6)
+    ok(Thuds(cit) == 1 and Thuds(far) == 0, "while it runs: a thud for whoever is in the city, none for the forest", Thuds(cit) .. " " .. Thuds(far))
+    local times, last = {}, #net.sent
+    for _ = 1, 60 do
+        _run(0.5) Places()
+        for i = last + 1, #net.sent do if net.sent[i].name == "lc_core_thud" then times[#times + 1] = CurTime() end end
+        last = #net.sent
+    end
+    local lo, hi = 99, 0
+    for i = 2, #times do lo, hi = math.min(lo, times[i] - times[i - 1]), math.max(hi, times[i] - times[i - 1]) end
+    ok(#times >= 4 and lo >= 3.95 and hi <= 6.55, "every 4 to 6 seconds", #times .. " thuds, " .. lo .. " to " .. hi .. " s apart")
+    ok(Thuds(far) == 0, "(and still none in the forest)")
+
+    -- with every canal thumper stopped and the core running: no swarm, nothing new on screen
+    local T0 = C0 + Vector(8000, 0, 0)
+    local th = Ent("prop_thumper", "lc_thumper7_head", T0)
+    Ent("info_target", "lc_thumper7_burrow", T0 + Vector(400, 0, 0))
+    hook.Run("AcceptInput", th, "Disable", reb, reb)
+    W.S.stage, W.S.made = "pheropods", true
+    told = {}
+    W.SetHolder(reb, false)
+    ok(toldTo(reb, "The swarm") == "The pheropods are yours. Stop the city's thumpers.", "the pheropods with the core running: the holder's mission is still the thumpers (the core is one)", toldTo(reb, "The swarm"))
+    told = {}
+    W.S.swarmNext = CurTime()
+    _run(1.1)
+    ok(W.AllStopped() and not W.DefencesDown() and Out("swarm") == 0, "every thumper stopped, the core running: no swarm comes into the city", #A.Heads() .. " thumpers, " .. Out("swarm"))
+    ok(toldTo(reb, "The swarm") == nil, "and nothing new on screen (the heartbeat tells them)", toldTo(reb, "The swarm"))
+
+    -- the consoles (the owner, 28 November): sabotage. A Hacker's multitool or an IED cuts one, and it stays cut
+    local function At(p, i) p:SetPos(panels[i]:GetPos() + Vector(40, 0, 0)) p.lcCoreUseAt = 0 p.lookingAt = nil end
+    local function Win(p) -- the game this player is in, won: the needle game by its needle, the wiring by its end
+        local g = LC.JobGames[p]
+        if g and g.kind == "hack" then
+            for _ = 1, 4 do if LC.JobGames[p] then g.sweep = false LC.JobGameAct(p, "try", g.band + g.bandW / 2) end end
+        elseif g then
+            LC.JobGameEnd(p, "done")
+        end
+        return g
+    end
+    local function Wire(p, i)
+        At(p, i)
+        hook.Run("KeyPress", p, IN_USE)
+        return Win(p)
+    end
+    local function FxAt(i, cls) for _, e in ipairs(W.coreFx[i] or {}) do if IsValid(e) and e:GetClass() == cls then return e end end return nil end
+    local function Chat(p) return #(p.chat or {}) end
+    ok(W.CoreConsolePos(1) == panels[1]:GetPos() + panels[1]:GetForward() * 72 + Vector(0, 0, 40), "a console stands 72 in front of its mark")
+    local cr0, chat0 = LC.Credits(reb), Chat(reb)
+    heard = {}
+    At(reb, 1)
+    hook.Run("KeyPress", reb, IN_USE)
+    ok(LC.JobGames[reb] == nil and not W.core.cut[1] and Heard("combine_button_locked") ~= nil and Chat(reb) == chat0, "a Resistance player without a multitool: a dead click, nothing written")
+    ok(W.CoreHack(reb) == false, "(nor is there a left click for them)")
+    reb:Give("weapon_lc_multitool")
+    At(reb, 1)
+    hook.Run("KeyPress", reb, IN_USE)
+    local g = LC.JobGames[reb]
+    ok(g ~= nil and g.kind == "hack" and g.opts.lcCore == 1 and g.opts.lcCoreDo == "cut" and g.opts.quiet == true, "a Hacker's E at a console: the needle game (nothing to stand through)", g and g.kind)
+    if g then g.sweep = true LC.JobGameAct(reb, "try", 0.5) LC.JobGameAct(reb, "try", 0.5) end
+    ok(LC.JobGames[reb] == nil and g ~= nil and g.tripped == true and not W.core.cut[1], "seen twice by its scanner: the game is over, and the console is whole")
+    if LC.ClearWanted then LC.ClearWanted(reb) end
+    ok(Wire(reb, 1) ~= nil and W.core.cut[1] == true and W.CoreRunning(), "the needle game won: that console is cut, and the core still runs")
+    ok(LC.Credits(reb) == cr0 and toldTo(reb, "The core's console: done") == nil, "(sabotage is no shift's work: no pay and no notice)")
+    ok(Heard("powerdown") ~= nil, "(the console dies with a sound, not a word)")
+    ok(FxAt(1, "env_spark") ~= nil and FxAt(1, "env_smokestack") ~= nil and FxAt(1, "env_spark"):GetPos() == W.CoreConsolePos(1), "a cut console sparks and smokes, where the console stands")
+    At(reb, 1)
+    hook.Run("KeyPress", reb, IN_USE)
+    ok(LC.JobGames[reb] == nil, "a cut console again: nothing to do there")
+    At(cit, 2)
+    hook.Run("KeyPress", cit, IN_USE)
+    ok(LC.JobGames[cit] == nil and not W.core.cut[2], "a citizen's E: nothing")
+    Places()
+    reb:SetPos(panels[2]:GetPos() + Vector(400, 0, 0)) reb.lcCoreUseAt = 0
+    hook.Run("KeyPress", reb, IN_USE)
+    ok(LC.JobGames[reb] == nil, "out of reach: nothing")
+    -- the Combine's mending is extremely delayed: 45 minutes from the cut
+    ok(W.CORE_MEND_AFTER == 45 * 60, "the Combine can mend a console 45 minutes after it was cut")
+    ok(W.CoreTask(cop, 1) == nil and Wire(cop, 1) == nil and W.core.cut[1] == true, "a Combine player's E at a freshly cut console: a dead click, and it stays cut")
+    ok(W.CoreWired(cop, 1, "mend") == false and W.core.cut[1] == true, "(nor by any game of theirs)")
+    W.core.cutAt[1] = CurTime() - W.CORE_MEND_AFTER + 30
+    ok(W.CoreTask(cop, 1) == nil, "(half a minute short of it: not yet)")
+    W.core.cutAt[1] = CurTime() - W.CORE_MEND_AFTER
+    local mg = Wire(cop, 1)
+    ok(mg ~= nil and mg.kind == "wiring" and mg.opts.lcCoreDo == "mend" and not W.core.cut[1], "45 minutes on: a Combine player's E mends it (the wiring game)")
+    ok(FxAt(1, "env_spark") == nil and W.coreFx[1] == nil, "mended: its smoke and sparks are gone")
+    -- no ten minutes any more: a cut console stays cut
+    Wire(reb, 1)
+    W.core.cutAt[1] = CurTime() - 700
+    _run(0.6)
+    ok(W.core.cut[1] == true and W.CoreRunning() and W.CORE_WINDOW == nil, "a cut console stays cut: no ten minutes any more")
+    -- the multitool's left click at a console is the same hack (weapon_lc_multitool.lua asks W.CoreHack)
+    At(reb, 2)
+    _run(0.6)
+    ok(reb:GetNW2Bool("lc_core_console", false) == true and cop:GetNW2Bool("lc_core_console", false) == false, "at a whole console the Hacker's multitool says so (nobody else's)")
+    At(reb, 2)
+    local hk = W.CoreHack(reb) == true and LC.JobGames[reb] or nil
+    ok(hk ~= nil and hk.kind == "hack" and hk.opts.lcCore == 2, "the multitool's left click within reach of a console: the same needle game")
+    Win(reb)
+    ok(W.core.cut[2] == true and W.CoreRunning() and W.CoreCutCount() == 2, "won: cut. Two of three: it runs on")
+    At(reb, 2) At(cop, 3)
+    ok(W.CoreHack(reb) == false and W.CoreHack(cop) == false, "at a cut one, or a unit's click: the multitool goes on to what it points at")
+    _run(0.6)
+    ok(reb:GetNW2Bool("lc_core_console", false) == false, "(and its line is its own again)")
+    -- an IED by a console wrecks it, whoever set it
+    heard, net.sent, told = {}, {}, {}
+    ok(not LC.CityDark, "(the city is lit)")
+    hook.Run("LivingCityIED", W.CoreConsolePos(3) + Vector(0, W.CORE_BLAST + 40, 0), cit)
+    ok(not W.core.cut[3] and W.CoreRunning(), "an IED's blast too far from a console: nothing")
+    hook.Run("LivingCityIED", W.CoreConsolePos(3) + Vector(0, W.CORE_BLAST - 40, 0), cit)
+    ok(W.core.cut[3] == true and FxAt(3, "env_spark") ~= nil, "within 220 of the console: it is blown (it smokes and sparks), whoever set the charge")
+    ok(W.CoreDown() and Has(stopR.fired, "Trigger"), "all three cut: the core winds down (the map's lc_core_stop)")
+    local wind = Heard("thumper_shutdown")
+    ok(wind ~= nil and wind.level >= 100 and wind.pitch < 100 and wind.pos == room:GetPos(), "a huge wind-down at the machine", wind and wind.level)
+    ok(LC.CityDark == true and GetGlobal2Bool("lc_blackout", false) == true, "and the whole city goes dark with it")
+    ok(LC.ForceBlackout("off") == false and LC.ForceBlackout("auto") == true, "(staff's own switch still wins both ways; handed back, it is dark again)")
+    _run(0.6)
+    ok(Posted("cmb_core", "cp") == nil and Tmpl("cmb_core").available(cop) == false, "the Combine's job is not on their board yet: the consoles are too fresh to mend")
+    for i = 1, 3 do W.core.cutAt[i] = CurTime() - W.CORE_MEND_AFTER end
+    _run(0.6)
+    ok(Posted("cmb_core", "cp") ~= nil and Tmpl("cmb_core").available(cop) == true, "45 minutes on: Restart the suppression core is on the Combine's board")
+    net.sent = {}
+    for _ = 1, 26 do _run(0.5) Places() end
+    ok(Thuds(cit) == 0, "stopped: the heartbeat stops for everyone (the silence is the message)")
+
+    -- every canal thumper and the core stopped: the defences are down, the swarm comes
+    ok(W.DefencesDown(), "every thumper and the core stopped: the city's defences are down")
+    reb:SetPos(C0 + Vector(600, 600, 0)) -- (back up in the street)
+    W.S.swarmNext = CurTime()
+    _run(1.1)
+    ok(toldTo(reb, "The swarm") == "The city's defences are down. Take the swarm to the Nexus.", "one short line to the Resistance: the city's defences are down", toldTo(reb, "The swarm"))
+    ok(Out("swarm") >= 1, "and the swarm comes up round the holder in the city", Out("swarm"))
+    local toldN = #told
+    _run(1.1)
+    ok(#told == toldN, "(only once)")
+
+    -- the button: with a console cut it only fizzles; the map's own start does nothing either
+    local sounds0 = #_sounds
+    cop.lcCorePressAt = 0
+    hook.Run("PlayerUse", cop, button)
+    ok(W.CoreDown() and #_sounds > sounds0 and string.find(_sounds[#_sounds], "spark", 1, true) ~= nil, "its button with the consoles cut: a fizzle, and it stays stopped")
+    ok(hook.Run("AcceptInput", startR, "Trigger", cop, cop) == true and W.CoreDown(), "(the map's own start does nothing while a console is cut)")
+
+    -- the fall needs the core stopped too: the holder in the Nexus with the swarm, every thumper down
+    local N0 = C0 + Vector(0, 2400, 0)
+    local nexus = LC.AddZone(nil, nil, "combine", 0, { mins = N0 + Vector(-400, -400, -16), maxs = N0 + Vector(400, 400, 192) }) zones[#zones + 1] = nexus
+    points[#points + 1] = LC.AddPoint(N0, 0, "desk", 0)
+    W.core.running, W.core.cut = true, {}
+    reb:SetPos(N0)
+    W.Antlion(N0 + Vector(200, 0, 0), "swarm") W.Antlion(N0 + Vector(-200, 0, 0), "swarm")
+    _run(1.1)
+    ok(W.MayFall() and W.InNexus(reb:GetPos()) and W.SwarmNear(reb:GetPos(), 3000) and W.S.falling == nil, "in the Nexus with the swarm, the core running: the city does not fall")
+    W.core.running = false
+    _run(1.1)
+    local fell = W.S.falling ~= nil
+    W.S.falling = nil
+    for e, k in pairs(W.S.out) do if k == "fall" and IsValid(e) then e:Remove() end end
+    ok(fell, "the core stopped as well: it falls")
+    for e, k in pairs(W.S.out) do if k == "swarm" and IsValid(e) then e:Remove() end end
+    reb:SetPos(C0 + Vector(600, 600, 0))
+    W.core.cut = { true, true, true }
+    for i = 1, 3 do W.core.cutAt[i] = CurTime() - W.CORE_MEND_AFTER end
+
+    -- Restart the suppression core: the Combine's job
+    local ps = Posted("cmb_core", "cp")
+    ok(Tmpl("cmb_core").available(cop) == true and ps ~= nil, "Restart the suppression core: on the Combine's board while it is stopped")
+    if ps then
+        cop.lcqNext = 0
+        ok(LC.AcceptPosting(cop, ps.id) == true, "a unit takes it")
+        local q = LC.QuestOf[cop]
+        ok(q ~= nil and #q.stages == 8, "down by their way, each of the three consoles (get there, its wiring), then the button", q and #q.stages)
+        for _, st in ipairs(q and q.stages or {}) do ok(st.kind ~= "hold" and st.kind ~= "survive", "no step is standing and waiting: " .. tostring(st.text)) end
+        local xpWas = tonumber(cop:GetPData("lcf_xp_cp", 0)) or 0
+        cop:SetPos(way:GetPos())
+        _run(1.1)
+        ok(q.stage == 2, "down by their way (marked)")
+        for n = 1, 3 do
+            cop:SetPos(q.stages[q.stage].pos + Vector(20, 0, 0))
+            _run(1.1)
+            local cg = LC.JobGames[cop]
+            ok(cg ~= nil and cg.kind == "wiring" and cg.opts.lcCoreDo == "mend", "at a console: its wiring is the game (" .. n .. ")")
+            if cg then LC.JobGameEnd(cop, "done") end
+            ok(cg ~= nil and not W.core.cut[cg.opts.lcCore], "mended (" .. n .. ")")
+        end
+        ok(q.stages[q.stage] and q.stages[q.stage].event == "core_started" and W.CoreDown(), "every console mended: the button is left, and it is still stopped")
+        stopR.fired, startR.fired = {}, {}
+        cop.lcCorePressAt = 0
+        hook.Run("PlayerUse", cop, button)
+        ok(W.CoreRunning() and Has(startR.fired, "Trigger"), "the button: it runs again (the map's lc_core_start)")
+        ok(Heard("thumper_startup") ~= nil, "(with a sound at the machine)")
+        ok(not LC.CityDark, "and the city's lights come back with it")
+        _run(1.1)
+        ok(q.done and LC.QuestOf[cop] == nil and (tonumber(cop:GetPData("lcf_xp_cp", 0)) or 0) > xpWas, "the job pays")
+        ok(Tmpl("cmb_core").available(cop) == false, "and it is off the board")
+        net.sent = {}
+        for _ = 1, 9 do _run(0.5) Places() end
+        ok(Thuds(cit) >= 1, "the heartbeat again")
+    end
+
+    -- or a Combine player simply mends the consoles and presses the button; a Resistance player cuts a mended one again
+    local staff = newPlayer("CoreStaff", "citizen")
+    staff.admin = true
+    ok(LC.AdminTool(staff, nil, "core", "stop") == false, "the staff's lines are a superadmin's")
+    staff.superadmin = true
+    ok(LC.AdminTool(staff, nil, "core", "stop") == true and W.CoreDown() and W.CoreCutCount() == 3, "Core: stop it (every console cut, as the Resistance leave it)")
+    ok(W.CoreWaiting() and W.CoreTask(cop, 1) == nil and FxAt(2, "env_spark") ~= nil, "(freshly cut and smoking: the Combine wait, as after any sabotage)")
+    ok(LC.AdminTool(staff, nil, "core", "stop") == true and W.CoreDown() and not W.CoreWaiting(), "Core: stop it again while it is stopped: the wait is over, so the Combine's mending can be tried")
+    Wire(cop, 1)
+    ok(not W.core.cut[1], "(a unit mends one by E)")
+    Wire(reb, 1)
+    ok(W.core.cut[1] == true and W.CoreDown(), "a Hacker at a mended console while it is stopped: cut again")
+    ok(W.CoreTask(cop, 1) == nil, "(and that one waits its 45 minutes again)")
+    W.core.cutAt[1] = CurTime() - W.CORE_MEND_AFTER
+    Wire(cop, 1) Wire(cop, 2) Wire(cop, 3)
+    cop.lcCorePressAt = 0
+    hook.Run("PlayerUse", cop, button)
+    ok(W.CoreRunning(), "a unit mends all three and presses the button: it runs (no job needed)")
+
+    -- the staff's lines and the Swarm's status line
+    local line = W.Status().line
+    ok(W.Status().core ~= nil and W.Status().core.running == true and string.find(line, "The core runs.", 1, true) ~= nil, "the Swarm's line says how the core stands", line)
+    ok(LC.AdminTool(staff, nil, "core", "start") == true and W.CoreRunning(), "Core: start it (already running: says so)")
+    LC.AdminTool(staff, nil, "core", "stop")
+    ok(string.find(W.Status().line, "stopped", 1, true) ~= nil and string.find(W.Status().line, "the Combine can mend in 45 min", 1, true) ~= nil, "(stopped: the line says so, and how long the Combine wait)", W.Status().line)
+    ok(LC.AdminTool(staff, nil, "core", "start") == true and W.CoreRunning() and W.CoreCutCount() == 0, "Core: start it (every console whole, at once: staff do not wait)")
+    ok(W.coreFx[1] == nil and W.coreFx[2] == nil and W.coreFx[3] == nil and not LC.CityDark, "(no console smokes any more, and the city is lit)")
+
+    -- saved over restarts with the Swarm's own file
+    LC.AdminTool(staff, nil, "core", "stop")
+    W.core.cut[2], W.core.cutAt[2] = nil, nil
+    W.core.cutAt[1], W.core.cutAt[3] = CurTime() - 1000, CurTime() - W.CORE_MEND_AFTER - 5
+    W.clock.flown = 30
+    W.ClockSave()
+    local saved = util.JSONToTable(_files[SFILE] or "{}") or {}
+    ok(saved.flown == 30 and istable(saved.core) and saved.core.running == false and #saved.core.cut == 2, "saved in the Swarm's file: stopped, which consoles are cut (the mine's clock beside it)")
+    ok(istable(saved.core) and istable(saved.core.cutAge) and saved.core.cutAge[1] == 1000 and saved.core.cutAge[2] == W.CORE_MEND_AFTER + 5, "and how long each has been cut")
+    for i = 1, 3 do for _, e in ipairs(W.coreFx[i] or {}) do if IsValid(e) then e:Remove() end end end -- (a restart: nothing of ours is left)
+    W.coreFx = {}
+    W.core = { running = true, cut = {} }
+    W.CoreLoad()
+    ok(W.CoreDown() and W.core.cut[1] and not W.core.cut[2] and W.core.cut[3], "and read back after a restart")
+    ok(math.abs((CurTime() - W.core.cutAt[1]) - 1000) <= 1 and not W.CoreMendable(1) and W.CoreMendable(3), "(a restart does not shorten the Combine's wait)")
+    stopR.fired = {}
+    _run(0.6)
+    ok(Has(stopR.fired, "Trigger"), "the map starts with its machine running: saved stopped, it is stopped again")
+    ok(FxAt(1, "env_spark") ~= nil and FxAt(2, "env_spark") == nil and FxAt(3, "env_smokestack") ~= nil, "its cut consoles smoke and spark again")
+    ok(LC.CityDark == true, "and the city is dark again")
+    for i = 1, 3 do for _, e in ipairs(W.coreFx[i] or {}) do if IsValid(e) then e:Remove() end end end -- (a map cleanup takes them)
+    hook.GetTable().PostCleanupMap.LivingCitySwarmCore()
+    _run(0.6)
+    ok(FxAt(1, "env_spark") ~= nil and FxAt(3, "env_spark") ~= nil, "after a map cleanup: made again")
+    -- an older file (the ten minutes' clock in it, no ages): read without error, the console cut as of now
+    _files[SFILE] = util.TableToJSON({ flown = 30, core = { running = true, cut = { 1 }, cutFor = 100 } })
+    W.CoreLoad()
+    _run(0.6)
+    ok(W.CoreRunning() and W.core.cut[1] and not W.CoreMendable(1) and W.core.firstAt == nil and FxAt(1, "env_spark") ~= nil and FxAt(3, "env_spark") == nil, "an older file (the ten minutes' clock in it): read, its console cut as of now")
+    ok(not LC.CityDark, "(the core runs: the city is lit)")
+    W.core.applied, W.core.cut, W.core.cutAt = true, {}, {}
+    W.CoreFx()
+
+    -- a map prop drawn at another size: the key lc_scale
+    local prop = Ent("prop_dynamic", "lc_core_reactor", R0 + Vector(0, 0, 200))
+    ok(hook.Run("EntityKeyValue", prop, "LC_Scale", "0.45") == nil and prop.mscale == nil, "lc_scale: the key stays as the map wrote it, and nothing before the prop has spawned")
+    _run(0.2)
+    ok(prop.mscale == 0.45, "spawned: it is drawn at that size", prop.mscale)
+    local prop2 = Ent("prop_dynamic", nil, R0 + Vector(0, 0, 300))
+    hook.Run("EntityKeyValue", prop2, "lc_scale", "40") hook.Run("EntityKeyValue", prop2, "lc_scale", "0.01")
+    hook.Run("EntityKeyValue", prop2, "lc_scale", "big") hook.Run("EntityKeyValue", prop2, "modelscale", "2")
+    _run(0.2)
+    ok(prop2.mscale == nil, "a size out of 0.05 to 10, not a number, or another key: nothing")
+
+    -- after the city falls to the swarm: the core is one of what Restart the thumpers starts again
+    hook.Run("AcceptInput", th, "Enable", reb, reb)
+    LC.AdminTool(staff, nil, "core", "stop")
+    W.CityOurs = function() return true end
+    W.S.stage, W.S.made = "pheropods", true
+    W.SetHolder(reb, false)
+    W.Destroyed("swarm")
+    local rp = Posted("res_thumpers", "resistance")
+    ok(Tmpl("res_thumpers").available(reb) == true and rp ~= nil, "the city fallen with the core stopped: Restart the thumpers is on the Resistance's board")
+    ok(Tmpl("cmb_core").available(cop) == false, "(the Combine's own job is not, while the city is the Resistance's)")
+    At(cop, 1)
+    hook.Run("KeyPress", cop, IN_USE)
+    ok(LC.JobGames[cop] == nil, "(nor does a unit's E mend it then)")
+    if rp then
+        reb.lcqNext = 0
+        ok(LC.AcceptPosting(reb, rp.id) == true, "a member takes it")
+        local q = LC.QuestOf[reb]
+        ok(q ~= nil and #q.stages == 7 and q.stages[7].event == "core_started", "the core's three consoles, then its button", q and #q.stages)
+        for n = 1, 3 do
+            reb:SetPos(q.stages[q.stage].pos + Vector(20, 0, 0))
+            _run(1.1)
+            local rg = LC.JobGames[reb]
+            ok(rg ~= nil and rg.opts.lcCoreDo == "mend", "a console's wiring (" .. n .. ")")
+            if rg then LC.JobGameEnd(reb, "done") end
+        end
+        reb.lcCorePressAt = 0
+        hook.Run("PlayerUse", reb, button)
+        _run(1.1)
+        ok(W.CoreRunning() and q.done and LC.QuestOf[reb] == nil, "mended and started: the job pays")
+    end
+    W.CityOurs = oursWas
+
+    -- the reactor's own sound is each client's to play (cl_livingcity_swarm.lua): the server says how the core stands
+    -- and what it sounds from (the owner, 30 November: Episode One's own core sounds)
+    W.CoreTick(CurTime())
+    ok(GetGlobal2Int("lc_core", 0) == 1 and GetGlobal2Entity("lc_core_src") == machine, "running: told to every client (lc_core 1), sounding from the machine where the map has no reactor ball")
+    local ball = Ent("prop_dynamic", "lc_core_reactor_ball", R0 + Vector(0, 0, 64))
+    W.CoreStop()
+    W.CoreTick(CurTime())
+    ok(GetGlobal2Int("lc_core", 0) == 2 and GetGlobal2Entity("lc_core_src") == ball, "stopped: told too (lc_core 2), sounding from the reactor ball where the map has one")
+    W.CoreStart()
+    W.CoreTick(CurTime())
+    ok(W.CoreRunning() and GetGlobal2Int("lc_core", 0) == 1, "started again: lc_core 1")
+    ball:Remove()
+
+    -- a map without the core: nothing of it
+    machine:SetName("")
+    ok(not W.HasCore() and not W.CoreRunning() and W.DefencesDown() == W.AllStopped() and W.Status().core == nil, "without lc_core_machine: no core, the swarm's gate is the thumpers alone")
+    net.sent = {}
+    for _ = 1, 14 do _run(0.5) Places() end
+    ok(Thuds(cit) == 0, "and no heartbeat")
+    ok(LC.AdminTool(staff, nil, "core", "stop") == false, "(nor the staff's lines)")
+
+    -- everything as it was
+    for _, p in ipairs({ cop, reb }) do
+        if LC.JobGames[p] then LC.JobGameEnd(p, "quit") end
+        if LC.QuestOf[p] then LC.FinishQuest(LC.QuestOf[p], false) end
+    end
+    for _, list in pairs(LC.Postings) do for _, p in ipairs(list) do if p.tmpl and (p.tmpl.id == "cmb_core" or p.tmpl.id == "res_thumpers") then p.dead = true end end end
+    W.End()
+    for e in pairs(W.S.out) do if IsValid(e) then e:Remove() end end
+    W.S = { stage = "nest", out = {}, wild = {}, broken = {}, pressers = {}, grenades = {} }
+    for i = 1, 3 do for _, e in ipairs(W.coreFx[i] or {}) do if IsValid(e) then e:Remove() end end end
+    W.essence, W.clock, W.core, W.coreFx = nil, clockWas, coreWas, fxWas
+    LC.ForcedDark = forcedWas
+    W.CityOurs, LC.Notice, sound = oursWas, noticeWas, soundWas
+    C.S, C.retake, C.pendingAt, C.pendingBy = cWas, nil, nil, nil
+    _files[SFILE] = sfileWas
+    for _, z in ipairs(zones) do LC.RemoveZone(z) end
+    for _, pt in ipairs(points) do LC.RemovePoint(pt) end
+    for e in pairs(A.out) do if IsValid(e) then e:Remove() end end
+    A.out, A.stopped, A.calm = outWas or {}, stoppedWas or {}, calmWas or {}
+    for _, e in ipairs(made) do if IsValid(e) then e:Remove() end end
+    for _, e in ipairs(ents.FindByClass("npc_antlion")) do e:Remove() end
+    LC.CheckCityGrid() -- (no core any more: the city's light is the grid's again)
+    for _, p in ipairs({ cit, far, reb, cop, staff }) do if IsValid(p) then p:Remove() end end
+end
+Nov27_CoreTests()
+
+function Nov28_SealedDoorTests() -- (the owner, 28 November: a sealed Combine door; and a lift of ours is never a door)
+    section("28 November: a sealed Combine door, and a lift of ours is never a door")
+    local D0 = Vector(-170000, 170000, 0)
+    local made, zones = {}, {}
+    local forcedWas = LC.ForcedDark
+    LC.ForcedDark = nil
+    local function Door(cls, mapid, name, off)
+        local e = ents.Create(cls)
+        e.mapid = mapid
+        if name then e:SetName(name) end
+        e:SetPos(D0 + off) e:Spawn()
+        made[#made + 1] = e
+        return e
+    end
+    local function Has(t, v) for _, x in ipairs(t or {}) do if x == v then return true end end return false end
+    local function Beeps(n0) local n = 0 for i = n0 + 1, #_sounds do if string.find(_sounds[i], "combine_button_locked", 1, true) then n = n + 1 end end return n end
+    local function Chat(p) return #(p.chat or {}) end
+    local function NoLuck(fn)
+        local r = math.random
+        math.random = function(a, b) if a == nil then return 0.99 end if b == nil then return r(a) end return r(a, b) end
+        local okr, err = pcall(fn)
+        math.random = r
+        if not okr then error(err) end
+    end
+    local function By(p, door) p:SetPos(door:GetPos() + Vector(60, 0, 0)) p.lookingAt = door end
+    local AWAY = D0 + Vector(0, -9000, 0)
+
+    -- the tag, and the map's own name for it
+    ok(LC.DOOR_TAGS.sealed == true, "sealed is a door tag")
+    local door = Door("func_door", 28001, nil, Vector(0, 0, 0))
+    door.fired = {}
+    ok(LC.SetDoorTag(door, "sealed") == true and LC.GetDoorTag(door) == "sealed" and LC.EffectiveDoorTag(door) == "sealed", "a door tagged sealed (the Miscount Editor)")
+    ok(Has(door.fired, "Close") and door.locked == true, "shut and locked")
+    local named = Door("prop_door_rotating", 28002, "LC_Sealed_vault", Vector(600, 0, 0))
+    ok(LC.GetDoorTag(named) == nil and LC.AutoDoorTag(named) == "sealed" and LC.DoorSealed(named) == true, "a door with no tag whose map name starts with lc_sealed: sealed by itself")
+    LC.ApplyDoorState(named)
+    ok(named.locked == true, "(shut and locked too)")
+    LC.SetDoorTag(named, "ignore")
+    ok(LC.AutoDoorTag(named) == nil and LC.EffectiveDoorTag(named) == "ignore", "(your own tag on it wins)")
+    LC.SetDoorTag(named, nil)
+    ok(LC.EffectiveDoorTag(named) == "sealed" and named.locked == true, "(cleared: sealed again)")
+    local info = table.concat(LC.DoorInfo(named), " | ")
+    ok(string.find(info, "Sealed, by its map name", 1, true) ~= nil, "the editor's inspector says so", info)
+    local cpd = Door("func_door", 28003, nil, Vector(1200, 0, 0))
+    LC.SetDoorTag(cpd, "cp")
+    local c1, l1, s1 = LC.DoorLockKind(door)
+    local c2, _, s2 = LC.DoorLockKind(cpd)
+    ok(c1 == true and l1 == true and s1 == true and c2 == true and s2 == false and LC.DoorSealed(cpd) == false, "a Combine lock, locked, and sealed (a Civil Protection door is not)")
+
+    -- E: a little beep for everyone, units and staff too, and nothing written
+    local cop = newPlayer("SealCop", "cp")
+    local staff = newPlayer("SealStaff", "citizen")
+    staff.admin, staff.superadmin = true, true
+    local cit = newPlayer("SealCitizen", "citizen", nil, 400)
+    local hk = newPlayer("SealHacker", "resistance", nil, 400)
+    _run(3)
+    for _, who in ipairs({ { cop, "a unit" }, { staff, "staff" }, { cit, "a citizen" }, { hk, "a rebel" } }) do
+        local p = who[1]
+        By(p, door)
+        _run(1.1)
+        door.fired = {}
+        local n0, chat0 = #_sounds, Chat(p)
+        local r = hook.Run("PlayerUse", p, door)
+        ok(r == false and Beeps(n0) == 1 and not Has(door.fired, "Open") and not Has(door.fired, "Unlock") and not Has(door.fired, "Toggle") and Chat(p) == chat0,
+            who[2] .. "'s E on a sealed door: a little beep, it stays shut, nothing written", tostring(r) .. " " .. Beeps(n0))
+        p:SetPos(AWAY) p.lookingAt = nil
+    end
+    By(cop, door)
+    _run(1.1)
+    local n0 = #_sounds
+    hook.Run("PlayerUse", cop, door) hook.Run("PlayerUse", cop, door) hook.Run("PlayerUse", cop, door)
+    ok(Beeps(n0) == 1, "(E held: one beep a second at most)", Beeps(n0))
+    ok(LC.PlayerMayUseCPDoor(cop, cpd) == true and hook.Run("PlayerUse", cop, cpd) == false and Has(cpd.fired, "Open"), "(a Civil Protection door still opens for the unit)")
+    cop:SetPos(AWAY) cop.lookingAt = nil
+
+    -- no keycard, no door code, no pick (a prisoner's neither)
+    By(cit, door)
+    LC.GiveItem(cit, "cp_keycard") LC.GiveItem(cit, "door_code") LC.GiveItem(cit, "lockpick")
+    local okK, whyK = LC.StartPick(cit, "cp_keycard")
+    ok(okK == false and whyK == "There's no card reader on that door." and LC.HasItem(cit, "cp_keycard"), "a keycard: there is no card reader on a sealed door", tostring(whyK))
+    local okC, whyC = LC.StartPick(cit, "door_code")
+    ok(okC == false and whyC == "There's no card reader on that door.", "(nor for a door code)", tostring(whyC))
+    local okL, whyL = LC.StartPick(cit, "lockpick")
+    ok(okL == false and whyL == "That's a Combine lock. A pick won't touch it.", "a lockpick: a Combine lock, a pick won't touch it", tostring(whyL))
+    LC.Prisoners[cit] = { untilT = CurTime() + 600 }
+    local okP, whyP = LC.StartPick(cit, "lockpick")
+    LC.Prisoners[cit] = nil
+    ok(okP == false and whyP == "That's a Combine lock. A pick won't touch it.", "(a prisoner's pick neither)", tostring(whyP))
+    local okQ, whyQ = LC.QuickPick(cit)
+    ok(okQ == false and whyQ == "That's a Combine lock. A pick won't touch it." and LC.Picking[cit] == nil, "the quick pick tries no card or code on it either", tostring(whyQ))
+
+    -- a bypass charge opens it, as a Combine door's; locked again afterwards
+    LC.GiveItem(cit, "bypass")
+    door.fired = {}
+    ok(LC.QuickPick(cit) == true and LC.Picking[cit] ~= nil and LC.Picking[cit].id == "bypass", "a bypass charge works on it")
+    NoLuck(function() _run(5) end)
+    ok(LC.DoorPicked(door) and Has(door.fired, "Unlock") and Has(door.fired, "Open") and not LC.HasItem(cit, "bypass"), "four seconds: the sealed door is open")
+    ok(LC.HasItem(cit, "cp_keycard") and LC.HasItem(cit, "door_code"), "(the card and the code were not spent)")
+    ok(hook.Run("PlayerUse", cit, door) ~= false, "while it is bypassed it is as any picked door")
+    LC.ClearWanted(cit)
+    _run(32)
+    n0 = #_sounds
+    ok(not LC.DoorPicked(door) and door.locked == true and hook.Run("PlayerUse", cit, door) == false and Beeps(n0) == 1, "thirty seconds on: shut, locked and sealed again")
+    cit:SetPos(AWAY) cit.lookingAt = nil
+
+    -- the Resistance's Hacker opens it with the multitool
+    By(hk, door)
+    local okN = LC.HackDoor(hk)
+    ok(not okN, "without a multitool: no hacking")
+    hk:Give("weapon_lc_multitool")
+    local okH, whyH = LC.HackDoor(hk)
+    ok(okH, "a Hacker's multitool works on a sealed door", tostring(whyH))
+    NoLuck(function() _run(12.5) end)
+    ok(LC.DoorPicked(door), "twelve seconds: it is open")
+    LC.ClearWanted(hk)
+    _run(32)
+    ok(not LC.DoorPicked(door) and door.locked == true, "and shut and locked again after its thirty seconds")
+    hk:SetPos(AWAY) hk.lookingAt = nil
+
+    -- a blackout leaves it locked; a boot does nothing to it
+    LC.PowerOut[door], LC.PowerOut[cpd] = nil, nil
+    cpd:Fire("Lock")
+    LC.ForceBlackout("on")
+    ok(LC.CityDark == true and LC.PowerOut[cpd] == true and cpd.locked == false, "a city-wide blackout: a Civil Protection door's lock dies")
+    ok(LC.PowerOut[door] == nil and door.locked == true and LC.PowerOut[named] == nil and named.locked == true, "a sealed door stays locked")
+    By(cop, door)
+    _run(1.1)
+    ok(hook.Run("PlayerUse", cop, door) == false and not LC.DoorPicked(door), "(and still only beeps)")
+    cop:SetPos(AWAY) cop.lookingAt = nil
+    LC.ForceBlackout("auto")
+    local plain = Door("prop_door_rotating", 28004, nil, Vector(1800, 0, 0))
+    plain:Fire("Lock")
+    ok(LC.KickWouldOpen(plain) == true and LC.KickWouldOpen(named) == false, "a boot would open a locked wooden door, never a sealed one")
+
+    -- nobody is let through by the city: an NPC unit walks up to a Civil Protection door and it opens; a sealed one does not
+    local npc = ents.Create("npc_metropolice")
+    npc:SetPos(cpd:GetPos() + Vector(30, 0, 0)) npc:Spawn()
+    made[#made + 1] = npc
+    LC.NPCs[npc] = { role = "cop", state = "moving", nextThink = CurTime() + 9999, untilT = CurTime() + 9999 }
+    LC.ApplyDoorState(cpd)
+    cpd.fired = {}
+    LC.RebuildDoorGrid()
+    _run(0.7)
+    ok(Has(cpd.fired, "Open"), "an NPC unit at a Civil Protection door: it opens for them")
+    npc:SetPos(door:GetPos() + Vector(30, 0, 0))
+    door.fired = {}
+    _run(0.7)
+    ok(not Has(door.fired, "Open") and not Has(door.fired, "Unlock") and door.locked == true, "at a sealed door: nothing")
+
+    -- a lift of ours (lc_..lift..) is never a door, wherever it is
+    local L0 = D0 + Vector(0, 4000, 0)
+    zones[#zones + 1] = LC.AddZone(nil, nil, "combine", 0, { mins = L0 + Vector(-600, -600, -64), maxs = L0 + Vector(600, 600, 400) })
+    local zdoor = Door("func_door", 28010, nil, Vector(-300, 4000, 0))
+    local lift = Door("func_door", 28011, "lc_core_lift", Vector(0, 4000, 0))
+    local gate = Door("func_door", 28012, "LC_cistern_Lift_gate_top", Vector(300, 4000, 0))
+    local other = Door("func_door", 28013, "freight_lift", Vector(300, 4300, 0))
+    ok(LC.AutoDoorTag(zdoor) == "cp", "a door in a Combine-only zone is Civil Protection's by itself")
+    ok(LC.AutoDoorTag(lift) == "ignore" and LC.AutoDoorTag(gate) == "ignore", "a lift of ours and its gate there (lc_..lift..): ignore, never locked by the zone")
+    ok(LC.AutoDoorTag(other) == "cp", "(another map's lift, not lc_: as it was)")
+    lift.fired, gate.fired = {}, {}
+    LC.ApplyDoorState(lift) LC.ApplyDoorState(gate)
+    ok(#lift.fired == 0 and #gate.fired == 0, "the city neither locks nor unlocks it: the map works it", table.concat(lift.fired, " "))
+    By(cit, lift)
+    ok(hook.Run("PlayerUse", cit, lift) == nil and #lift.fired == 0, "a player's E does not move it")
+    local free = Door("func_door", 28014, nil, Vector(0, -4000, 0))
+    By(cit, free)
+    free.fired = {}
+    hook.Run("PlayerUse", cit, free)
+    ok(Has(free.fired, "Toggle"), "(a plain sliding door still toggles by E)")
+    npc:SetPos(lift:GetPos() + Vector(30, 0, 0))
+    LC.RebuildDoorGrid()
+    _run(0.7)
+    ok(#lift.fired == 0, "nor does an NPC unit walking by")
+    ok(string.find(table.concat(LC.DoorInfo(lift), " | "), "A lift of ours", 1, true) ~= nil, "the editor's inspector names it")
+
+    -- everything as it was
+    LC.NPCs[npc] = nil
+    LC.SetDoorTag(door, nil) LC.SetDoorTag(cpd, nil)
+    for _, e in ipairs(made) do
+        LC.PowerOut[e], LC.OpenedDoors[e], LC.Relock[e], LC.PrisonDoors[e] = nil, nil, nil, nil
+        if IsValid(e) then e:Remove() end
+    end
+    for _, z in ipairs(zones) do LC.RemoveZone(z) end
+    LC.ForcedDark = forcedWas
+    LC.CheckCityGrid()
+    LC.RebuildDoorGrid()
+    for _, p in ipairs({ cop, staff, cit, hk }) do
+        if LC.ClearWanted then LC.ClearWanted(p) end
+        if IsValid(p) then p:Remove() end
+    end
+end
+Nov28_SealedDoorTests()
+
+function Nov28_DreamDanceTests()
+    section("28 November: ActMod's dances are for dreams only")
+    local p = newPlayer("Dreamer Dee", "citizen")
+    local names = { "ActMod_sv_DontStartAct", "ActMod_sv_DontStartGesture", "ActMod_CantSCAct" }
+    local function Refused()
+        local n = 0
+        for _, name in ipairs(names) do if hook.Run(name, p, "dance") == true then n = n + 1 end end
+        return n
+    end
+    ok(LC.DreamDanceAllowed(p) == false and Refused() == 3, "awake: ActMod is told no, for an emote, a gesture and its menu")
+    p.lcDreaming = 4242
+    ok(LC.DreamDanceAllowed(p) == true and Refused() == 0, "dreaming: ActMod may start it")
+    p.lcDreaming = nil
+    p:SetNW2Bool("lc_dreaming", true)
+    ok(LC.DreamDanceAllowed(p) == true, "(the client's way of knowing: the dreaming flag)")
+    p:SetNW2Bool("lc_dreaming", false)
+    ok(Refused() == 3, "awake again: no again")
+    local npc = { IsValid = function() return true end, IsPlayer = function() return false end }
+    ok(LC.DreamDanceAllowed(npc) == true, "what is no player is not ours to stop")
+
+    -- a dance still going when the dreamer wakes ends with the dream
+    local was, ended = A_AM, 0
+    A_AM = { ActMod = { EndAct = function(self, who) if who == p then ended = ended + 1 end end } }
+    hook.Run("LivingCityDreamWoke", p, true, "end")
+    ok(ended == 0, "waking with no dance going: ActMod is left alone")
+    local acting = true -- (ActMod's own mark on a dancing player; the stub has no SetNWBool)
+    p.GetNWBool = function(_, key, def) if key == "A_AM.ActMod.IsAct" then return acting end return def end
+    hook.Run("LivingCityDreamWoke", p, true, "end")
+    ok(ended == 1, "waking in the middle of a dance ends it")
+    A_AM = nil
+    ok(LC.Try(hook.Run, "LivingCityDreamWoke", p, true, "end") == true, "a server without ActMod: nothing happens, nothing breaks")
+    A_AM = was
+
+    -- the endings' dances play ActMod's animations: which one is a shared setting of the Endings menu
+    local n = 0
+    for move, d in pairs(LC.ActDances) do
+        n = n + 1
+        if not (d[1] == "none" or string.find(d[1], "^Amod_")) or #d[2] == 0 or not LC.EndingTuneShared[LC.ActDanceSetting(move)] then n = -100 end
+    end
+    ok(n >= 9, "every dance has one of ActMod's animations (or none) and a page of the Endings menu to change it on", tostring(n))
+    local kept = LC.EndingTuning().shared.lc_actdance_ears
+    ok(LC.EndingTuneSet(nil, "setting", "lc_actdance_ears", "Amod_Fortnite_FlossDance") == true
+        and LC.EndingTuning().shared.lc_actdance_ears == "Amod_Fortnite_FlossDance", "picking another animation is kept, for everyone's screen")
+    ok(LC.EndingTuneSet(p, "setting", "lc_actdance_ears", "none") == false, "only a superadmin picks")
+    LC.EndingTuneSet(nil, "setting", "lc_actdance_ears", kept or "")
+    ok(LC.EndingTuning().shared.lc_actdance_ears == kept, "(and put back)")
+    if IsValid(p) then p:Remove() end
+end
+Nov28_DreamDanceTests()
+
+function Nov29_InformEscapeeTests()
+section("29 November: informing on an escapee")
+LC.EndEvent(true)
+local savedWalls = _walls
+_walls = {}
+local O = Vector(-356000, 155000, 0)
+local function sent(name, needle)
+    local m = _lastnet(name)
+    for _, v in ipairs(m and m.data or {}) do if string.find(tostring(v), needle, 1, true) then return true end end
+    return false
+end
+local cit = newPlayer("EscInformer", "citizen")
+local esc = newPlayer("EscRunner", "citizen")
+_run(0.5)
+cit:SetPos(O) esc:SetPos(O + Vector(1500, 0, 0))
+cit.aim = Vector(1, 0, 0)
+LC.InformSightTick()
+ok(not LC.EscapeeFree(esc) and LC.InformSeenEscapee(cit) == nil, "nobody has escaped: nothing to report")
+hook.Run("LivingCityEscaped", esc)
+ok(LC.EscapeeFree(esc), "out of the cells, alive and free: sought")
+LC.InformSightTick()
+ok(LC.InformSeenEscapee(cit) == esc and cit:GetNW2Bool("lc_inform_can", false), "seen since the escape: the citizen can report it")
+local early = newPlayer("EscEarly", "citizen")
+early.lcSawEscapee = { [esc:SteamID64()] = os.time() - 100 }
+esc.lcEscapedAt = os.time() - 10
+ok(LC.InformSeenEscapee(early) == nil, "seen before the escape: it doesn't count")
+local cop, cst = LC.SpawnCop(cit:GetPos() + Vector(70, 0, 4))
+ok(LC.InformOpen(cit, cop) and sent("lc_inform", "I know where an escapee is (100 credits, 100 standing)"), "E on a unit: 'I know where an escapee is', with its reward")
+local credits0, standing0 = LC.Credits(cit), LC.Standing(cit)
+local okDo, whyDo = LC.InformDo(cit, cop, "escapee")
+local q = LC.QuestOf[cit]
+ok(okDo and q and q.title == "Lead Civil Protection to the escapee", "chosen: the job 'Lead Civil Protection to the escapee'", tostring(whyDo))
+cop:SetPos(esc:GetPos() + Vector(-200, 0, 0))
+LC.InformLeadTick(CurTime())
+ok(q and q.done and LC.InformLeads[cit] == nil, "a unit within 50 feet of the escapee: done")
+ok(LC.Credits(cit) - credits0 == 100 and LC.Standing(cit) - standing0 == 100, "paid 100 credits and 100 Civil Standing",
+    (LC.Credits(cit) - credits0) .. " / " .. (LC.Standing(cit) - standing0))
+esc.lcEscapedAt = os.time() - 1801
+ok(not LC.EscapeeFree(esc), "half an hour after the escape: no longer sought this way")
+-- the Captain's face (the owner, 29 November: "the oldest citizen face"), even where the old default was saved
+local faceWas = GetConVar("lc_captain_model"):GetString()
+_setcvar("lc_captain_model", "models/Humans/Group01/male_07.mdl")
+ok(LC.CaptainModel() == "models/Humans/Group01/male_09.mdl", "the Captain: a server that kept the old default gets the oldest citizen face", LC.CaptainModel())
+_setcvar("lc_captain_model", "models/odessa.mdl")
+ok(LC.CaptainModel() == "models/odessa.mdl", "(a face set on purpose is kept)")
+_setcvar("lc_captain_model", faceWas)
+-- his recordings (the owner, 30 November: the folder renamed): captain/ first, the old colonel/ still read
+local findWas, have = file.Find, {}
+file.Find = function(pat) local out = {} for _, n in ipairs(have[string.match(pat, "^sound/(.-)[^/]*$")] or {}) do out[#out + 1] = n end return out end
+ok(LC.ColonelClip("greet") == nil, "the Captain: no recording anywhere, nothing")
+have["livingcity/colonel/"] = { "greet1.wav" }
+ok(LC.ColonelClip("greet") == "livingcity/colonel/greet1.wav", "a recording still in the old colonel/ folder plays", LC.ColonelClip("greet"))
+have["livingcity/captain/"] = { "greet1.mp3" }
+ok(LC.ColonelClip("greet") == "livingcity/captain/greet1.mp3", "one in the new captain/ folder comes first", LC.ColonelClip("greet"))
+file.Find = findWas
+-- spoken lines are subtitles, never chat (the owner, 30 November: "voice line subtitles should NOT show in chat")
+local subP = newPlayer("SubtitleListener", "citizen")
+subP.chat, subP.lcSubs = {}, {}
+local long = "There are some who are spreading whispers of freedom and liberation. Poor, deluded souls! What is this freedom they have no knowledge of? Freedom to be torn apart by the infestation? Freedom to be hunted and eaten alive by endless swarms of antlions?"
+LC.Subtitle(subP, "The City Administrator", long, 20)
+ok(#subP.lcSubs == 1 and subP.lcSubs[1].who == "The City Administrator" and #subP.chat == 0, "a spoken line: the first piece on screen at once, nothing in chat", #subP.lcSubs)
+_run(25)
+local joined = {}
+for _, x in ipairs(subP.lcSubs) do joined[#joined + 1] = x.text ok(#x.text <= 150, "(each piece a sentence or two: " .. #x.text .. " characters)") end
+ok(#subP.lcSubs >= 2 and table.concat(joined, " ") == long and not has(subP.chat, "deluded souls"), "a long one a sentence or two at a time, one after another, every word of it, and none of it in chat", table.concat(joined, " | "))
+subP:Remove()
+ok(GetConVar("lc_captain") and GetConVar("lc_captain_debrief_xp") and GetConVar("lc_captain_model") and not GetConVar("lc_colonel"), "his settings are lc_captain, lc_captain_debrief_xp and lc_captain_model")
+for _, p in ipairs({ cit, esc, early }) do if IsValid(p) and p.Remove then p:Remove() end end
+if IsValid(cop) then cop:Remove() end
+_walls = savedWalls
+end
+Nov29_InformEscapeeTests()
 
 section("Stop")
 LC.Stop(admin)

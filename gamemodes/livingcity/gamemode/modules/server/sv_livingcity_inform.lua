@@ -38,6 +38,11 @@
                     report of it for 10 minutes. The assassin caught or gone, or
                     the informer dead: it ends without a word against anyone.
 
+    An escapee too (the owner, 29 November: "informing by a citizen on escapee location deserves reward for
+    the informant"): anyone who broke out of the cells (LivingCityEscaped) in the last 30 minutes, alive and
+    free, seen by a citizen in the last 15 minutes after the escape: "I know where an escapee is", the same
+    lead ("Lead Civil Protection to the escapee"), 100 credits and 100 standing.
+
     lc_inform 1/0
 ]]
 
@@ -50,6 +55,8 @@ local SIGHT_RANGE = 2000
 local LEAD_SECS = 300            -- the owner: 5 minutes
 local REACH = 800                -- 50 feet, walking
 local PAY_CREDITS, PAY_STANDING = 250, 250
+local ESC_SECS = 1800            -- an escapee is sought this long after breaking out
+local ESC_CREDITS, ESC_STANDING = 100, 100
 local FAIL_STANDING, FAIL_WAIT = -10, 600
 local SOLDIERS = 2
 local ASK_RANGE = 200
@@ -138,6 +145,44 @@ function LC.InformSeenAssassin(ply)
     for _, a in ipairs(LC.FreeAssassins()) do
         local t = ply.lcSawAssassin and ply.lcSawAssassin[Sid(a)]
         if a ~= ply and t and now - t <= SEEN_SECS and t >= AttemptAt(a) and (not bt or t > bt) then best, bt = a, t end
+    end
+    return best
+end
+
+-- An escapee: out of the cells within ESC_SECS, alive and not taken again.
+hook.Add("LivingCityEscaped", "LivingCityInform", function(ply)
+    if IsValid(ply) and ply:IsPlayer() then ply.lcEscapedAt = os.time() end
+end)
+
+function LC.EscapeeFree(p)
+    if not (IsValid(p) and p:IsPlayer() and p:Alive()) then return false end
+    if not p.lcEscapedAt or os.time() - p.lcEscapedAt > ESC_SECS then return false end
+    if (LC.InCustody and LC.InCustody(p)) or (LC.HeldByCombine and LC.HeldByCombine(p)) then return false end
+    if LC.PlayerIsStalker and LC.PlayerIsStalker(p) then return false end
+    return true
+end
+
+function LC.FreeEscapees()
+    local out = {}
+    for _, p in ipairs(player.GetAll()) do if LC.EscapeeFree(p) then out[#out + 1] = p end end
+    return out
+end
+
+function LC.InformSawEscapee(viewer, target, at)
+    at = at or os.time()
+    if not target.lcEscapedAt or at < target.lcEscapedAt then return false end
+    viewer.lcSawEscapee = viewer.lcSawEscapee or {}
+    viewer.lcSawEscapee[Sid(target)] = at
+    return true
+end
+
+-- The free escapee this one saw last, within the time and after the escape; nil if none.
+function LC.InformSeenEscapee(ply)
+    local best, bt
+    local now = os.time()
+    for _, a in ipairs(LC.FreeEscapees()) do
+        local t = ply.lcSawEscapee and ply.lcSawEscapee[Sid(a)]
+        if a ~= ply and t and now - t <= SEEN_SECS and t >= (a.lcEscapedAt or 0) and (not bt or t > bt) then best, bt = a, t end
     end
     return best
 end
@@ -297,13 +342,26 @@ local function SoldiersJoin(L)
     end
 end
 
-local function StartAssassin(ply, unit, target)
+-- Each kind of lead: its job's title, what is said on the radio, what it pays, and whether the one sought is still free.
+local LEADS = {
+    assassin = { title = "Lead Civil Protection to the traitor", step = "Lead them to the traitor", who = "the assassin",
+        credits = PAY_CREDITS, standing = PAY_STANDING, why = "informing on the assassin", pred = "led Civil Protection to the would-be assassin",
+        free = function(t) return LC.AssassinFree(t) end },
+    escapee = { title = "Lead Civil Protection to the escapee", step = "Lead them to the escapee", who = "an escapee",
+        credits = ESC_CREDITS, standing = ESC_STANDING, why = "informing on an escapee", pred = "led Civil Protection to an escapee",
+        free = function(t) return LC.EscapeeFree(t) end },
+}
+LC.InformLeadKinds = LEADS
+
+local function StartLead(ply, unit, target, kind)
     if not LC.GiveQuest then return false end
-    local L = { ply = ply, kind = "assassin", target = target, unit = unit, escorts = {}, spawned = {}, startT = CurTime(),
+    local K = LEADS[kind]
+    local L = { ply = ply, kind = kind, target = target, unit = unit, escorts = {}, spawned = {}, startT = CurTime(),
         soldiersAt = CurTime() + math.Rand(20, 40) }
     local q = LC.GiveQuest(ply, {
-        tmpl = TEMPLATE, title = "Lead Civil Protection to the traitor", limit = LEAD_SECS, reward = 0,
-        stages = { { kind = "count", event = "inform_led", need = 1, text = "Lead them to the traitor" } },
+        tmpl = kind == "assassin" and TEMPLATE or { id = "inform_" .. kind, factions = {}, noJobPay = true },
+        title = K.title, limit = LEAD_SECS, reward = 0,
+        stages = { { kind = "count", event = "inform_led", need = 1, text = K.step } },
         onFinish = function(q, success) Finished(ply, q, success) end,
     })
     if not q then return false, "Finish the job you're on first." end
@@ -315,11 +373,12 @@ local function StartAssassin(ply, unit, target)
         Enlist(L, unit)
     end
     if LC.RadioNotice then
-        LC.RadioNotice("cp", "Citizen " .. ply:Nick() .. " has eyes on the assassin. " .. (unit:IsPlayer() and (unit:Nick() .. ", follow them.") or "Unit following."))
+        LC.RadioNotice("cp", "Citizen " .. ply:Nick() .. " has eyes on " .. K.who .. ". " .. (unit:IsPlayer() and (unit:Nick() .. ", follow them.") or "Unit following."))
     end
-    hook.Run("LivingCityInformLead", ply, "assassin", target, unit)
+    hook.Run("LivingCityInformLead", ply, kind, target, unit)
     return true
 end
+local function StartAssassin(ply, unit, target) return StartLead(ply, unit, target, "assassin") end
 
 LC.InformKindAdd({
     id = "assassin", order = 10,
@@ -328,23 +387,31 @@ LC.InformKindAdd({
     start = StartAssassin,
 })
 
+LC.InformKindAdd({
+    id = "escapee", order = 20,
+    label = function() return string.format("I know where an escapee is (%d credits, %d standing)", ESC_CREDITS, ESC_STANDING) end,
+    available = function(ply) return LC.InformSeenEscapee(ply) end,
+    start = function(ply, unit, target) return StartLead(ply, unit, target, "escapee") end,
+})
+
 -- It's over: done (paid, and the units go for them), or failed (out of time or given up: a wasted report).
 Finished = function(ply, q, success)
     local L = LC.InformLeads[ply]
     if not L or L.q ~= q then return end
     LC.InformLeads[ply] = nil
     if not IsValid(ply) then Release(L, false) return end
+    local K = LEADS[L.kind] or LEADS.assassin
     if success then
-        if LC.AddCredits then LC.AddCredits(ply, PAY_CREDITS, "informing on the assassin") end
-        if LC.AddStanding then LC.AddStanding(ply, PAY_STANDING, "informing on the assassin") end
+        if LC.AddCredits then LC.AddCredits(ply, K.credits, K.why) end
+        if LC.AddStanding then LC.AddStanding(ply, K.standing, K.why) end
         Release(L, true)
         local by = L.escorts[1]
         if IsValid(by) then by:EmitSound("npc/metropolice/vo/contactwith243suspect.wav", 80) end
-        if LC.RadioNotice then LC.RadioNotice("cp", "Contact with the assassin. All units, move in.") end
+        if LC.RadioNotice then LC.RadioNotice("cp", "Contact with " .. (L.kind == "assassin" and "the assassin" or "the escapee") .. ". All units, move in.") end
         if LC.ChronicleAdd and LC.MindsWhoKey then
             local key = LC.MindsWhoKey(ply)
             if key then LC.ChronicleAdd({ k = "informed", s = key, o = IsValid(L.target) and LC.MindsWhoKey(L.target) or nil,
-                pred = "led Civil Protection to the would-be assassin", pos = ply:GetPos(), w = 3 }) end
+                pred = K.pred, pos = ply:GetPos(), w = 3 }) end
         end
         hook.Run("LivingCityInformed", ply, L.kind, L.target, true)
     else
@@ -401,7 +468,7 @@ function LC.InformLeadTick(now)
             Release(L, false)
         elseif not ply:Alive() then
             Drop(ply, L)
-        elseif not LC.AssassinFree(L.target) then
+        elseif not (LEADS[L.kind] or LEADS.assassin).free(L.target) then
             Drop(ply, L)
         elseif L.q and L.q.done then
             LC.InformLeads[ply] = nil
@@ -421,11 +488,15 @@ end
 function LC.InformSightTick()
     if not On() then return end
     local free = LC.FreeAssassins()
+    local esc = LC.FreeEscapees()
     for _, p in ipairs(player.GetAll()) do
         local can = false
         if LC.MayInform(p) then
             for _, a in ipairs(free) do
                 if a ~= p and Sees(p, a) then LC.InformSaw(p, a) end
+            end
+            for _, a in ipairs(esc) do
+                if a ~= p and Sees(p, a) then LC.InformSawEscapee(p, a) end
             end
             can = #LC.InformOptions(p) > 0
         end

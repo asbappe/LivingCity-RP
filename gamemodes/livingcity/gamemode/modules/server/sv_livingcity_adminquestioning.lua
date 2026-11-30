@@ -62,14 +62,13 @@ local BLOWS = 3          -- the city's own on one of the city's own: her stunsti
 
 -- Her questions. A member of the Resistance (or anyone hunted or dressed as one):
 LC.AdminQuestions = {
-    { key = "names", text = "Who sent you?" },
-    { key = "supplies", text = "Who armed you?" },
+    { key = "resistance", text = "Are you a member of the Resistance? A rebel? One of those traitors?" },
     { key = "hideout", text = "Where do they meet?" },
 }
 -- Anyone else has nothing to give, and is asked why:
 LC.AdminQuestionsNobody = {
-    { key = "why", text = "You tried to kill me. Why?", own = true },
-    { key = "who", text = "Who put you up to it?", own = true },
+    { key = "why", text = "You tried to kill me. WHY?!", own = true },
+    { key = "who", text = "Who put you up to it? And where are they?!", own = true },
 }
 local function Questions(ply)
     return (LC.CanInterrogate and LC.CanInterrogate(ply)) and LC.AdminQuestions or LC.AdminQuestionsNobody

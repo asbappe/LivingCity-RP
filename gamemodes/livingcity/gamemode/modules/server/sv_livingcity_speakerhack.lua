@@ -133,7 +133,7 @@ function LC.UseUtilityBox(ply, box)
             if not IsValid(sp) then return end
             sp:SetNW2Float("lc_hacked_until", CurTime() + LC.SpeakerHackSecs)
             box:EmitSound("buttons/button19.wav", 55)
-            if LC.Notice then LC.Notice(p, "info", "The loudspeaker is ours", "When the Colonel next answers her, he'll be heard from here too.", 7) end
+            if LC.Notice then LC.Notice(p, "info", "The loudspeaker is ours", "When Cubbage next answers her, he'll be heard from here too.", 7) end
             hook.Run("LivingCitySpeakerHacked", p, sp)
         end)
     end
@@ -149,7 +149,7 @@ end
 
 -- His line from every hacked loudspeaker too (called from sv_livingcity_speechanswer.lua's Say).
 -- clip: his recording, or nil; heard: players who already heard it (skipped). Returns who heard it.
-function LC.SpeakerHackSay(clip, words, heard)
+function LC.SpeakerHackSay(clip, words, heard, secs)
     local out = {}
     heard = heard or {}
     local r = LC.SpeakerHearRadius
@@ -159,10 +159,10 @@ function LC.SpeakerHackSay(clip, words, heard)
             if not heard[p] and p:GetPos():DistToSqr(sp:GetPos()) <= r * r then
                 heard[p] = true
                 out[#out + 1] = p
-                p:ChatPrint("[Loudspeaker] Colonel Cubbage: " .. words)
             end
         end
     end
+    if #out > 0 and LC.Subtitle then LC.Subtitle(out, "Colonel Cubbage (loudspeaker)", words, secs) end -- (never chat: the owner, 30 November)
     return out
 end
 

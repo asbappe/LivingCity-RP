@@ -35,6 +35,7 @@ LC_MODULES = {
         "sh_livingcity_perfdebug", -- (staff: the performance debugger, off until turned on)
         "sh_livingcity_npcstr", -- (the people's names, jobs and doings: sent only to players near them)
         "sh_livingcity_acts",
+        "sh_livingcity_dreamdances", -- (ActMod's dances, a Workshop addon: for dreams only)
         "sh_livingcity_poses", -- (every hand-made pose and its numbers, and what the owner has set with the Miscount Poser)
         "sh_livingcity_lowered", -- (guns carried lowered until raised: hold R)
         "sh_livingcity_stamina", -- (running and jumping tire you)
@@ -310,6 +311,7 @@ LC_MODULES = {
         "sv_livingcity_hq", -- (the HQ's later stages: what only it does, what the Combine know of it, the raid, a ransack's papers; last, after the Inform list it adds to)
         "sv_livingcity_chapter", -- (the chapter, the city falls to the Resistance: the rocket's wave, the role reversal, the Nexus taken back)
         "sv_livingcity_swarm", -- (the Swarm: the nest's guardians, the larval extract, the vortigaunts' pheropods, the antlions and the city's fall; after the chapter)
+        "sv_livingcity_swarmcore", -- (the suppression core under the Nexus: the city's heartbeat, its three consoles, the swarm's second gate; after the Swarm)
     },
     client = {
         "cl_livingcity",
@@ -343,6 +345,7 @@ LC_MODULES = {
         "cl_livingcity_vortstart", -- (the choice at a new life's start: a citizen or a vortigaunt)
         "cl_livingcity_rebelmedic", -- (the Resistance's medic: his offer)
         "cl_livingcity_checkpoints",
+        "cl_livingcity_actdance", -- (the endings' dances done with ActMod's animations, where the server has it)
         "cl_livingcity_endings",
         "cl_livingcity_endingtune", -- (the Endings menu)
         "cl_livingcity_dreams", -- (shared dreams: opting out, waking up, the admins' window)

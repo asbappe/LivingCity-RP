@@ -274,3 +274,33 @@ While you dream, the city's own HUD steps aside: the status box and the next ste
 **Waking clears the screen (the owner, 15 November: "when I woke from the broken bus dream, everything is white ... after like 30 seconds it went away").** The ending's white-out as "the city resets" is a screen fade held for a minute; in a dream the dreamers woke five seconds in and stayed white for most of it. Waking from a dream now purges any screen fade at once, and again once they are back in bed (`LC.DreamClearScreen`, `sv_livingcity_dreams.lua`). The ending itself is unchanged.
 
 - **23 November (the owner: "Every dream with something flying is absolutely broken in the dream zone"):** a dream zone's top caps what flies (the plane, the fleet, the bus) only when the zone was drawn 400 or taller (`LC.DreamFlyRoom`); the editor's default 192 kept them about 70 off the floor, through it. The map's own sky or roof still holds them in, measured against the map alone, never a prop. The numa numa plane's model faces forward (`lc_ending_plane_model_yaw` 90, was -90: it flew backwards; the core snapshot waits on the owner's OK). A dream never ends with "The city resets" (screen or chat): just the light.
+
+## ActMod's dances (28 November; the owner: "the animations should not be available for any players except in dreams", then "all our animations suck tbh, so I'd rather just use actmod")
+
+The server's Workshop collection has **ActMod** (2538387266) and its animations' base (2615656036). Nothing of ActMod's is changed or copied (its author forbids both): its animations are asked for by name. Without ActMod on the server everything is as it was. The third item, 3830765710, only does anything with the bot addon Lambda Players: not needed.
+
+**Its own menu (H): in dreams only.** The gamemode answers ActMod's own question "may this emote start?" with no for anyone awake, and says nothing. In a dream ActMod works as it does anywhere; a dance still going when the dreamer wakes ends with the dream (`sh_livingcity_dreamdances.lua`, `LC.DreamDanceAllowed`).
+
+**The endings' dances (and their dreams') play ActMod's animations** in place of the gamemode's bone turns (`cl_livingcity_actdance.lua`; the picks: `LC.ActDances`):
+
+| Our dance | Ending | ActMod's animation (default) |
+|---|---|---|
+| ears | Bloom | `Amod_MMD_Dance_CaramellDansen` |
+| club | Marrow | `Amod_AM4_Spooky_Month_Dance` |
+| rave | Marrow | `Amod_Fortnite_GlowStickDance` |
+| hard | Party hard | `Amod_Fortnite_JumpstyleDance` for every other dancer; the rest keep ours (the owner, 28 November: "can we have half the players/NPCs still do the old party hard dance") |
+| hora | Shalom | `Amod_Fortnite_EasternBloc` |
+| numa | The plane | `Amod_Fortnite_Boogie_Down` |
+| fire | Fire | `Amod_Fortnite_ElectroShuffle` |
+| cheer | The stand-up's crowd | `Amod_Fortnite_Cheerleader` |
+| bus | The Bus, Base | `Amod_Dance_Macarena` (the owner, 28 November: "just use actmod's animations regardless": the riders are sat down and ActMod's are done standing) |
+| conga | the Conga dream's line | `Amod_Fortnite_CongaLine_walk` (the owner, 28 November: "ok please add it") |
+
+- **Changing a pick:** the Endings menu, on that ending's page: a list of every ActMod animation, or "none" for the gamemode's own. The same on everyone's screen, kept with the dances' tuning (`data/livingcity/ending_tuning.json`, settings `lc_actdance_<dance>`). The menu's stand-in shows the pick.
+- **Who plays it how:** a player plays it as their own animation. ActMod's animations are on player models only, so a citizen or a unit is drawn as their player-model twin doing it, in their place, on each screen (`models/humans/...` to `models/player/...`, a metrocop to `models/player/police.mdl`). Everyone keeps to the song's clock (its speeding up too), so they move as one. Bloom's risers still spin.
+- **The Conga dream's line:** its citizens and Doctor Kleiner walk ActMod's conga as twins, feet kept on the floor (the server still bobs the figures; the headcrab, the watermelon and the chair bob as before). Its pick is on every page of the Endings menu, under "The dreams' own dances".
+- **The Dance Marathon:** every dreamer in it dances ActMod's `Amod_Fortnite_FlossDance` (the owner, 28 November: "can they still move and jump while dancing? that would be ideal"). They walk and jump as before, and the jumps on the beat count as before: only how they look to the others changes. Its pick is beside the Conga's in the Endings menu.
+- **Ours stays** for: the rope and the limp, flying on the fire, the hora's rush in and its chair, Father Grigori (he holds his guitar), anything with no player-model twin (a headcrab, a vortigaunt), and a player whose model lacks the animation.
+- **The Conga's tail:** a dreamer in the glow at the tail walks ActMod's conga too, for as long as they keep in it (the owner, 28 November: "make the players at the conga tail do the conga walk too"); they still walk where they like.
+- **Not done yet:** ActMod's props, sounds and particles for an emote are not used.
+- The names of all 422 animations: `python3 _dev/tools/workshop_unpack.py` on the owner's PC lists them.

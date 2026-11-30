@@ -1481,23 +1481,18 @@ ClientsideModel = function()
 end
 run("Think") run("HUDPaint")
 if colonelMade == 0 then problems[#problems + 1] = "the Colonel wasn't drawn for a Resistance player" end
--- his head (the owner, 15 November: "Fisherman's head please"): on a citizen's body, when this game has the model
+-- his face (the owner, 29 November: "the oldest citizen face"): his own head, never the fisherman's laid over it
 do
     local usableWas = LC_CL.OldTimerFaceUsable
     _globals.lc_oldtimer_face = "models/lostcoast/fisherman/fisherman.mdl"
     LC_CL.OldTimerFaceUsable = function() return true end
-    if LC_CL.ColonelHead("models/Humans/Group01/male_07.mdl") ~= "models/lostcoast/fisherman/fisherman.mdl" then problems[#problems + 1] = "the Colonel on a citizen's body doesn't get the fisherman's head" end
-    if LC_CL.ColonelHead("models/odessa.mdl") ~= nil then problems[#problems + 1] = "the Colonel as Odessa lost his own head" end
-    LC_CL.OldTimerFaceUsable = function() return false end
-    if LC_CL.ColonelHead("models/Humans/Group01/male_07.mdl") ~= nil then problems[#problems + 1] = "the Colonel was given a head this game can't draw" end
-    LC_CL.OldTimerFaceUsable = usableWas
-    -- made afresh with the model there: two models, the body and the head
+    if LC_CL.ColonelHead("models/Humans/Group01/male_09.mdl") ~= nil then problems[#problems + 1] = "the Captain was given the fisherman's head (the old-timer's alone since 29 November)" end
+    -- made afresh: one model, his own
     _globals.lc_colonel_here = false run("Think")
-    _globals.lc_colonel_model = "models/Humans/Group01/male_07.mdl"
-    LC_CL.OldTimerFaceUsable = function() return true end
+    _globals.lc_captain_model = "models/Humans/Group01/male_09.mdl"
     local before = colonelMade
     _globals.lc_colonel_here = true run("Think")
-    if colonelMade - before ~= 2 then problems[#problems + 1] = "the Colonel's head wasn't laid over him (models made: " .. tostring(colonelMade - before) .. ")" end
+    if colonelMade - before ~= 1 then problems[#problems + 1] = "the Captain should be one model, his own face (models made: " .. tostring(colonelMade - before) .. ")" end
     LC_CL.OldTimerFaceUsable = usableWas
     _globals.lc_oldtimer_face = ""
 end
@@ -6299,6 +6294,122 @@ local ok, e = pcall(function()
     ess:Remove() vort:Remove()
 end)
 if not ok then return "swarm: " .. tostring(e) end
+""")
+if err:
+    problems = (problems + "\n" if problems else "") + str(err)
+# the suppression core's heartbeat (cl_livingcity_swarm.lua): a deep thud, quiet, the faintest shake, nothing written;
+# and the staff's two lines for it in the admin panel, beside the Swarm's
+err = L.execute(r"""
+local ok, e = pcall(function()
+    local SW = LC_CL.Swarm
+    if not (SW and SW.Thud and net["recv_lc_core_thud"]) then error("the heartbeat's receiver is missing") end
+    local was = { sound, util.ScreenShake, chat.AddText }
+    local played, shook, wrote = {}, {}, 0
+    sound = { Play = function(path, pos, level, pitch, vol) played[#played + 1] = { path = path, pitch = pitch, vol = vol } end }
+    util.ScreenShake = function(pos, amp, freq, dur, r) shook[#shook + 1] = { amp = amp, dur = dur } end
+    chat.AddText = function() wrote = wrote + 1 end
+    local n0 = _calls["surface.DrawText"] or 0
+    net["recv_lc_core_thud"]()
+    if #played ~= 1 or played[1].pitch > 70 or played[1].vol > 0.35 then error("one deep, quiet thud: " .. #played .. " sounds") end
+    if #shook ~= 1 or shook[1].amp > 1 or shook[1].dur > 1.5 then error("the faintest shake") end
+    if wrote > 0 or (_calls["surface.DrawText"] or 0) ~= n0 or not SW.thudAt then error("something written") end
+    sound, util.ScreenShake, chat.AddText = was[1], was[2], was[3]
+end)
+if not ok then return "core heartbeat: " .. tostring(e) end
+local okP, errP
+local swarm = { line = "The extract is in the nest. The core runs.", core = { running = true, cut = 0, n = 3, line = "The core runs." } }
+for _, core in ipairs({ swarm.core, { running = false, cut = 3, n = 3, line = "The core is stopped." } }) do
+    swarm.core = core
+    util.JSONToTable = function() return { target = "STEAM_0:1|Me", faction = "cp", xp = { cp = 300 }, players = { { id = "STEAM_0:1|Me", name = "Me" } },
+        chapter = { state = "normal", lock = false, line = "Normal." }, swarm = swarm, solo = { address = false, places = true, event = "", collapse = "" } } end
+    okP, errP = pcall(net["recv_lc_admintools"])
+    if not okP then return "admin panel, the core's lines: " .. tostring(errP) end
+end
+""")
+if err:
+    problems = (problems + "\n" if problems else "") + str(err)
+err = L.execute(r"""
+-- the endings' dances with ActMod's animations (cl_livingcity_actdance.lua)
+if not (LC.ActDances and LC_CL.ActDance and LC_CL.ActDanceStop) then return "ActMod dances: not loaded" end
+local function Ent(t)
+    t.IsValid = function() return true end
+    t.GetNW2Bool = t.GetNW2Bool or function() return false end
+    t.GetNW2Float = function() return 0 end
+    t.GetNW2Entity = function() return NULL end
+    t.SequenceDuration = function() return 4 end
+    t.GetSkin = function() return 0 end
+    t.GetModelScale = function() return 1 end
+    return t
+end
+local function Player(has)
+    return Ent({ IsPlayer = function() return true end, InVehicle = function() return false end, EntIndex = function() return 1 end,
+        GetModel = function() return has and "models/player/kleiner.mdl" or "models/player/custom_without.mdl" end,
+        LookupSequence = function(_, n) return has and string.find(n, "^Amod_") and 77 or -1 end })
+end
+local ply = Player(true)
+if LC_CL.ActDance(ply, "ears", 5) ~= true then return "ActMod dances: a player whose model has the animation does not play it" end
+local seq, d = LC_CL.ActDanceSeq(ply)
+if seq ~= 77 or math.abs(d.frac - 0.25) > 0.001 then return "ActMod dances: the player's animation or its place in the song is wrong" end
+local hooks = hook.GetTable and hook.GetTable().CalcMainActivity
+if hooks and hooks.LivingCityActDance then
+    local a, s2 = hooks.LivingCityActDance(ply, Vector(0, 0, 0))
+    if s2 ~= 77 then return "ActMod dances: the game is not given the animation for a dancing player (" .. tostring(s2) .. ")" end
+end
+if LC_CL.ActDance(ply, "ears_combine", 5) ~= true then return "ActMod dances: the units' ears is the same dance" end
+if LC_CL.ActDance(ply, "bus", 5) ~= true then return "ActMod dances: the bus's riders do ActMod's too" end
+if LC_CL.ActDance(ply, "nosuchdance", 5) ~= false then return "ActMod dances: a dance with no pick is ours" end
+if LC_CL.ActDance(ply, "marathon", 5) ~= true or LC_CL.ActDance(ply, "conga", 5) ~= true then return "ActMod dances: the dreams' own dances (the marathon, the conga) are not ActMod's" end
+-- party hard is shared half and half: every other dancer keeps our own
+local odd, even = Player(true), Player(true)
+even.EntIndex = function() return 2 end
+if LC_CL.ActDance(odd, "hard", 5) ~= true or LC_CL.ActDance(even, "hard", 5) ~= false then return "ActMod dances: party hard is not half ActMod's and half ours" end
+if LC_CL.ActDance(even, "ears", 5) ~= true then return "ActMod dances: only party hard is shared half and half" end
+LC_CL.ActDanceStop(odd) LC_CL.ActDanceStop(even)
+LC_CL.ActDanceStop(ply)
+if LC_CL.ActDanceSeq(ply) ~= nil then return "ActMod dances: a stopped player still has the animation" end
+if LC_CL.ActDance(Player(false), "ears", 5) ~= false then return "ActMod dances: a model without the animation must dance our own way" end
+local sat = Player(true)
+sat.GetNW2Bool = function(_, k) return k == "lc_seated" end
+if LC_CL.ActDance(sat, "numa", 5) ~= true then return "ActMod dances: a seated player does ActMod's too (the owner: regardless)" end
+LC_CL.ActDanceStop(sat)
+-- a citizen: drawn as their player-model twin
+local cmWas, feWas = ClientsideModel, file.Exists
+local made, drawn, removed = {}, 0, 0
+ClientsideModel = function(mdl)
+    local tw = Ent({ GetModel = function() return mdl end, LookupSequence = function(_, n) return string.find(n, "^Amod_") and 5 or -1 end,
+        DrawModel = function() drawn = drawn + 1 end, Remove = function() removed = removed + 1 end })
+    made[#made + 1] = mdl
+    return setmetatable(tw, { __index = function() return function() end end })
+end
+file.Exists = function(path) return path == "models/player/group01/male_07.mdl" or path == "models/player/police.mdl" end
+if LC_CL.ActDanceTwinModel("models/humans/group02/male_07.mdl") ~= "models/player/group01/male_07.mdl" then return "ActMod dances: a citizen's twin is not found" end
+if LC_CL.ActDanceTwinModel("models/police.mdl") ~= "models/player/police.mdl" then return "ActMod dances: a metrocop's twin is not found" end
+if LC_CL.ActDanceTwinModel("models/player/skeleton.mdl") ~= "models/player/skeleton.mdl" then return "ActMod dances: what is a player model already is its own twin" end
+if LC_CL.ActDanceTwinModel("models/headcrabclassic.mdl") ~= false then return "ActMod dances: a headcrab has no twin" end
+local npc = Ent({ EntIndex = function() return 40 end, GetModel = function() return "models/humans/group01/male_07.mdl" end,
+    LookupSequence = function() return -1 end, GetPos = function() return Vector(0, 0, 0) end, GetAngles = function() return Angle(0, 90, 0) end,
+    DrawModel = function() end })
+if LC_CL.ActDance(npc, "club", 2) ~= true or #made ~= 1 then return "ActMod dances: a citizen is not given a twin" end
+if LC_CL.ActDance(npc, "club", 3) ~= true or #made ~= 1 then return "ActMod dances: the twin is made again every frame" end
+if not npc.RenderOverride then return "ActMod dances: the twin is not drawn in the citizen's place" end
+npc:RenderOverride()
+if drawn ~= 1 then return "ActMod dances: the twin is not drawn" end
+-- the Conga dream's line: the twin's feet on the floor, though the server bobs the figure
+local setAt
+made, drawn = {}, 0
+local trWas = util.TraceLine
+util.TraceLine = function(t) return { Hit = true, StartSolid = false, HitPos = Vector(t.start.x, t.start.y, -5) } end
+npc.GetPos = function() return Vector(10, 20, 7) end
+if LC_CL.ActDance(npc, "conga", 2) ~= true then return "ActMod dances: the conga line's citizen has no twin" end
+npc.lcActTwin.SetPos = function(_, v) setAt = v end
+npc:RenderOverride()
+util.TraceLine = trWas
+if not setAt or setAt.z ~= -5 then return "ActMod dances: the conga's twin is not kept on the floor" end
+LC_CL.ActDanceStop(npc)
+if npc.RenderOverride ~= nil or removed ~= 1 then return "ActMod dances: a citizen who stops keeps their twin" end
+local crab = Ent({ EntIndex = function() return 41 end, GetModel = function() return "models/headcrabclassic.mdl" end, LookupSequence = function() return -1 end })
+if LC_CL.ActDance(crab, "club", 2) ~= false then return "ActMod dances: what has no twin dances our own way" end
+ClientsideModel, file.Exists = cmWas, feWas
 """)
 if err:
     problems = (problems + "\n" if problems else "") + str(err)
