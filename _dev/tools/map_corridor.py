@@ -65,6 +65,21 @@ STRIPE = "dev/dev_hazzardstripe01a"      # (as the owner's map paints its edges)
 # ring; the owner's compile of it ran out of faces, 23 November). TIE: where it lies in each 64 of track.
 TIE = (24, 40)
 POST = 256              # the kerb rail's and the edge's chain link's posts, one every POST (were 128)
+# The track since 1 December: Valve's railway texture on one flat strip a run, 128 across and 2 high, its sleepers and rails
+# painted (the owner, choosing it over the brush sleepers and rails, for the map's vertex limit: 2,260 sleeper faces round
+# the ring). Laid as Valve lays wood/woodtrack001a (d2_prison_06, d3_citadel_02, ep1_c17_00): one texture's width over the
+# strip's width at a quarter scale, across the track, 256 of its 512 at the strip's low edge.
+TRACK_TEX, TRACK_HALF = "wood/woodtrack001a", 64
+
+
+def track_strip(m, u1, u2, v1, v2, vis):
+    """The strip of track over a run, from u1 to u2 along it and v1..v2 across it (128), in m's frame, on the street."""
+    x1, y1, z1, x2, y2, z2 = m.fr.box(u1, v1, STREET, u2, v2, STREET + 2)
+    if x2 - x1 <= y2 - y1:      # (narrow in x: the track runs along y)
+        ax = ("[1 0 0 %d] 0.25" % ((256 - 4 * x1) % 512), "[0 -1 0 0] 0.25")
+    else:
+        ax = ("[0 1 0 %d] 0.25" % ((256 - 4 * y1) % 512), "[1 0 0 0] 0.25")
+    m.b.vmf.brush_entity("func_detail", {}, [((x1, y1, z1, x2, y2, z2), {"top": TRACK_TEX}, {"top": ax})], MAT["nodraw"], vis)
 # The APC's route (the owner, 25 November: "can you just make the roads on the canal ring have some sort of path for the
 # APC that runs along the center of the road?"): marks named lc_apc_route_NNN along the middle of the roadway, in order.
 APC_ROAD = 768          # the middle of the roadway (576..960 from the canal's middle; a lifted module's own middle too)
@@ -355,29 +370,20 @@ def lay(b, elems, side, cars):
             v1, v2 = sv(EDGE, EDGE + 12)
             m.det([(a, v1, STREET, c, v2, STREET + 40)], MAT["beam"], vis=dv)
             edge_fence(b.vmf, fr, a, c, s * (EDGE + 6), STREET + 40, dv)
-        # the tracks: sleepers and two rails wherever there is ballast, in the open and in the sheds; on a run whose ends
-        # rail_runs planned, only between those ends, and across the square where two streets cross the rails alone
-        # (laid in its road)
-        ties, rails = [], []
+        # the tracks: one strip of Valve's track wherever there is ballast, in the open and in the sheds, and on across the
+        # square where two streets cross (a level crossing); on a run whose ends rail_runs planned, only between those ends
         start = None
         span = e.get("rail_span")
         for u in range(0, L + 1, CELL):
             x, y = fr.pt(u + 32, s * RAIL_V)
             c = (x // CELL, y // CELL)
             ok = u < L and (c in b.deck or c in b.sheds or c in b.viaduct) and (span is None or span[0] <= u <= span[1] - CELL)
-            if ok and not (span is not None and c in junction):
-                v1, v2 = sv(RAIL_V - 68, RAIL_V + 68)
-                ties.append((u + TIE[0], v1, STREET, u + TIE[1], v2, STREET + 3))
             if ok and start is None:
                 start = u
             elif not ok and start is not None:
-                for g in (-40, 37):
-                    v1, v2 = sv(RAIL_V + g, RAIL_V + g + 3)
-                    rails.append((start, v1, STREET + 3, u, v2, STREET + 9))
+                v1, v2 = sv(RAIL_V - TRACK_HALF, RAIL_V + TRACK_HALF)
+                track_strip(m, start, u, v1, v2, dv)
                 start = None
-        if ties:
-            m.det(ties, MM["beam_wood"], vis=dv, faces={"bottom": MAT["nodraw"]})
-            m.det(rails, MAT["bars"], vis=dv)
         # between the tracks and the road: the inner pavement and its kerb
         for a, c in ([] if e.get("no_track") else runs(ROAD_IN + 32)):
             v1, v2 = sv(ROAD_IN, ROAD_OUT)
@@ -778,15 +784,8 @@ def wall_portal_build(b, Qw, sq, tag, far):
     def sv(a, c):
         return tuple(sorted((sq * a, sq * c)))
     lo, hi = sv(RAIL_V - 160, RAIL_V + 160)
-    ties, rails = [], []
-    t1, t2 = sv(RAIL_V - 68, RAIL_V + 68)
-    for u in range(wall + 64, far - 512, 64):
-        ties.append((u + TIE[0], t1, STREET, u + TIE[1], t2, STREET + 3))
-    m.det(ties, MM["beam_wood"], vis=dv, faces={"bottom": MAT["nodraw"]})
-    for g in (-40, 37):
-        r1, r2 = sv(RAIL_V + g, RAIL_V + g + 3)
-        rails.append((wall + 8, r1, STREET + 3, far - 512, r2, STREET + 9))
-    m.det(rails, MAT["bars"], vis=dv)
+    t1, t2 = sv(RAIL_V - TRACK_HALF, RAIL_V + TRACK_HALF)
+    track_strip(m, wall + 8, far - 512, t1, t2, dv)      # (the track, Valve's strip: TRACK_TEX)
     m.det([(wall, lo, STREET, wall + 8, hi, STREET + 304)], MAT["black"], vis=dv)
     p1, p2 = sv(RAIL_V - 184, RAIL_V - 160)
     q1, q2 = sv(RAIL_V + 160, RAIL_V + 184)
@@ -971,16 +970,9 @@ def crossing_build(b, Q, sq, tag):
         stiff += [(u, o1, STREET, u + 6, o2, STREET + 64) for u in range(-483, -8, 64)]
     m.det(girders, steel, vis=dv)
     m.det(stiff, MAT["bars"], vis=dv)
-    # the rails, on the bridge and into the tunnel to its black end
-    ties, rails = [], []
-    t1, t2 = sv(RAIL_V - 68, RAIL_V + 68)
-    for u in range(wall + 64, 0, 64):
-        ties.append((u + TIE[0], t1, STREET, u + TIE[1], t2, STREET + 3))
-    m.det(ties, MM["beam_wood"], vis=dv, faces={"bottom": MAT["nodraw"]})
-    for g in (-40, 37):
-        r1, r2 = sv(RAIL_V + g, RAIL_V + g + 3)
-        rails.append((wall + 8, r1, STREET + 3, 0, r2, STREET + 9))
-    m.det(rails, MAT["bars"], vis=dv)
+    # the track, on the bridge and into the tunnel to its black end (Valve's strip: TRACK_TEX)
+    t1, t2 = sv(RAIL_V - TRACK_HALF, RAIL_V + TRACK_HALF)
+    track_strip(m, wall + 8, 0, t1, t2, dv)
     # the tunnel: its black end, ribs on its walls, the mouth's pilasters (2 into the wall, the trim's ends hide in them)
     m.det([(wall, lo, STREET, wall + 8, hi, ceil)], MAT["black"], vis=dv)
     ribs = []
@@ -1635,19 +1627,13 @@ def east_bank_dress(vmf, vis, x_mid, edge=(), rail=(), tracks=(), pave=(), outer
         v1, v2 = sv(EDGE, EDGE + 12)
         m.det([(a, v1, STREET, c, v2, STREET + 40)], MAT["beam"])
         edge_fence(vmf, fr, a, c, s * (EDGE + 6), STREET + 40, vis)
-    ties, rails = [], []
     if not BANK_TRACKS:
         tracks, buffers, pave = (), (), ()      # (no rails, no buffer stops, and no pavement between a track and the road)
     for a, c in tracks:
-        v1, v2 = sv(RAIL_V - 68, RAIL_V + 68)
-        for u in range(a // CELL * CELL, c, CELL):      # (on the map's grid, as the chain's are: the same spacing across a join)
-            ties += [(u + TIE[0], v1, STREET, u + TIE[1], v2, STREET + 3)] if a <= u + TIE[0] and u + TIE[1] <= c else []
-        for g in (-40, 37):
-            w1, w2 = sv(RAIL_V + g, RAIL_V + g + 3)
-            rails.append((a, w1, STREET + 3, c, w2, STREET + 9))
-    if ties:
-        m.det(ties, MM["beam_wood"], faces={"bottom": MAT["nodraw"]})
-        m.det(rails, MAT["bars"])
+        v1, v2 = sv(RAIL_V - TRACK_HALF, RAIL_V + TRACK_HALF)
+        x1, y1, z1, x2, y2, z2 = fr.box(a, v1, STREET, c, v2, STREET + 2)
+        ax = ("[1 0 0 %d] 0.25" % ((256 - 4 * x1) % 512), "[0 -1 0 0] 0.25")      # (the bank's tracks run along y)
+        vmf.brush_entity("func_detail", {}, [((x1, y1, z1, x2, y2, z2), {"top": TRACK_TEX}, {"top": ax})], MAT["nodraw"], vis)
     for a, c in pave:
         v1, v2 = sv(ROAD_IN, ROAD_OUT)
         m.det([(a, v1, STREET, c, v2, STREET + 8)], MM["walk"])

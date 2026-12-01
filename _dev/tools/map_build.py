@@ -1399,10 +1399,12 @@ def fence(vmf, plan, high, vis, top=None):
                 continue      # (a gate's culvert under its deck: no chain link along the deck's edge)
             at = nb[1] if nb[0] == "solid" and len(nb) > 1 else nb[4] if nb[0] == "low" and len(nb) > 4 and not isinstance(nb[4], str) else STREET_Z if nb[0] == "under" else top
             runs.setdefault((axis, line, side, at), []).append(a)
-    sheets, bars = {"x": [], "y": []}, []
-
-    def along(axis, a, b, lo, hi, z1, z2):
-        return plan.box(a, lo, z1, b, hi, z2) if axis == "x" else plan.box(lo, a, z1, hi, b, z2)
+    # Half-Life 2's own chain-link panels since 1 December, as the street's edge has had them since 24 November
+    # (map_corridor.edge_fence): the longest that fit, 256, 128 then 64, standing on the wall's top just behind its face,
+    # their origin at their middle (they are 109 high). The brush sheets, rails and posts that stood here drew 2,145 faces
+    # round the ring and the first canal; the owner, 1 December: "replace both of these with models please over the whole map".
+    from map_corridor import FENCES
+    n = 0
     for (axis, line, side, at), parts in sorted(runs.items()):
         parts.sort()
         start = prev = None
@@ -1411,30 +1413,19 @@ def fence(vmf, plan, high, vis, top=None):
                 prev = a
                 continue
             if start is not None:
-                b = prev + CELL
-                t = 1 if axis == "y" else 2       # (a run along y: its sheet 1 thick and its posts 3 either side, so at a corner
-                sheets[axis].append(along(axis, start, b, min(line, line + t * side), max(line, line + t * side), at, at + high))      # no post's face lies in a sheet's plane)
-                lo, hi = min(line, line + 4 * side), max(line, line + 4 * side)
-                dz = 1 if axis == "y" else 0      # (a run along y sits 1 lower and 1 thinner: where two runs meet at a corner
-                if axis == "y":                    # their rails never share a face, which would flicker: the owner, 21 November)
-                    lo, hi = (lo, hi - 1) if side > 0 else (lo + 1, hi)
-                bars.append(along(axis, start, b, lo, hi, at + high - 4 - dz, at + high - dz))
-                w = 3 if axis == "y" else 2
-                posts = list(range(start, b + 1, FENCE_POST))
-                if b - posts[-1] > 64:
-                    posts.append(b)       # (and one at the run's end)
-                for p in posts:
-                    bars.append(along(axis, max(start, p - w), min(b, p + w), lo, hi, at + dz, at + high - 4 - dz))      # (and 1 higher at the foot)
+                b, u = prev + CELL, start
+                while u < b:
+                    w, model = next(((w, mo) for w, mo in FENCES if u + w <= b), FENCES[-1])
+                    mid, across = u + w / 2.0, line - side * 4
+                    x, y = (mid, across) if axis == "x" else (across, mid)
+                    x, y = plan.box(x, y, 0, x + 1, y + 1, 1)[:2]      # (the plan's squares in its own frame: where that lies in the map)
+                    vmf.point("prop_static", (int(round(x)), int(round(y)), int(at) + 54),
+                              {"model": model, "angles": "0 %d 0" % (90 if axis == "x" else 0), "skin": "0", "solid": "6", "disableshadows": "0",
+                               "screenspacefade": "0", "fademindist": "-1", "fademaxdist": "0", "fadescale": "1"}, vis)
+                    n += 1
+                    u += w
             start = prev = a
-    nd = MAT["nodraw"]
-    # (City 18's own chain link is effects/metalfence007a, which only Counter-Strike: Source has: map_assets.py fails it.
-    #  The owner chose theirs on 22 November; this is Half-Life 2's of the same look, kept until CS:S is known to be there)
-    if sheets["x"]:
-        vmf.detail(sheets["x"], MAT["fence"], vis=vis, faces={"west": nd, "east": nd, "top": nd, "bottom": nd})
-    if sheets["y"]:
-        vmf.detail(sheets["y"], MAT["fence"], vis=vis, faces={"north": nd, "south": nd, "top": nd, "bottom": nd})
-    vmf.detail(bars, MAT["bars"], vis=vis)
-    return len(sheets["x"]) + len(sheets["y"])
+    return n
 
 
 def road_bridge(vmf, plan, axis, a, b, lo, hi, floor, trim, vis):
