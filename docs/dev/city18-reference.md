@@ -4220,3 +4220,12 @@ When the owner saves a file in Hammer, every brush entity gets an "origin" key, 
 - **Checked by:** python3 map_leak_points.py FILE.vmf prints 0.
 - **Tags:** owner, geometry
 
+### A railway's sleepers are Valve's track texture on one flat strip, never a brush a sleeper (`owner-tracks-valve-texture`)
+
+Lay a track as Valve does: one flat strip per run, 128 across and 2 high, its top wood/woodtrack001a at a quarter scale across the track (sleepers and rails painted), nodraw elsewhere. No brush per sleeper, no brush rails over it (they would not sit on the painted ones). metal/metaltrack001a is a rail's metal for 2 by 8 brushes, not a track. Chain link along walls is Half-Life 2's fence panels (props_c17/fence03a, 01a, 01b), never brush sheets and posts.
+
+- **Why:** The owner, 30 November and 1 December, with the city, the ring and the cave over the vertex limit together: "replace both of these with models please over the whole map" (the ring's brush sleepers drew 2,260 faces, the walls' tops chain link 2,145), then chose Valve's track texture over traintrack001c, which is 288 wide against a 192 bed and cannot be cut.
+- **How:** map_corridor.track_strip (TRACK_TEX, TRACK_HALF), map_build.fence (FENCES).
+- **Checked by:** grep -c WOODTRACK001A in a ring build (36 strips); map_budget.py: the ring 26,475 to 21,354 drawn faces before the nodraw pass.
+- **Tags:** owner, geometry, valve
+

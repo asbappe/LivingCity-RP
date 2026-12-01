@@ -4558,6 +4558,19 @@
    "why": "The owner's compile of 27 November, of their Hammer-saved walk map: \"Entity trigger_multiple (3392.00 -6016.00 656.00) leaked!\": the test map's module-name trigger over the crypt's buried inlet reached 1536 over the canal's floor, its middle on the inlet roof's top face.",
    "how": "map_modules.name_sign: the box from 1024 under the floor to 1280 over it (its middle 128 over the floor); map_leak_points.py, run by map_ring_walk.py.",
    "check": "python3 map_leak_points.py FILE.vmf prints 0."
+  },
+  {
+   "id": "owner-tracks-valve-texture",
+   "tags": [
+    "owner",
+    "geometry",
+    "valve"
+   ],
+   "title": "A railway's sleepers are Valve's track texture on one flat strip, never a brush a sleeper",
+   "rule": "Lay a track as Valve does: one flat strip per run, 128 across and 2 high, its top wood/woodtrack001a at a quarter scale across the track (sleepers and rails painted), nodraw elsewhere. No brush per sleeper, no brush rails over it (they would not sit on the painted ones). metal/metaltrack001a is a rail's metal for 2 by 8 brushes, not a track. Chain link along walls is Half-Life 2's fence panels (props_c17/fence03a, 01a, 01b), never brush sheets and posts.",
+   "why": "The owner, 30 November and 1 December, with the city, the ring and the cave over the vertex limit together: \"replace both of these with models please over the whole map\" (the ring's brush sleepers drew 2,260 faces, the walls' tops chain link 2,145), then chose Valve's track texture over traintrack001c, which is 288 wide against a 192 bed and cannot be cut.",
+   "how": "map_corridor.track_strip (TRACK_TEX, TRACK_HALF), map_build.fence (FENCES).",
+   "check": "grep -c WOODTRACK001A in a ring build (36 strips); map_budget.py: the ring 26,475 to 21,354 drawn faces before the nodraw pass."
   }
  ]
 }
