@@ -26,7 +26,7 @@
           loudly and with feeling, and only then do you find out your score (the owner, 9 November).
           Four of six passes.
         The Last Train (train, Neutral): the last train out of the city, its door at the end of the
-          platform. It slides away while anyone looks at it, and creeps closer when nobody does
+          carriage. It slides away while anyone looks at it, and creeps closer when nobody does
           (walk backwards). Reach it before it leaves.
         Where's Lamarr? (lamarr, Happy): a room full of hopping, harmless headcrabs; one is Lamarr,
           golden. Catch them (touch): one each, Lamarr three. Eight wins.
@@ -691,13 +691,59 @@ end
 do
     LC.TrainAway, LC.TrainNear = 150, 75 -- (how fast the door slides away while watched, and creeps back while not)
     local def = { id = "train", name = "The Last Train", mood = "neutral", secs = 150, lives = 1,
-        goal = "Catch the last train: reach its door at the end of the platform before it leaves.",
+        goal = "Catch the last train: reach its door at the end of the carriage before it leaves.",
         timeUp = { "The train leaves without you", "The doors close, the train pulls away, and you wake up on the platform of your bed." },
         woke = Woke({ name = "The Last Train",
             won = { "All aboard", "You wake as the train pulls out, safe on board. Where was it going? Away. That was enough." },
             time = { "Missed it", "You wake up running. You missed it. You always miss it." },
         }) }
     G.train = def
+
+    -- Inside a carriage (the owner, 4 December: "both, with walls added to make it a carriage
+    -- interior"): the seat fabric underfoot (LC.DreamSurfaces) and on benches down both sides, the
+    -- carriage wall in two rows down both sides and across both ends, a roof where the room is tall
+    -- enough. Without the pictures: plain grey walls and benches, as the platform was.
+    LC.TrainBench = { "models/hunter/blocks/cube05x4x05.mdl", "models/hunter/blocks/cube025x4x025.mdl" }
+    function LC.TrainCarriage(g, dream, x0, x1, top)
+        local c = dream.pos
+        local wallMat, seatMat = LC.DreamArt("carriage"), LC.DreamArt("seat")
+        local wallCol = wallMat == "models/debug/debugwhite" and Color(80, 85, 80) or Color(255, 255, 255)
+        local seatCol = seatMat == "models/debug/debugwhite" and Color(60, 80, 60) or Color(255, 255, 255)
+        local made = { walls = 0, benches = 0, roof = 0 }
+        local function Panel(mid, alongX, z)
+            local e = K.WallAt and K.WallAt(g, mid, alongX, z, wallCol)
+            if IsValid(e) then e:SetMaterial(wallMat) e.lcKeepLook = true made.walls = made.walls + 1 end
+        end
+        local yl, yr = c.y - PLATE8_S, c.y + PLATE8_S
+        for row = 0, 1 do
+            local z = top + row * 95
+            for x = x0 + 95, x1 - 94, 190 do Panel(Vector(x, yl, z), true, z) Panel(Vector(x, yr, z), true, z) end
+            for y = yl + 95, yr - 94, 190 do Panel(Vector(x0, y, z), false, z) Panel(Vector(x1, y, z), false, z) end
+        end
+        local bench = Model(LC.TrainBench)
+        if bench then
+            -- (every other stretch of wall, the door's run down the middle left clear)
+            for x = x0 + 285, x1 - 190, 380 do
+                for _, y in ipairs({ yl + 14, yr - 14 }) do
+                    local e = Block(g, bench, Vector(x, y, top + 12), Angle(0, 0, 0), seatCol, seatMat)
+                    if IsValid(e) then
+                        local mins, maxs = e:OBBMins(), e:OBBMaxs() -- (its long side along the wall, whichever way the model lies)
+                        if (maxs.y - mins.y) > (maxs.x - mins.x) then e:SetAngles(Angle(0, 90, 0)) end
+                        e.lcKeepLook = true made.benches = made.benches + 1
+                    end
+                end
+            end
+        end
+        if (LC.DreamGameHeadroom and LC.DreamGameHeadroom(dream) or 0) > 200 then
+            local long = math.floor((x1 - x0) / PLATE8_S + 0.5)
+            for i = 1, long do for j = 0, 1 do
+                local e = Floor(g, PLATE8, x0 + (i - 0.5) * PLATE8_S, c.y + (j - 0.5) * PLATE8_S, top + 193, Color(150, 150, 150), wallMat)
+                if IsValid(e) then e.lcKeepLook = true made.roof = made.roof + 1 end
+            end end
+        end
+        g.carriage = made
+        return made
+    end
 
     function def.build(g, dream)
         local P = LC.PropagandaKit
@@ -708,8 +754,7 @@ do
         g.doorY = c.y
         g.door = Actor(g, FirstModel({ "models/props_c17/door01_left.mdl", "models/props_doors/door03_slotted_left.mdl" }), Vector(g.doorX, g.doorY, top), 180, 1.2, nil)
         if IsValid(g.door) then g.door:SetColor(Color(255, 230, 150)) g.door.lcKeepLook = true end
-        local car = Model({ "models/props_trainstation/train001.mdl", "models/props_combine/combine_train02a.mdl" })
-        if car then Block(g, car, Vector((x0 + x1) / 2, c.y + PLATE8_S + 80, top), Angle(0, 0, 0)) end
+        LC.TrainCarriage(g, dream, x0, x1, top)
         g.starts = {}
         for i = 0, 11 do g.starts[#g.starts + 1] = Vector(x0 + 90 + (i % 2) * 40, c.y - 330 + i * 60, top + 4) end
         g.nextHorn = CurTime() + 5

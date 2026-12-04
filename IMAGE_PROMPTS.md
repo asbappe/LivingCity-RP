@@ -12,7 +12,7 @@ The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a
 - [x] The Cheese Dream: cheese, and the two psychedelic swirls (13 November)
 - [x] Freeze: ice. The Tea Party: chintz tablecloth. The Doors: wallpaper with eyes. The Watchers: eyes (20 November)
 - [x] Dance Marathon / Conga: disco floor. Maze: corridor tile. Crumble: cracked earth. The Exam: desk (4 December)
-- [ ] The Last Train: seat fabric and carriage wall (made 4 December; waiting for the owner to say where they go, the dream is a bare platform)
+- [x] The Last Train: seat fabric and carriage wall (4 December: the dream is now inside a carriage)
 - [ ] **Stop the Clocks:** Dense overlapping antique clock faces, cream enamel and brass, every clock showing a different time.
 - [ ] **The Main Event:** Worn off-white boxing ring canvas, scuffs, faded old bloodstains, a faint printed ring in the centre.
 - [ ] **Running in Molasses:** Thick dark treacle, glossy, slow ripples and stretched sticky strands.

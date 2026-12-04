@@ -21808,6 +21808,7 @@ g, d = Start("train")
 local x0 = g.doorX
 a.aim = Vector(1, 0, 0)
 _run(1)
+ok(g.carriage and g.carriage.walls >= 24 and g.carriage.benches >= 2, "The Last Train is inside a carriage: walls down both sides and across the ends, benches", g.carriage and (g.carriage.walls .. " walls, " .. g.carriage.benches .. " benches"))
 ok(g.doorX > x0, "The Last Train: looking at the door, it slides away")
 a.aim, b.aim = Vector(-1, 0, 0), Vector(-1, 0, 0) -- (nobody looking at it)
 local x1 = g.doorX
@@ -32950,7 +32951,7 @@ function DreamSurfaceTests()
     ok(m == W and c == green, "no picture on the server: the plain coloured floor that dream always had", tostring(m))
     local names, count = {}, 0
     for _, s in pairs(LC.DreamSurfaces) do if not names[s[1]] then names[s[1]] = true count = count + 1 end end
-    ok(count == 32, "thirty-two pictures are spoken for", count)
+    ok(count == 33, "thirty-three pictures are spoken for", count)
     ok(LC.DreamSurfaces.freeze[1] == "ice" and LC.DreamSurfaces.tea[1] == "chintz" and LC.DreamSurfaces.doors[1] == "eyepaper" and LC.DreamSurfaces.doors[2] == nil
         and LC.DreamSurfaces.watchers[1] == "eyes", "the owner's own four (20 November): ice, the tablecloth, the wallpaper with eyes, the floor of eyes, each as it is")
     for n in pairs(names) do _files["materials/livingcity/dreams/" .. n .. ".jpg"] = "x" end

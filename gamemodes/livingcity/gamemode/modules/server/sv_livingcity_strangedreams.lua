@@ -122,7 +122,7 @@ LC.DreamSurfaces = {
     boxing = { "rubber" }, exam = { "desk" }, dance = { "disco", "soft" }, conga = { "disco", "soft" },
     sheep = { "grass" }, clocks = { "moon", "soft" }, tea = { "chintz" }, derby = { "dirt" },
     doors = { "eyepaper" }, shh = { "satin", "soft" }, bubbles = { "pebbles", "soft" },
-    watchers = { "eyes" },
+    watchers = { "eyes" }, train = { "seat" },
 }
 -- (the owner's own pictures, 20 November, in place of the free ones those four had: ice under Freeze,
 -- Citizen (it was snow), a stained chintz tablecloth under The Tea Party (gingham), a wallpaper with
