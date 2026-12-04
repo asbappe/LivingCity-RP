@@ -146,7 +146,7 @@ LC.CivPosterTips = {
     law = { "lawboard" }, curfew = { "curfew_warning", "running" },
     -- (the Director's hand-hung posters are propaganda: they teach no tip)
     work = {}, loyalty = {}, informants = {}, contraband = {}, radio = {}, illness = {}, infestation = {}, housing = {},
-    vortigaunt = {}, recruit = {}, administrator = {},
+    vortigaunt = {}, recruit = {}, administrator = {}, unseen = {},
     rebel_leash = {}, rebel_water = {}, rebel_home = {}, rebel_watch = {},
 }
 

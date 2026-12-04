@@ -96,3 +96,7 @@ Some plain curfew posters show a dream's poster instead (`docs/features/dream-po
 ## Her slogan
 
 `neighbour` (and `neighbour_x`, painted over: HATE THE TRAITOR struck out and HATE THE ADMINISTRATOR sprayed under it, the owner's wording): **LOVE YOUR NEIGHBOUR, HATE THE TRAITOR**, the owner's own slogan (14 November), with no smaller words. Two neighbours with calm faces: a younger man hands an older woman a framed portrait of the Administrator, a red heart above it between them (the owner's idea, 14 November; no handshake, no drawn smiles); beside them, in the dark, a Resistance face struck out in red. It is on the Director of Propaganda's poster roll with the eleven above. Drawn by `_dev/posters/slogan.js`.
+
+## Their eye
+
+`unseen` (and `unseen_x`, painted over: the eye shut with one stroke of black, BLIND THEM sprayed under it): **NOTHING IS UNSEEN**, with "Cameras and scanners keep your block safe. Only traitors cover their face." (the second sentence is the owner's wording, 4 December). The eye is the owner's own picture (made on Copilot; `_dev/posters/eye_art.png`, its white paper keyed out), set on the night ground over a skyline. It is on the Director of Propaganda's poster roll, third. Drawn by `_dev/posters/eye.js`.

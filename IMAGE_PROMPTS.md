@@ -61,6 +61,10 @@ Paste after each: *"Single graffiti mark isolated on a plain pure white backgrou
 
 Variants for any mark: "old and faded, partly scrubbed off, ghost of the paint remaining", or "mostly covered by a rough rectangle of grey paint, the mark still showing through".
 
+## Made outside the list
+
+- [x] The eye without the graffiti: a Combine poster, NOTHING IS UNSEEN (4 December; `POSTER_BRIEF.md`, "Their eye")
+
 ## 5. Other ideas (each needs code before it shows)
 
 - [ ] **Aged paper** (backs the pamphlets and documents): Top-down scan of a blank sheet of cheap grey-cream recycled paper, 1980s Eastern Bloc government stock, faint fold creases, slightly foxed edges, one corner water-stained, even flat lighting, no text, no objects, no shadows. 3:2. Variants: torn from a notebook with pencil smudges and a boot print (rebel); a pre-printed empty form grid with a red rubber stamp and punch holes (official).

@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version f79c34b. Admin-only console messages and log lines are left out.
+Made from version c94af82. Admin-only console messages and log lines are left out.
 
-13716 lines, from 401 files.
+13717 lines, from 401 files.
 
 ## Contents
 
@@ -18,7 +18,7 @@ Made from version f79c34b. Admin-only console messages and log lines are left ou
 - [lc_cardtable.lua](#lccardtablelua-lccardtablelua) (1)
 - [lc_cctv_screen.lua](#lccctvscreenlua-lccctvscreenlua) (1)
 - [lc_citybin.lua](#lccitybinlua-lccitybinlua) (1)
-- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (28)
+- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (29)
 - [lc_console.lua](#lcconsolelua-lcconsolelua) (1)
 - [lc_conveyor.lua](#lcconveyorlua-lcconveyorlua) (1)
 - [lc_cpsupply.lua](#lccpsupplylua-lccpsupplylua) (2)
@@ -464,55 +464,59 @@ Made from version f79c34b. Admin-only console messages and log lines are left ou
 
 `gamemodes/livingcity/entities/entities/lc_civposter.lua`
 
-- "Civil notice poster"  (name, line 43)
+- "Civil notice poster"  (name, line 44)
 
 > Note for you (not shown in game): kind = { heading, body } (what reading each teaches: LC.CivPosterTips, sv_livingcity_learning.lua)
 
-- "One ration card for each ration. One card for each completed Union shift. No card, no ration."  (text, line 52)
-- "Food, water, medicine and tablets, for credits. Credits are earned by work."  (text, line 53)
-- "Unregistered persons receive no rations, no work and no housing. Carry your papers at all times."  (text, line 54)
-- "Drink only from approved taps and machines. Antiparasitic tablets are available at the Commissary."  (text, line 55)
-- "Ignorance of the law is no defence. The city's laws are posted here. Comply."  (text, line 56)
-- "At the two-minute warning, return to your housing block. Do not run in the presence of Civil Protection."  (text, line 57)
+- "One ration card for each ration. One card for each completed Union shift. No card, no ration."  (text, line 53)
+- "Food, water, medicine and tablets, for credits. Credits are earned by work."  (text, line 54)
+- "Unregistered persons receive no rations, no work and no housing. Carry your papers at all times."  (text, line 55)
+- "Drink only from approved taps and machines. Antiparasitic tablets are available at the Commissary."  (text, line 56)
+- "Ignorance of the law is no defence. The city's laws are posted here. Comply."  (text, line 57)
+- "At the two-minute warning, return to your housing block. Do not run in the presence of Civil Protection."  (text, line 58)
 
 > Note for you (not shown in game): hung by hand only (the Director of Propaganda's posters: weapon_lc_posters.lua)
 
-- "Every citizen has a shift. Report to Labor Assignment. The Union remembers who works."  (text, line 59)
-- "Good standing opens doors. Poor standing closes them. Your record is always current."  (text, line 60)
-- "A word to Civil Protection keeps your block safe. Silence protects no one."  (text, line 61)
-- "Unlicensed goods are confiscated. So are those who carry them. Submit to search."  (text, line 62)
-- "The city speaks on approved channels only. We hear the others too."  (text, line 63)
-- "Report illness at once. Medicine is available at the Commissary. Rest, and return to work."  (text, line 64)
-- "Growths and spores spread by touch. Keep away. Sanitation crews will cleanse the area."  (text, line 65)
-- "Housing is assigned to registered workers. Keep it clean. Keep it quiet. Keep it."  (text, line 66)
-- "Shackled labor keeps your streets clean. Do not speak to it. Do not free it."  (text, line 67)
-- "Better rations. Better housing. A place in the new order. Apply at any post."  (text, line 68)
-- "Your Administrator works while you sleep. Work well, sleep well, and trust in her."  (text, line 69)
+- "Every citizen has a shift. Report to Labor Assignment. The Union remembers who works."  (text, line 60)
+- "Good standing opens doors. Poor standing closes them. Your record is always current."  (text, line 61)
+- "A word to Civil Protection keeps your block safe. Silence protects no one."  (text, line 62)
+- "Unlicensed goods are confiscated. So are those who carry them. Submit to search."  (text, line 63)
+- "The city speaks on approved channels only. We hear the others too."  (text, line 64)
+- "Report illness at once. Medicine is available at the Commissary. Rest, and return to work."  (text, line 65)
+- "Growths and spores spread by touch. Keep away. Sanitation crews will cleanse the area."  (text, line 66)
+- "Housing is assigned to registered workers. Keep it clean. Keep it quiet. Keep it."  (text, line 67)
+- "Shackled labor keeps your streets clean. Do not speak to it. Do not free it."  (text, line 68)
+- "Better rations. Better housing. A place in the new order. Apply at any post."  (text, line 69)
+- "Your Administrator works while you sleep. Work well, sleep well, and trust in her."  (text, line 70)
+
+> Note for you (not shown in game): (the owner's eye, 4 December; the second sentence is the owner's wording)
+
+- "Cameras and scanners keep your block safe. Only traitors cover their face."  (text, line 72)
 
 > Note for you (not shown in game): while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
 
-- "Reward: 250 credits and 250 Civil Standing."  (text, line 73)
+- "Reward: 250 credits and 250 Civil Standing."  (text, line 76)
 
 > Note for you (not shown in game): the Resistance's own paste-ups (only a Resistance member with a roll hangs these)
 
-- "They feed you so you will not bite."  (text, line 75)
-- "They put something in it to make you forget."  (text, line 76)
-- "Remember who you were."  (text, line 77)
-- "The Resistance is closer than you think."  (text, line 78)
+- "They feed you so you will not bite."  (text, line 78)
+- "They put something in it to make you forget."  (text, line 79)
+- "Remember who you were."  (text, line 80)
+- "The Resistance is closer than you think."  (text, line 81)
 
 > Note for you (not shown in game): what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 
-- "DON'T DRINK IT. It makes you forget"  (text, line 84)
+- "DON'T DRINK IT. It makes you forget"  (text, line 87)
 
 > Note for you (not shown in game): part of: use
 
-- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 153)
-- "[Paste-up] {n} {n}"  (chat message, line 156)
-- "[City] {n}.{or}"  (chat message, line 157)
+- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 156)
+- "[Paste-up] {n} {n}"  (chat message, line 159)
+- "[City] {n}.{or}"  (chat message, line 160)
 
 > Note for you (not shown in game): part of: draw
 
-- "Your cooperation is noted."  (drawn on screen, line 230)
+- "Your cooperation is noted."  (drawn on screen, line 233)
 
 ## lc_console.lua (lc_console.lua)
 

@@ -97,6 +97,9 @@ const DEFACE = {
   vortigaunt: { words: [['FREE', 384, 280, 150, -9, WHITE], ['THEM', 384, 430, 150, -9, ORANGE]], lam: [130, 130, 0.9, 8] },
   recruit: { words: [['TRAITORS', 384, 360, 132, -8, WHITE]], lam: [130, 150, 0.9, -8] },
   neighbour: { strike: [1], words: [['HATE THE', 384, 878, 60, -3, ORANGE, { tm: 3, run: 0.3 }], ['ADMINISTRATOR', 384, 944, 60, -3, ORANGE, { tm: 3, run: 0.3 }]], lam: [636, 276, 2.1, -4] },
+  // (the owner's eye, 4 December: shut with one stroke of black, as their own closed-eye mark is)
+  unseen: { words: [['BLIND THEM', 384, 566, 104, -5, WHITE]], lam: [120, 120, 0.9, -8],
+    extra: `<g filter="url(#spray)" stroke="${BLACK}" stroke-linecap="round" fill="none"><path d="M70,300 L704,280" stroke-width="40"/><path d="M150,300 L150,372 M236,298 L236,420 M318,296 L318,356 M452,292 L452,404 M540,290 L540,350 M626,286 L626,388" stroke-width="11"/></g>` },
   administrator: { words: [['LIAR', 384, 500, 210, -8, WHITE]], lam: [660, 130, 0.9, 8],
     extra: `<g filter="url(#spray)" stroke="${BLACK}" stroke-width="15" stroke-linecap="round" fill="none"><path d="M296,218 L374,282 M378,226 L302,274 M394,224 L470,280 M466,216 L398,284"/></g>` },
 };

@@ -7846,6 +7846,14 @@ ok(not LC.HangPoster(hanger, "informants", wallAt + Vector(0, 10, 0), Vector(1, 
 ok(not LC.HangPoster(hanger, "loyalty", wallAt + Vector(0, 300, 0), Vector(0, 0, 1)), "not on the floor")
 ok(not LC.HangPoster(hanger, "nonsense", wallAt + Vector(0, 300, 0), Vector(1, 0, 0)), "only posters that are on the roll")
 ok(#LC.HungPosters() == 1 and LC.TakeDownPoster(hanger, hung) and #LC.HungPosters() == 0, "a hand-hung poster comes down again")
+do -- the owner's eye (4 December): NOTHING IS UNSEEN, on the roll, with its painted-over words
+    local eye = LC.HangPoster(hanger, "unseen", wallAt + Vector(0, 600, 0), Vector(1, 0, 0))
+    local E = scripted_ents and scripted_ents.GetStored and scripted_ents.GetStored("lc_civposter")
+    E = E and (E.t or E) or {}
+    ok(IsValid(eye) and eye:GetNW2String("lc_notice", "") == "unseen", "the eye poster is on the Director's roll")
+    ok(not E.Notices or (E.Notices.unseen and E.Notices.unseen[1] == "NOTHING IS UNSEEN" and E.Defaced.unseen == "BLIND THEM"), "its words, and what the Resistance paints over it")
+    if IsValid(eye) then LC.TakeDownPoster(hanger, eye) end
+end
 local cityPoster = ents.Create("lc_civposter")
 cityPoster:SetPos(LB + Vector(5000, 6000, 60)) cityPoster:Spawn()
 -- the Resistance paints over it; a fresh sheet from the roll covers the paint

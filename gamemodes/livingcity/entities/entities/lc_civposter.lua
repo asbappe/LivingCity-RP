@@ -13,7 +13,8 @@
     Eleven more are hung by hand only, by the Director of Propaganda (the
     poster roll, weapon_lc_posters.lua; LC.HangPoster): work, loyalty,
     informants, contraband, radio, illness, infestation, housing, vortigaunt,
-    recruit, administrator. Those keep the poster they were hung as.
+    recruit, administrator (and since: neighbour, unseen). Those keep the
+    poster they were hung as.
 
     The Resistance answers (the owner, 10 November): a spray can used on any
     poster paints over it (lc_defaced: the picture <kind>_x, the words in
@@ -67,6 +68,8 @@ local NOTICES = {
     vortigaunt = { "THEY SERVE, AS YOU SERVE", "Shackled labor keeps your streets clean. Do not speak to it. Do not free it." },
     recruit = { "JOIN CIVIL PROTECTION. EAT BETTER.", "Better rations. Better housing. A place in the new order. Apply at any post." },
     administrator = { "SHE WATCHES OVER YOU", "Your Administrator works while you sleep. Work well, sleep well, and trust in her." },
+    -- (the owner's eye, 4 December; the second sentence is the owner's wording)
+    unseen = { "NOTHING IS UNSEEN", "Cameras and scanners keep your block safe. Only traitors cover their face." },
     -- (the owner's own slogan, 14 November: never reword it; it has no smaller words)
     neighbour = { "LOVE YOUR NEIGHBOUR, HATE THE TRAITOR", "" },
     -- while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
@@ -84,7 +87,7 @@ local DEFACED = {
     dispenser = "CHAINS", commissary = "THE COMBINE", intake = "LIKE CATTLE", water = "DON'T DRINK IT. It makes you forget",
     law = "BREAK IT", curfew = "THE NIGHT IS OURS", work = "BUSY HANDS BUILD CAGES", loyalty = "SO IS COURAGE",
     informants = "SNITCHES BURN", contraband = "ARMS US", radio = "WE HEAR YOU TOO", illness = "THE CITY IS THE SICKNESS",
-    infestation = "THEY LET IT GROW", housing = "IS A CELL", vortigaunt = "FREE THEM", recruit = "TRAITORS", administrator = "LIAR", neighbour = "HATE THE ADMINISTRATOR", assassin = "HERO",
+    infestation = "THEY LET IT GROW", housing = "IS A CELL", vortigaunt = "FREE THEM", recruit = "TRAITORS", administrator = "LIAR", neighbour = "HATE THE ADMINISTRATOR", assassin = "HERO", unseen = "BLIND THEM",
 }
 DEFACED.dream = "WAKE UP"
 ENT.Defaced = DEFACED
@@ -98,7 +101,7 @@ function ENT:Words()
     return NOTICES[kind] or NOTICES.curfew
 end
 -- (the order the Director's poster roll lists them in)
-ENT.NoticeOrder = { "administrator", "neighbour", "loyalty", "informants", "work", "housing", "recruit", "contraband", "radio", "illness", "infestation", "vortigaunt",
+ENT.NoticeOrder = { "administrator", "neighbour", "unseen", "loyalty", "informants", "work", "housing", "recruit", "contraband", "radio", "illness", "infestation", "vortigaunt",
     "curfew", "law", "dispenser", "commissary", "intake", "water" }
 
 function ENT:Initialize()
