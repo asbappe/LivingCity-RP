@@ -1150,6 +1150,11 @@ do
         LC_CL.ShowPapersCard({ none = true })
         for id, fn in pairs(hook.t.HUDPaint or {}) do if id == "LivingCityPapers" then fn() end end
         LC_CL.ShowPapersCard(nil)
+        -- (the evidence photographs: with no picture on this machine nothing shows, and nothing breaks)
+        if LC_CL.EvidenceFor("STEAM_0:1:23") < 1 or LC_CL.EvidenceFor("STEAM_0:1:23") > LC_CL.EvidenceStills then error("an evidence still that isn't one of them") end
+        if LC_CL.EvidenceFor("abc") ~= LC_CL.EvidenceFor("abc") then error("the same person, a different still") end
+        LC_CL.ShowEvidence(2)
+        for id, fn in pairs(hook.t.HUDPaint or {}) do if id == "LivingCityEvidence" then fn() end end
         _me:SetPos(Vector(890, 0, 0))
         for id, fn in pairs(hook.t.HUDPaint or {}) do if id == "LivingCityNotices" then fn() end end
         if LC_CL.Waypoint() then error("the waypoint didn't clear on arrival") end

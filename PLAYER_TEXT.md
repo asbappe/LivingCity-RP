@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 113a526. Admin-only console messages and log lines are left out.
+Made from version 4fd7edb. Admin-only console messages and log lines are left out.
 
-13721 lines, from 401 files.
+13720 lines, from 401 files.
 
 ## Contents
 
@@ -270,7 +270,7 @@ Made from version 113a526. Admin-only console messages and log lines are left ou
 - [Citizen Information](#citizen-information-svlivingcityinfodesklua) (36)
 - [sv_livingcity_inform.lua](#svlivingcityinformlua-svlivingcityinformlua) (20)
 - [the Resistance Insider (a Civil Protection unit secretly with the Resistance)](#the-resistance-insider-a-civil-protection-unit-secretly-with-the-resistance-svlivingcityinsiderlua) (67)
-- [Civil Intake (becoming somebody)](#civil-intake-becoming-somebody-svlivingcityintakelua) (82)
+- [Civil Intake (becoming somebody)](#civil-intake-becoming-somebody-svlivingcityintakelua) (81)
 - [the arrival search (the owner, 10 November)](#the-arrival-search-the-owner-10-november-svlivingcityintaketutorlua) (30)
 - [a deeper interrogation (the owner, 10 November: "I LOVE the](#a-deeper-interrogation-the-owner-10-november-i-love-the-svlivingcityinterrogationlua) (60)
 - [job boards in the world (the owner, 13 November: "we haven't ironed out how jobs boards](#job-boards-in-the-world-the-owner-13-november-we-havent-ironed-out-how-jobs-boards-svlivingcityjobboardslua) (1)
@@ -2320,56 +2320,56 @@ Made from version 113a526. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: fill detail
 
-- "Pick a citizen on the left."  (text, line 110)
-- "Loyalty points %d (%s)"  (message, line 116)
-- "in custody"  (text, line 118)
-- "+{cap} loyalty"  (button, line 126)
-- "-{cap} loyalty"  (button, line 127)
-- "Revoke business license"  (button, line 128)
-- "None on record."  (text, line 132)
-- "Log a violation (e.g. 'False request')"  (text, line 137)
-- "Add violation"  (text, line 137)
-- "No notes."  (text, line 140)
-- "Add a note"  (text, line 145)
-- "Add note"  (text, line 145)
-- "Be on the lookout"  (text, line 147)
-- "What to look out for (30 minutes)"  (text, line 148)
+- "Pick a citizen on the left."  (text, line 148)
+- "Loyalty points %d (%s)"  (message, line 154)
+- "in custody"  (text, line 156)
+- "+{cap} loyalty"  (button, line 174)
+- "-{cap} loyalty"  (button, line 175)
+- "Revoke business license"  (button, line 176)
+- "None on record."  (text, line 180)
+- "Log a violation (e.g. 'False request')"  (text, line 185)
+- "Add violation"  (text, line 185)
+- "No notes."  (text, line 188)
+- "Add a note"  (text, line 193)
+- "Add note"  (text, line 193)
+- "Be on the lookout"  (text, line 195)
+- "What to look out for (30 minutes)"  (text, line 196)
 
 > Note for you (not shown in game): part of: build records
 
-- "Civil Protection: records terminal"  (window title, line 156)
-- "Search by name or CID (people not in the city too)"  (text, line 201)
+- "Civil Protection: records terminal"  (window title, line 204)
+- "Search by name or CID (people not in the city too)"  (text, line 249)
 
 > Note for you (not shown in game): BOLOs
 
-- "A BOLO on a description, not a record ('male, red jacket, northbound')"  (text, line 232)
-- "No BOLOs out."  (text, line 234)
+- "A BOLO on a description, not a record ('male, red jacket, northbound')"  (text, line 280)
+- "No BOLOs out."  (text, line 282)
 
 > Note for you (not shown in game): part of: build records
 
-- "%s%s / %s, %s, %d min left"  (message, line 243)
-- "BOLOs ({or})"  (text, line 251)
+- "%s%s / %s, %s, %d min left"  (message, line 291)
+- "BOLOs ({or})"  (text, line 299)
 
 > Note for you (not shown in game): requests
 
-- "No requests."  (text, line 256)
-- "Requests ({or})"  (text, line 261)
+- "No requests."  (text, line 304)
+- "Requests ({or})"  (text, line 309)
 
 > Note for you (not shown in game): manpower (sv_livingcity_manpower.lua): the same lines as the unit tools and F2 > Combine manpower (the owner, 7 November)
 
-- "The reserve, and what's been lost"  (text, line 268)
+- "The reserve, and what's been lost"  (text, line 316)
 
 > Note for you (not shown in game): part of: open voice menu
 
-- "Voice (or type the words, or /vo <word>)"  (window title, line 293)
+- "Voice (or type the words, or /vo <word>)"  (window title, line 341)
 
 > Note for you (not shown in game): (dreaming: no mask frame or sociostability pill)
 
-- "!struggle to work at the cuffs when nobody's looking"  (text, line 411)
+- "!struggle to work at the cuffs when nobody's looking"  (text, line 459)
 
 > Note for you (not shown in game): on screen
 
-- "HANDS UP  (!handsup to lower them)"  (text, line 413)
+- "HANDS UP  (!handsup to lower them)"  (text, line 461)
 
 ## cl_livingcity_cuffed.lua (cl_livingcity_cuffed.lua)
 
@@ -13464,51 +13464,50 @@ Made from version 113a526. Admin-only console messages and log lines are left ou
 - "[Civil Protection] Still no papers. Failure to register."  (chat message, line 733)
 - "Failure to register"  (text, line 734)
 
-> Note for you (not shown in game): A unit's own search finds no papers.
+> Note for you (not shown in game): (4 December, the owner's choice: the registry's red card, NO RECORD, comes up on the searcher's screen in place of the chat line "[Records] No papers, and not registered ..."; cl_livingcity_intake.lua)
 
-- "[Records] No papers, and not registered: a new arrival who has to register at Civil Intake."  (chat message, line 742)
-- "[Records] Registered, but not carrying their papers."  (chat message, line 744)
+- "[Records] Registered, but not carrying their papers."  (chat message, line 746)
 
 > Note for you (not shown in game): The steps a new arrival takes at the desks before going home (empty when there are none, or intake is off).
 
-- "in line at Civil Intake"  (text, line 862)
-- "being registered at Civil Intake"  (text, line 862)
-- "in line for Housing Allocation"  (text, line 864)
-- "waiting on a housing allocation"  (text, line 864)
+- "in line at Civil Intake"  (text, line 864)
+- "being registered at Civil Intake"  (text, line 864)
+- "in line for Housing Allocation"  (text, line 866)
+- "waiting on a housing allocation"  (text, line 866)
 
 > Note for you (not shown in game): Commands What their papers say: their own, or the forged ones they're living under.
 
-- "None yet (ask Housing Allocation)"  (text, line 900)
-- "None on file"  (text, line 900)
+- "None yet (ask Housing Allocation)"  (text, line 902)
+- "None on file"  (text, line 902)
 
 > Note for you (not shown in game): part of: papers info
 
-- "Citizen {alias}"  (text, line 908)
+- "Citizen {alias}"  (text, line 910)
 
 > Note for you (not shown in game): Show your papers to whoever you're looking at (or read them yourself).
 
-- "[Papers] You have none. Report to Civil Intake to register."  (text, line 921)
-- "[Papers] You have no papers on you. Civil Intake can give you new ones."  (text, line 923)
+- "[Papers] You have none. Report to Civil Intake to register."  (text, line 923)
+- "[Papers] You have no papers on you. Civil Intake can give you new ones."  (text, line 925)
 
 > Note for you (not shown in game): part of: show papers
 
-- "[Papers] They show you their papers: %s, citizen %s."  (message, line 929)
-- "[Papers] You hold your papers up for them to see."  (chat message, line 931)
+- "[Papers] They show you their papers: %s, citizen %s."  (message, line 931)
+- "[Papers] You hold your papers up for them to see."  (chat message, line 933)
 
 > Note for you (not shown in game): part of: papers
 
-- "[Papers] You have none. Report to Civil Intake to register."  (chat message, line 942)
-- "[Papers] %s, citizen %s. Housing: %s.%s"  (message, line 947)
-- "(Your papers aren't on you: Civil Intake replaces them.)"  (message, line 948)
+- "[Papers] You have none. Report to Civil Intake to register."  (chat message, line 944)
+- "[Papers] %s, citizen %s. Housing: %s.%s"  (message, line 949)
+- "(Your papers aren't on you: Civil Intake replaces them.)"  (message, line 950)
 
 > Note for you (not shown in game): the console command lc_register
 
-- "[Miscount] Usage: lc_register <name>"  (text, line 973)
+- "[Miscount] Usage: lc_register <name>"  (text, line 975)
 
 > Note for you (not shown in game): the console command lc_unregister
 
-- "[Miscount] Usage: lc_unregister <name> (sends them back through Civil Intake)"  (text, line 980)
-- "[Miscount] Staff have unregistered you. Register again at Civil Intake, then ask Housing Allocation for a room."  (chat message, line 996)
+- "[Miscount] Usage: lc_unregister <name> (sends them back through Civil Intake)"  (text, line 982)
+- "[Miscount] Staff have unregistered you. Register again at Civil Intake, then ask Housing Allocation for a room."  (chat message, line 998)
 
 ## the arrival search (the owner, 10 November) (sv_livingcity_intaketutor.lua)
 
@@ -21099,88 +21098,88 @@ Made from version 113a526. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): Who's worth a report, and what it's worth to the one who sends it.
 
-- "Father Grigori"  (text, line 347)
-- "a free vortigaunt"  (text, line 348)
+- "Father Grigori"  (text, line 349)
+- "a free vortigaunt"  (text, line 350)
 
 > Note for you (not shown in game): part of: scanner suspect
 
-- "a wanted citizen"  (text, line 351)
-- "someone on rebel ground"  (text, line 353)
-- "an anticitizen"  (text, line 355)
-- "a free vortigaunt"  (text, line 361)
+- "a wanted citizen"  (text, line 353)
+- "someone on rebel ground"  (text, line 355)
+- "an anticitizen"  (text, line 357)
+- "a free vortigaunt"  (text, line 363)
 
 > Note for you (not shown in game): a jammer near the scanner: the picture's taken, but it never reaches anyone
 
-- "[Scanner link] Interference. The picture doesn't go through: something nearby is jamming the signal."  (chat message, line 447)
+- "[Scanner link] Interference. The picture doesn't go through: something nearby is jamming the signal."  (chat message, line 449)
 
 > Note for you (not shown in game): part of: scanner photo
 
-- "A scanner's flash. You've been photographed, and Civil Protection has the picture."  (chat message, line 468)
-- "Photographed by a city scanner: {label}"  (text, line 469)
+- "A scanner's flash. You've been photographed, and Civil Protection has the picture."  (chat message, line 470)
+- "Photographed by a city scanner: {label}"  (text, line 471)
 
 > Note for you (not shown in game): rebel ground, where the camera's pointed
 
-- "rebel ground"  (text, line 480)
+- "rebel ground"  (text, line 482)
 
 > Note for you (not shown in game): the report: every unit on duty gets it, with the subjects lit up
 
-- "a scanner run from custody"  (text, line 490)
-- "scanner {Nick}"  (text, line 490)
-- "[CP net] Scanner report from %s: %s%s. Subjects highlighted for %ds."  (message, line 491)
+- "a scanner run from custody"  (text, line 492)
+- "scanner {Nick}"  (text, line 492)
+- "[CP net] Scanner report from %s: %s%s. Subjects highlighted for %ds."  (message, line 493)
 
 > Note for you (not shown in game): part of: scanner photo
 
-- "SCANNER: rebel ground"  (name, line 496)
+- "SCANNER: rebel ground"  (name, line 507)
 
 > Note for you (not shown in game): the city's own units act on it too: hunted people, and the wanted, near enough
 
-- "Father Grigori"  (label, line 502)
-- "a wanted citizen"  (label, line 502)
+- "Father Grigori"  (label, line 513)
+- "a wanted citizen"  (label, line 513)
 
 > Note for you (not shown in game): a Scanner Operator's photographs: XP (the same cap as a snitch's standing), and a rebel caught on camera goes out to every unit as a BOLO
 
-- "scanner report"  (text, line 516)
+- "scanner report"  (text, line 527)
 
 > Note for you (not shown in game): part of: scanner photo
 
-- "Photographed by a city scanner as a rebel{or}"  (text, line 521)
-- "[Scanner link] Report filed: %s.%s"  (message, line 524)
-- "[Scanner link] Report filed: %s. Civil Standing %+d.%s"  (message, line 531)
-- "Your sentence stands."  (message, line 532)
-- "[Scanner link] Report filed: {parts}. The city has had enough from you for now; no more standing for a while."  (chat message, line 534)
-- "[Scanner link] Report filed: {parts}."  (chat message, line 537)
+- "Photographed by a city scanner as a rebel{or}"  (text, line 532)
+- "[Scanner link] Report filed: %s.%s"  (message, line 535)
+- "[Scanner link] Report filed: %s. Civil Standing %+d.%s"  (message, line 542)
+- "Your sentence stands."  (message, line 543)
+- "[Scanner link] Report filed: {parts}. The city has had enough from you for now; no more standing for a while."  (chat message, line 545)
+- "[Scanner link] Report filed: {parts}."  (chat message, line 548)
 
 > Note for you (not shown in game): hurt, however it happened (some damage never reaches the hook below)
 
-- "Something hits you. You pull out of the link."  (text, line 620)
-- "The link drops."  (text, line 622)
+- "Something hits you. You pull out of the link."  (text, line 631)
+- "The link drops."  (text, line 633)
 
 > Note for you (not shown in game): sentence served: the release has already walked them out
 
-- "Time's up. The console goes dark."  (text, line 625)
-- "The console is gone."  (text, line 627)
+- "Time's up. The console goes dark."  (text, line 636)
+- "The console is gone."  (text, line 638)
 
 > Note for you (not shown in game): part of: operator link
 
-- "Civil Protection units only."  (text, line 667)
-- "Get to a terminal: a Combine scanner console, a data terminal, or anywhere in the Nexus."  (text, line 669)
+- "Civil Protection units only."  (text, line 678)
+- "Get to a terminal: a Combine scanner console, a data terminal, or anywhere in the Nexus."  (text, line 680)
 
 > Note for you (not shown in game): the chat command /scanner
 
-- "Scanner link"  (on-screen notice, line 677)
+- "Scanner link"  (on-screen notice, line 688)
 
 > Note for you (not shown in game): a timer (regularly)
 
-- "Something hits you. You pull out of the link."  (text, line 683)
+- "Something hits you. You pull out of the link."  (text, line 694)
 
 > Note for you (not shown in game): released or not, nobody walks out of the cell still flying
 
-- "Time's up. The console goes dark."  (text, line 690)
+- "Time's up. The console goes dark."  (text, line 701)
 
 > Note for you (not shown in game): Out of the link by chat or console, whatever the keys are doing.
 
-- "Link closed."  (text, line 697)
-- "Link closed."  (text, line 701)
+- "Link closed."  (text, line 708)
+- "Link closed."  (text, line 712)
 
 ## getting by (sv_livingcity_scavenge.lua)
 

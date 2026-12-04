@@ -739,7 +739,9 @@ end
 hook.Add("LivingCitySearched", "LivingCityIntake", function(searcher, target)
     if not (IsValid(searcher) and searcher:IsPlayer() and IsValid(target) and target:IsPlayer()) then return end
     if LC.IntakePending(target) then
-        searcher:ChatPrint("[Records] No papers, and not registered: a new arrival who has to register at Civil Intake.")
+        -- (4 December, the owner's choice: the registry's red card, NO RECORD, comes up on the searcher's screen
+        -- in place of the chat line "[Records] No papers, and not registered ..."; cl_livingcity_intake.lua)
+        LC.SendCompressed("lc_papers_card", { none = true, from = true }, { searcher })
     elseif Papered(target) and Documented(target) and not LC.HasItem(target, "id_papers") and not target.lcIdentity then
         searcher:ChatPrint("[Records] Registered, but not carrying their papers.")
     end

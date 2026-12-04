@@ -4903,6 +4903,10 @@ ok(pr.untilT == u0, "but not a second off the sentence")
 ok(has(inm.chat, "Your sentence stands"), "and the prisoner is reminded of it")
 ok(has(unit.chat, "Scanner report"), "every unit on duty gets the report")
 ok(reb:GetNW2Float("lc_spotted_until", 0) > CurTime() and reb:GetNW2String("lc_spotted_why", "") == "a rebel", "the fighter is lit up for units")
+do -- (4 December) and the photograph itself, one of the camera stills, on the other units' screens
+    local ev = _lastnet("lc_evidence")
+    ok(ev and ev.data[1] >= 1 and ev.data[1] <= LC.EvidenceStills, "the units are sent the photograph too (a camera still)", ev and tostring(ev.data[1]))
+end
 ok(has(reb.chat, "photographed"), "and knows it")
 ok(rnpc:GetNW2Float("lc_spotted_until", 0) > CurTime(), "so is the rebel in the street")
 l.nextFlash = 0
@@ -14183,6 +14187,11 @@ for _, c in ipairs(crowd) do c:SetNW2Int("lc_block", 42) c:SetPos(FAR4) end
 local nw = newPlayer("PapersNew", "citizen")
 Later(0.3)
 ok(LC.IntakePending(nw), "(a new arrival)")
+net.sent = {}
+friend.chat = {}
+hook.Run("LivingCitySearched", friend, nw, {}, {})
+card = Payload("lc_papers_card")
+ok(card and card.none and card.from and not has(friend.chat, "not registered"), "searched before registering: the searcher sees the registry's red card, NO RECORD, and no chat line (4 December)")
 nw.chat = {}
 concommand.list.lc_register(nil, "lc_register", { "PapersNew" })
 ok(LC.HasItem(nw, "id_papers") and LC.AwaitingHousing(nw), "registered: papers, and no room yet")

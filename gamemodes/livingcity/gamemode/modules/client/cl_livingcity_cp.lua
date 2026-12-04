@@ -104,6 +104,44 @@ local function FindPerson(key)
     for _, p in ipairs(rec and rec.people or {}) do if p.key == key then return p end end
 end
 
+-- Evidence photographs (the owner, 4 December: on the records terminal and with a scanner's report): grainy camera
+-- stills, materials/livingcity/ui/evidence1.jpg to evidence4.jpg (drawn by _dev/posters/stills.py). A wanted or
+-- BOLO record shows one above its history, the same one each time for the same person; a scanner's report puts
+-- one on the other units' screens for a few seconds (lc_evidence, sv_livingcity_scanner.lua). A picture, no words;
+-- without the pictures, nothing.
+LC_CL.EvidenceStills, LC_CL.EvidenceSecs = 4, 6
+local evMats, evShow = {}, nil
+function LC_CL.EvidenceMat(n)
+    if evMats[n] == nil then
+        evMats[n] = false
+        local path = "livingcity/ui/evidence" .. tostring(n) .. ".jpg"
+        if file.Exists("materials/" .. path, "GAME") then
+            local m = Material(path, "smooth")
+            if m and not m:IsError() then evMats[n] = m end
+        end
+    end
+    return evMats[n] or nil
+end
+function LC_CL.EvidenceFor(key)
+    local sum = 0
+    for i = 1, #tostring(key or "") do sum = sum + string.byte(tostring(key), i) * i end
+    return sum % LC_CL.EvidenceStills + 1
+end
+function LC_CL.ShowEvidence(n)
+    evShow = n and LC_CL.EvidenceMat(n) and { mat = LC_CL.EvidenceMat(n), untilT = CurTime() + LC_CL.EvidenceSecs } or nil
+    return evShow ~= nil
+end
+net.Receive("lc_evidence", function() LC_CL.ShowEvidence(net.ReadUInt(3)) end)
+hook.Add("HUDPaint", "LivingCityEvidence", function()
+    if not evShow then return end
+    if CurTime() > evShow.untilT then evShow = nil return end
+    local a = math.Clamp((evShow.untilT - CurTime()) / 0.5, 0, 1)
+    local w, h = 256, 192
+    local x, y = ScrW() - w - 30, ScrH() * 0.3 + 200 -- (under where a papers card shows)
+    surface.SetDrawColor(CYAN.r, CYAN.g, CYAN.b, 220 * a) surface.DrawRect(x - 2, y - 2, w + 4, h + 4)
+    surface.SetDrawColor(255, 255, 255, 255 * a) surface.SetMaterial(evShow.mat) surface.DrawTexturedRect(x, y, w, h)
+end)
+
 local function FillDetail(detail, p)
     detail:Clear()
     if not p then
@@ -119,6 +157,16 @@ local function FillDetail(detail, p)
     if p.tied then status[#status + 1] = "restrained" end
     for _, b in ipairs(rec.bolos or {}) do if b.key == p.key then status[#status + 1] = "BOLO: " .. b.text end end
     if #status > 0 then Text(detail, table.concat(status, "   |   "), (p.wanted or #status > 1) and AMBER or INK, "DermaDefaultBold") end
+    local flagged = p.wanted
+    for _, b in ipairs(rec.bolos or {}) do if b.key == p.key then flagged = true end end
+    local still = flagged and LC_CL.EvidenceMat(LC_CL.EvidenceFor(p.key))
+    if still then -- (what the cameras have of them)
+        local pic = Bar(detail, 150)
+        pic.lcEvidence = true
+        pic.Paint = function(_, w, h)
+            surface.SetDrawColor(255, 255, 255, 255) surface.SetMaterial(still) surface.DrawTexturedRect(0, 0, 200, 150)
+        end
+    end
 
     if p.online and p.standing then
         local row = Bar(detail)
