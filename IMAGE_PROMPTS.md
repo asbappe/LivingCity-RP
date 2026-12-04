@@ -32,18 +32,18 @@ The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a
 - [x] Googly eyes (drawn by code, 4 December)
 - [x] Red tartan (drawn by code, 4 December)
 - [x] Green melon rind (It's Raining Melons) (drawn by code, 4 December)
-- [ ] Soap bubble film, rainbow swirls (Bubbles)
+- [x] Soap bubble film, rainbow swirls (Bubbles) (drawn by code, 4 December)
 
-## 3. Propaganda banners for the dreams (not tiles; needs code)
+## 3. Propaganda banners for the dreams (the code is in since 4 December: `LC.DreamBanners`, `LC.DreamBackdrops`)
 
 Paste after each: *"Flat 1940s propaganda print style, navy, rust red and cream only, no real people, no logos."*
 
 - [x] Record Harvest: the RECORD HARVEST banner (20 November)
-- [ ] **Kneel Before Her (1024x1792):** Towering portrait banner of a stern woman in a cream high-collared uniform, seen from far below.
-- [ ] **Roses for Her:** A wall of red roses, tileable. Then a banner of the same woman receiving roses from children.
-- [ ] **The Stakhanov Shift (wide):** Factory mural of heroic workers at furnaces and lathes.
-- [ ] **The Newsreel:** 1940s newsreel title card, black and white, film scratches and dust, blank centre panel.
-- [ ] **Mass Games (tileable):** Stadium crowd holding coloured cards that form a mosaic.
+- [x] **Kneel Before Her (1024x1792):** Towering portrait banner of a stern woman in a cream high-collared uniform, seen from far below. (drawn by code, 4 December)
+- [x] **Roses for Her:** A wall of red roses, tileable. Then a banner of the same woman receiving roses from children. (drawn by code, 4 December)
+- [x] **The Stakhanov Shift (wide):** Factory mural of heroic workers at furnaces and lathes. (drawn by code, 4 December)
+- [x] **The Newsreel:** 1940s newsreel title card, black and white, film scratches and dust, blank centre panel. (drawn by code, 4 December)
+- [x] **Mass Games (tileable):** Stadium crowd holding coloured cards that form a mosaic. (drawn by code, 4 December)
 - [ ] **The Loyalty Quiz (wide):** Garish game show backdrop, sunburst rays and rows of light bulbs.
 - [ ] **Careless Talk (768x1024):** Wartime "walls have ears" style poster, a giant ear in a brick wall.
 

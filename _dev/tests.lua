@@ -20833,6 +20833,25 @@ local st0 = LC.Standing(a)
 local g, d = Start("harvest")
 ok(g and #g.crates == 8 and IsValid(g.her) and g.depotX, "Record Harvest is built: the field, the crates, the depot, her on her pedestal")
 ok(g.boards == 2, "the owner's RECORD HARVEST picture stands on a billboard at each side of the field (20 November)", tostring(g.boards))
+ok((g.banners or 0) == 0, "and no second banner beside them")
+do -- the dreams' own banners and backdrops (4 December): only where the picture is on the server
+    Stop(d)
+    local bg = Start("roses")
+    ok(bg and (bg.banners or 0) == 0 and (bg.backdrop or 0) == 0, "Roses for Her with no pictures on the server: as it was", bg and tostring(bg.banners))
+    Stop(LC.DreamActive)
+    for _, f in ipairs({ "posters/dream_rosesbanner.jpg", "posters/dream_kneelbanner.jpg", "dreams/roses.jpg", "dreams/masscards.jpg" }) do _files["materials/livingcity/" .. f] = "x" end
+    bg = Start("roses")
+    ok(bg and bg.banners == 2 and bg.backdrop >= 4, "with them: her banner on a billboard at each side, a wall of roses across the far end", bg and (tostring(bg.banners) .. " and " .. tostring(bg.backdrop)))
+    Stop(LC.DreamActive)
+    bg = Start("adore")
+    ok(bg and bg.banners == 2 and bg.backdrop == 0, "Kneel Before Her: her portrait at each side, no backdrop", bg and tostring(bg.banners))
+    Stop(LC.DreamActive)
+    bg = Start("massgames")
+    ok(bg and bg.banners == 0 and bg.backdrop >= 4, "The Mass Games: the card crowd across the far end", bg and tostring(bg.backdrop))
+    Stop(LC.DreamActive)
+    for _, f in ipairs({ "posters/dream_rosesbanner.jpg", "posters/dream_kneelbanner.jpg", "dreams/roses.jpg", "dreams/masscards.jpg" }) do _files["materials/livingcity/" .. f] = nil end
+    g, d = Start("harvest")
+end
 local s = g.pl[a]
 local function Take(i, rotten)
     for j, o in ipairs(g.crates) do if j ~= i then o.gone, o.pos = CurTime() + 1000, Vector(0, 0, -50000) end end -- (only this one anywhere near)

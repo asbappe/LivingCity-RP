@@ -521,7 +521,87 @@ def melonrind():
     return to_img(out * (0.8 + 0.3 * diff[..., None]) + spec[..., None] * 160)
 
 
-TILES = {"clocks": clocks, "canvas": canvas, "molasses": molasses, "exampaper": exampaper,
+def bubblefilm():
+    """Soap film: thin rainbows, swirling."""
+    t = noise(171, 3.2, 1, 7) * 3.4 + noise(172, 2.6, 2, 20) * 0.5
+    ph = t * 2 * np.pi
+    out = np.dstack([0.5 + 0.5 * np.cos(ph), 0.5 + 0.5 * np.cos(ph + 2.1), 0.5 + 0.5 * np.cos(ph + 4.2)])
+    out = 60 + out * 180
+    _, spec = light(noise(173, 3.0, 1, 8), 1.2, shine=0.5, gloss=30)
+    return to_img(out * 0.92 + spec[..., None] * 200)
+
+
+def roses():
+    """Roses for Her: a wall of red roses, leaf showing between."""
+    r = np.random.default_rng(181)
+    leaf = noise(182, 2.0, 4, 60)
+    base = ramp(leaf, [(0, (10, 40, 18)), (1, (34, 86, 40))])
+    c = Canvas()
+    S = c.ss
+    spots = []
+    for _ in range(9000):
+        px, py, rad = r.uniform(0, N), r.uniform(0, N), r.uniform(44, 78)
+        if all(math.hypot(min(abs(px - qx), N - abs(px - qx)), min(abs(py - qy), N - abs(py - qy))) > (rad + qr) * 0.74 for qx, qy, qr in spots):
+            spots.append((px, py, rad))
+    for (px, py, rad) in spots:
+        turn = r.uniform(0, 2 * math.pi)
+        hue = r.uniform(0, 1)
+
+        def one(d, cx, cy, rad=rad, turn=turn, hue=hue):
+            R = rad * S
+            d.ellipse((cx - R + 3 * S, cy - R + 5 * S, cx + R + 3 * S, cy + R + 5 * S), fill=(6, 18, 8, 140))
+            rings = 6
+            for k in range(rings):  # (petals, ring inside ring, each ring turned a little and a shade lighter)
+                f = 1 - k / rings
+                n = 5 if k < 4 else 3
+                col = (int(120 + 22 * k + 30 * hue), int(8 + 5 * k), int(18 + 5 * k), 255)
+                dark = (int(86 + 14 * k), 4, 12, 255)
+                for i in range(n):
+                    a = turn + k * 0.7 + i / n * 2 * math.pi
+                    qx, qy = cx + math.cos(a) * R * f * 0.42, cy + math.sin(a) * R * f * 0.42
+                    blob(d, qx, qy, R * f * 0.60, R * f * 0.52, a, dark)
+                    blob(d, qx, qy, R * f * 0.54, R * f * 0.45, a, col)
+            d.ellipse((cx - R * 0.1, cy - R * 0.1, cx + R * 0.1, cy + R * 0.1), fill=(70, 2, 10, 255))
+
+        c.each(px, py, rad + 8, one)
+    out = over(base, wrap_blur(c.done(), 0.8))
+    out *= (0.86 + 0.24 * noise(183, 2.2, 2, 40))[..., None]
+    return to_img(out)
+
+
+def masscards():
+    """The Mass Games: a stadium crowd holding up coloured cards, the cards a picture of the city's mark."""
+    r = np.random.default_rng(191)
+    G_ = 32
+    pic = Image.new("RGB", (G_ * 8, G_ * 8), (28, 43, 64))
+    d = ImageDraw.Draw(pic)
+    cx = cy = G_ * 4
+    for i in range(24):  # (a sun of rust and cream rays, the navy round it)
+        a0, a1 = i / 24 * 2 * math.pi, (i + 1) / 24 * 2 * math.pi
+        d.polygon([(cx, cy), (cx + math.cos(a0) * 112, cy + math.sin(a0) * 112), (cx + math.cos(a1) * 112, cy + math.sin(a1) * 112)], fill=(184, 67, 44) if i % 2 else (233, 223, 198))
+    d.ellipse((cx - 58, cy - 58, cx + 58, cy + 58), fill=(28, 43, 64))
+    k = 2.0  # (the shield, as on the posters' foot)
+    for poly in ([(0, 10), (17, 2), (17, 44), (0, 30)], [(23, 2), (40, 10), (40, 18), (23, 18)], [(23, 24), (40, 24), (40, 30), (23, 44)]):
+        d.polygon([(cx - 20 * k + x * k, cy - 23 * k + y * k) for x, y in poly], fill=(233, 223, 198))
+    small = np.asarray(pic.resize((G_, G_), Image.BOX), float)
+    c = Canvas((18, 16, 20, 255))
+    S = c.ss
+    dd = ImageDraw.Draw(c.im, "RGBA")
+    cell = N / G_
+    for j in range(G_):
+        for i in range(G_):
+            col = small[j, i] * r.uniform(0.86, 1.08)
+            x0, y0 = i * cell, j * cell
+            skin = [(206, 170, 140), (160, 120, 92), (232, 200, 170), (120, 86, 64)][r.integers(0, 4)]
+            hx = x0 + cell / 2 + r.uniform(-2, 2)
+            dd.ellipse(((hx - 6) * S, (y0 + 1) * S, (hx + 6) * S, (y0 + 13) * S), fill=skin + (255,))
+            tilt = r.uniform(-1.5, 1.5)
+            dd.polygon([((x0 + 2) * S, (y0 + 9 + tilt) * S), ((x0 + cell - 2) * S, (y0 + 9 - tilt) * S), ((x0 + cell - 2) * S, (y0 + cell - 2 - tilt) * S), ((x0 + 2) * S, (y0 + cell - 2 + tilt) * S)],
+                       fill=tuple(int(min(255, v)) for v in col) + (255,))
+    return to_img(to_arr(c.done()))
+
+
+TILES = {"bubblefilm": bubblefilm, "roses": roses, "masscards": masscards, "clocks": clocks, "canvas": canvas, "molasses": molasses, "exampaper": exampaper,
          "leopard": leopard, "static": static, "tartan": tartan, "piano": piano, "bluegrass": bluegrass,
          "beans": beans, "breadwall": breadwall, "fishsky": fishsky, "meat": meat, "teeth": teeth, "googly": googly,
          "melonrind": melonrind}

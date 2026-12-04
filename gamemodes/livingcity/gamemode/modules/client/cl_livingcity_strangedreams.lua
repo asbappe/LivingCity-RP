@@ -42,12 +42,12 @@ LC_CL.DreamArt = {
 for _, name in ipairs({ "ice", "chintz", "eyepaper", "eyes", "mud", "dirt", "sand", "grass", "field", "meadow", "petals", "track", "rubber",
     "parquet", "checker", "tiles", "marble", "mosaic", "oldmosaic", "terrazzo", "worntile", "velvet", "satin",
     "quatrefoil", "carpet", "wallpaper", "cobbles", "rust", "pebbles", "moon", "marbled", "disco", "maze", "crumble", "desk", "seat", "carriage",
-    "clocks", "canvas", "molasses", "exampaper" }) do
+    "clocks", "canvas", "molasses", "exampaper", "roses", "masscards" }) do
     LC_CL.DreamArt[name] = { "livingcity/dreams/" .. name .. ".jpg", 0.25, true }
 end
 -- (the nonsense pool: tiles a strange dream may put on any thing, at the picture's own size; the server's
 -- list, LC.DreamNonsenseArt in sv_livingcity_strangedreams.lua)
-for _, name in ipairs({ "leopard", "static", "tartan", "piano", "bluegrass", "beans", "breadwall", "fishsky", "meat", "teeth", "googly", "melonrind" }) do
+for _, name in ipairs({ "leopard", "static", "tartan", "piano", "bluegrass", "beans", "breadwall", "fishsky", "meat", "teeth", "googly", "melonrind", "bubblefilm" }) do
     LC_CL.DreamArt[name] = { "livingcity/dreams/" .. name .. ".jpg", 1, true }
 end
 LC_CL.DreamArtMade = {}

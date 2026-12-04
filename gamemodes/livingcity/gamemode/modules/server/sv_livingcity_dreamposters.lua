@@ -181,3 +181,46 @@ function LC.DreamBillboard(pos, facing, id, art, big)
     e:SetNW2Float("lc_big", big or 1)
     return e
 end
+
+-- The dreams' own banners and backdrops (the owner, 4 December: "can you make the rest of the remaining art
+-- yourself?"; _dev/posters/banners.js and tiles.py). A propaganda dream with a banner hangs it on a
+-- billboard at each side of its floor, facing in, as Record Harvest hangs the owner's; one with a backdrop
+-- stands it as a wall across the far end. Each is optional: a server without the picture has the dream as
+-- it was. (banner: posters/dream_<name>.jpg; backdrop: dreams/<name>.jpg)
+LC.DreamBanners = { adore = "kneelbanner", mirror = "kneelbanner", roses = "rosesbanner", shift = "shiftbanner", newsreel = "newsreelbanner" }
+LC.DreamBackdrops = { roses = "roses", massgames = "masscards" }
+LC.DreamBannerBig = 3 -- (times a wall poster's size, as LC.HarvestBillboard)
+function LC.HangDreamBanners(g, dream)
+    if not (g and dream and g.bounds and g.ents) or g.banners then return 0 end
+    local b, top = g.bounds, g.top or (dream.pos.z + 2)
+    g.banners, g.backdrop = 0, 0
+    local art = LC.DreamBanners[g.id]
+    if art and not g.boards and LC.HasArt and LC.HasArt("posters/dream_" .. art .. ".jpg") then
+        for side = -1, 1, 2 do
+            local e = LC.DreamBillboard(Vector((b.mins.x + b.maxs.x) / 2, side > 0 and (b.maxs.y - 30) or (b.mins.y + 30), top + 120), side > 0 and 270 or 90, g.id, art, LC.DreamBannerBig)
+            if e then
+                e.lcDreamGame, e.lcKeepLook = true, true
+                g.ents[#g.ents + 1] = e
+                g.banners = g.banners + 1
+            end
+        end
+    end
+    local tile, K = LC.DreamBackdrops[g.id], LC.DreamGameKit
+    local mat = tile and LC.DreamArt and LC.DreamArt(tile)
+    if mat and mat ~= "models/debug/debugwhite" and K and K.WallAt then
+        for row = 0, 1 do
+            for y = b.mins.y + 155, b.maxs.y - 154, 190 do -- (the floor's width, a little past its far end)
+                local e = K.WallAt(g, Vector(b.maxs.x - 50, y, top + row * 95), false, top + row * 95, Color(255, 255, 255))
+                if IsValid(e) then
+                    e:SetMaterial(mat)
+                    e.lcKeepLook = true
+                    g.backdrop = g.backdrop + 1
+                end
+            end
+        end
+    end
+    return g.banners + g.backdrop
+end
+hook.Add("LivingCityDreamStarted", "LivingCityDreamBanners", function(dream)
+    if dream and dream.game then LC.Try(LC.HangDreamBanners, dream.game, dream) end
+end)
