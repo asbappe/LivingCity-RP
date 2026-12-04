@@ -335,7 +335,6 @@ end
 ------------------------------------------------------------------------
 
 util.AddNetworkString("lc_evidence")
-LC.EvidenceStills = 4 -- (the camera stills a report shows the other units: materials/livingcity/ui/evidence<n>.jpg)
 LC.ScannerSpotted = LC.ScannerSpotted or {}  -- [ent or zone] = CurTime() it can be reported again
 LC.ScannerEarned = LC.ScannerEarned or {}    -- [ply] = { { t, n }, ... } standing earned lately
 
@@ -494,14 +493,22 @@ function LC.ScannerPhoto(ply, l, origin, aim)
         who, table.concat(parts, ", "), where ~= "" and (", " .. where) or "", spotSecs)
     local units = {}
     for _, p in ipairs(player.GetAll()) do if Unit(p) then units[#units + 1] = p p:ChatPrint(text) end end
-    -- (4 December, the owner's choice: the photograph itself comes up on the other units' screens for a few
-    -- seconds, one of the camera stills in materials/livingcity/ui/evidence1.jpg to evidence4.jpg: cl_livingcity_cp.lua)
-    local watchers = {}
-    for _, p in ipairs(units) do if p ~= ply then watchers[#watchers + 1] = p end end
-    if #watchers > 0 then
-        net.Start("lc_evidence")
-        net.WriteUInt(math.random(1, LC.EvidenceStills), 3)
-        net.Send(watchers)
+    -- (4 December, the owner: "they either need to show the actual playermodel / NPC model or not exist at all":
+    -- the photograph comes up on the other units' screens for a few seconds, and it is of whoever was caught,
+    -- their own model as they look right now; rebel ground alone sends none. cl_livingcity_cp.lua)
+    local subject
+    for _, ent in ipairs(caught) do
+        if not subject and IsValid(ent) and (ent:GetModel() or "") ~= "" then subject = ent end
+    end
+    if subject then
+        local watchers = {}
+        for _, p in ipairs(units) do if p ~= ply then watchers[#watchers + 1] = p end end
+        if #watchers > 0 then
+            net.Start("lc_evidence")
+            net.WriteString(subject:GetModel())
+            net.WriteUInt(math.Clamp(subject:GetSkin() or 0, 0, 255), 8)
+            net.Send(watchers)
+        end
     end
     if base and LC.SendCompressed and #units > 0 then
         LC.SendCompressed("lc_cpmark", { name = "SCANNER: rebel ground", x = base.x, y = base.y, z = base.z, secs = spotSecs * 2 }, units)

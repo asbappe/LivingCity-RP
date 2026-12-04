@@ -360,6 +360,8 @@ local function Pack(key, r, online)
         out.custody = (LC.InCustody and LC.InCustody(online)) or nil
         out.tied = online:GetNW2Bool("lc_tied", false) or nil
         out.license = (LC.HasItem and LC.HasItem(online, "business_license")) or nil
+        -- (what the cameras have of them, as they look right now: the terminal's photograph, cl_livingcity_cp.lua)
+        out.model, out.skin = online:GetModel(), online:GetSkin()
     end
     return out
 end

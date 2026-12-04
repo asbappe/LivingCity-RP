@@ -104,42 +104,60 @@ local function FindPerson(key)
     for _, p in ipairs(rec and rec.people or {}) do if p.key == key then return p end end
 end
 
--- Evidence photographs (the owner, 4 December: on the records terminal and with a scanner's report): grainy camera
--- stills, materials/livingcity/ui/evidence1.jpg to evidence4.jpg (drawn by _dev/posters/stills.py). A wanted or
--- BOLO record shows one above its history, the same one each time for the same person; a scanner's report puts
--- one on the other units' screens for a few seconds (lc_evidence, sv_livingcity_scanner.lua). A picture, no words;
--- without the pictures, nothing.
-LC_CL.EvidenceStills, LC_CL.EvidenceSecs = 4, 6
-local evMats, evShow = {}, nil
-function LC_CL.EvidenceMat(n)
-    if evMats[n] == nil then
-        evMats[n] = false
-        local path = "livingcity/ui/evidence" .. tostring(n) .. ".jpg"
-        if file.Exists("materials/" .. path, "GAME") then
-            local m = Material(path, "smooth")
-            if m and not m:IsError() then evMats[n] = m end
-        end
+-- Evidence photographs (the owner, 4 December: on the records terminal and with a scanner's report; "they either
+-- need to show the actual playermodel / NPC model or not exist at all"). A camera's picture of the person
+-- themselves: their own model as they look now, from high up, in a cold light behind scan lines. A wanted or
+-- BOLO record of someone in the city shows it above its history; a scanner's report puts whoever it caught on
+-- the other units' screens for a few seconds (lc_evidence, sv_livingcity_scanner.lua). A picture, no words.
+LC_CL.EvidenceSecs = 6
+function LC_CL.EvidencePhoto(parent, model, skin, w, h)
+    if not model or model == "" then return nil end
+    local photo = vgui.Create("DModelPanel", parent)
+    photo:SetSize(w, h)
+    photo:SetModel(model)
+    photo.LayoutEntity = function() end
+    photo:SetAmbientLight(Color(50, 60, 70))
+    photo:SetDirectionalLight(BOX_TOP, Color(190, 205, 215))
+    photo:SetDirectionalLight(BOX_FRONT, Color(70, 80, 90))
+    local ent = photo.Entity
+    if IsValid(ent) then
+        if ent.SetSkin then ent:SetSkin(skin or 0) end
+        local head = ent.LookupBone and ent:LookupBone("ValveBiped.Bip01_Head1")
+        local hp = head and ent:GetBonePosition(head) or Vector(0, 0, 64)
+        photo:SetLookAt(hp - Vector(0, 0, 14))
+        photo:SetCamPos(hp + Vector(58, 26, 30)) -- (a camera up in a corner)
+        photo:SetFOV(38)
     end
-    return evMats[n] or nil
+    local base = photo.Paint
+    photo.Paint = function(self, pw, ph)
+        surface.SetDrawColor(14, 18, 22, 255) surface.DrawRect(0, 0, pw, ph)
+        if base then base(self, pw, ph) end
+    end
+    photo.PaintOver = function(_, pw, ph)
+        surface.SetDrawColor(0, 0, 0, 70)
+        for y = 0, ph, 3 do surface.DrawRect(0, y, pw, 1) end
+        surface.SetDrawColor(CYAN.r, CYAN.g, CYAN.b, 200) surface.DrawOutlinedRect(0, 0, pw, ph)
+    end
+    return photo
 end
-function LC_CL.EvidenceFor(key)
-    local sum = 0
-    for i = 1, #tostring(key or "") do sum = sum + string.byte(tostring(key), i) * i end
-    return sum % LC_CL.EvidenceStills + 1
-end
-function LC_CL.ShowEvidence(n)
-    evShow = n and LC_CL.EvidenceMat(n) and { mat = LC_CL.EvidenceMat(n), untilT = CurTime() + LC_CL.EvidenceSecs } or nil
-    return evShow ~= nil
-end
-net.Receive("lc_evidence", function() LC_CL.ShowEvidence(net.ReadUInt(3)) end)
-hook.Add("HUDPaint", "LivingCityEvidence", function()
-    if not evShow then return end
-    if CurTime() > evShow.untilT then evShow = nil return end
-    local a = math.Clamp((evShow.untilT - CurTime()) / 0.5, 0, 1)
+
+local evPanel
+function LC_CL.ShowEvidence(model, skin)
+    if IsValid(evPanel) then evPanel:Remove() end
+    evPanel = nil
     local w, h = 256, 192
-    local x, y = ScrW() - w - 30, ScrH() * 0.3 + 200 -- (under where a papers card shows)
-    surface.SetDrawColor(CYAN.r, CYAN.g, CYAN.b, 220 * a) surface.DrawRect(x - 2, y - 2, w + 4, h + 4)
-    surface.SetDrawColor(255, 255, 255, 255 * a) surface.SetMaterial(evShow.mat) surface.DrawTexturedRect(x, y, w, h)
+    local photo = LC_CL.EvidencePhoto(nil, model, skin, w, h)
+    if not photo then return false end
+    photo:SetPos(ScrW() - w - 30, ScrH() * 0.3 + 200) -- (under where a papers card shows)
+    if photo.ParentToHUD then photo:ParentToHUD() end
+    if photo.SetMouseInputEnabled then photo:SetMouseInputEnabled(false) end
+    evPanel = photo
+    timer.Create("LivingCityEvidence", LC_CL.EvidenceSecs, 1, function() if IsValid(evPanel) then evPanel:Remove() end evPanel = nil end)
+    return true
+end
+net.Receive("lc_evidence", function()
+    local model, skin = net.ReadString(), net.ReadUInt(8)
+    LC_CL.ShowEvidence(model, skin)
 end)
 
 local function FillDetail(detail, p)
@@ -159,13 +177,9 @@ local function FillDetail(detail, p)
     if #status > 0 then Text(detail, table.concat(status, "   |   "), (p.wanted or #status > 1) and AMBER or INK, "DermaDefaultBold") end
     local flagged = p.wanted
     for _, b in ipairs(rec.bolos or {}) do if b.key == p.key then flagged = true end end
-    local still = flagged and LC_CL.EvidenceMat(LC_CL.EvidenceFor(p.key))
-    if still then -- (what the cameras have of them)
+    if flagged and p.model then -- (what the cameras have of them)
         local pic = Bar(detail, 150)
-        pic.lcEvidence = true
-        pic.Paint = function(_, w, h)
-            surface.SetDrawColor(255, 255, 255, 255) surface.SetMaterial(still) surface.DrawTexturedRect(0, 0, 200, 150)
-        end
+        LC_CL.EvidencePhoto(pic, p.model, p.skin, 200, 150)
     end
 
     if p.online and p.standing then

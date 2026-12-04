@@ -4363,6 +4363,13 @@ ok(_lastnet("lc_records") == nil, "a unit without the radio up can't: HQ only he
 _radioUp(unit)
 hook.Run("PlayerSay", unit, "!records")
 ok(_lastnet("lc_records") ~= nil, "units can, with the radio up")
+do -- (4 December) the terminal's photograph is of the person themselves: their own model goes with their record
+    local m = _lastnet("lc_records")
+    local t = m and util.JSONToTable(m.data[2])
+    local mine
+    for _, p in ipairs(t and t.people or {}) do if p.name == LC.RecordOf(cit).name and p.online then mine = p end end
+    ok(mine and mine.model == cit:GetModel(), "someone in the city: their record carries their own model for the photograph", mine and tostring(mine.model))
+end
 _radioDown(unit)
 _netcall("lc_records_do", unit, "note", key, "Seen near the canal at night", "")
 local r = LC.RecordOf(cit)
@@ -4903,9 +4910,9 @@ ok(pr.untilT == u0, "but not a second off the sentence")
 ok(has(inm.chat, "Your sentence stands"), "and the prisoner is reminded of it")
 ok(has(unit.chat, "Scanner report"), "every unit on duty gets the report")
 ok(reb:GetNW2Float("lc_spotted_until", 0) > CurTime() and reb:GetNW2String("lc_spotted_why", "") == "a rebel", "the fighter is lit up for units")
-do -- (4 December) and the photograph itself, one of the camera stills, on the other units' screens
+do -- (4 December) and the photograph itself: whoever was caught, their own model, on the other units' screens
     local ev = _lastnet("lc_evidence")
-    ok(ev and ev.data[1] >= 1 and ev.data[1] <= LC.EvidenceStills, "the units are sent the photograph too (a camera still)", ev and tostring(ev.data[1]))
+    ok(ev and ev.data[1] ~= "" and (ev.data[1] == reb:GetModel() or ev.data[1] == rnpc:GetModel()), "the units are sent the photograph too: the model of whoever it caught", ev and tostring(ev.data[1]))
 end
 ok(has(reb.chat, "photographed"), "and knows it")
 ok(rnpc:GetNW2Float("lc_spotted_until", 0) > CurTime(), "so is the rebel in the street")
