@@ -779,6 +779,10 @@ LC.TagKinds = {
     { id = "lambda", label = "The lambda", doing = "Spraying the lambda" },
     { id = "tally", label = "The tally, with one too many", doing = "Spraying the tally", art = "graffiti/tally.png" },
     { id = "norecord", label = "NO RECORD", doing = "Stencilling NO RECORD", art = "graffiti/norecord.png" },
+    -- (the owner's pictures, 4 December)
+    { id = "eye", label = "The closed eye", doing = "Spraying the closed eye", art = "graffiti/eye.png" },
+    { id = "shield", label = "The broken shield", doing = "Spraying the broken shield", art = "graffiti/shield.png" },
+    { id = "lambdatally", label = "The lambda of tallies", doing = "Spraying the lambda of tallies", art = "graffiti/lambdatally.png" },
 }
 -- Is one of the gamemode's pictures on the server (materials/livingcity/<rel>)?
 function LC.HasArt(rel)
@@ -795,7 +799,7 @@ end
 LC.ArtCarried = "gamemodes/livingcity/content/"
 LC.MarkArt = { tally = "graffiti/tally.png", norecord = "graffiti/norecord.png", arrow_left = "graffiti/arrow_left.png",
     arrow_right = "graffiti/arrow_right.png", arrow_up = "graffiti/arrow_up.png", arrow_down = "graffiti/arrow_down.png",
-    freedom = "graffiti/freedom.png" }
+    freedom = "graffiti/freedom.png", eye = "graffiti/eye.png", shield = "graffiti/shield.png", lambdatally = "graffiti/lambdatally.png" }
 -- Where that picture is on this server (the owner's loose one first, else the gamemode's copy), or nil.
 function LC.ArtFile(rel)
     if not (rel and file and file.Exists) then return nil end

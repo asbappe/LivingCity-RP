@@ -112,21 +112,24 @@ end
 -- floor that dream always had. (roses_carpet, barrels_ramp, course_lane: one part of that dream.)
 local DIM = Color(150, 150, 150)
 LC.DreamSurfaces = {
-    freeze = { "ice" }, maze = { "worntile" }, crumble = { "oldmosaic" }, barrels_ramp = { "rust" },
+    freeze = { "ice" }, maze = { "maze" }, crumble = { "crumble" }, barrels_ramp = { "rust" },
     battleline = { "mud" }, rally = { "checker" }, course_lane = { "track" },
     adore = { "quatrefoil" }, roses = { "marble" }, roses_carpet = { "velvet" }, mirror = { "mosaic" },
     saviour = { "marble", Color(190, 190, 190) }, quiz = { "terrazzo" }, harvest = { "field" },
     spy = { "wallpaper" }, newsreel = { "carpet" }, massgames = { "track" }, scrap = { "rust" },
     flowers = { "meadow" }, duck = { "sand" }, ravenholm = { "cobbles", DIM },
     chairs = { "tiles" }, flying = { "marbled" }, melons = { "petals" }, horse = { "dirt", DIM },
-    boxing = { "rubber" }, exam = { "terrazzo" }, dance = { "parquet", "soft" }, conga = { "parquet", "soft" },
+    boxing = { "rubber" }, exam = { "desk" }, dance = { "disco", "soft" }, conga = { "disco", "soft" },
     sheep = { "grass" }, clocks = { "moon", "soft" }, tea = { "chintz" }, derby = { "dirt" },
     doors = { "eyepaper" }, shh = { "satin", "soft" }, bubbles = { "pebbles", "soft" },
     watchers = { "eyes" },
 }
 -- (the owner's own pictures, 20 November, in place of the free ones those four had: ice under Freeze,
 -- Citizen (it was snow), a stained chintz tablecloth under The Tea Party (gingham), a wallpaper with
--- eyes in it under The Doors (a lilac damask), a floor of eyes under The Watchers (dark wallpaper))
+-- eyes in it under The Doors (a lilac damask), a floor of eyes under The Watchers (dark wallpaper);
+-- 4 December, four more: a lit disco floor under both dance dreams (parquet), a green and cream
+-- corridor tile under Maze (worn tile), cracked earth under Crumble (old mosaic), a carved school desk
+-- under The Exam (terrazzo))
 -- The surface and the colour for a dream's ground: its picture, or the plain floor in col as before.
 function LC.DreamSurface(id, col)
     local s = LC.DreamSurfaces[id]

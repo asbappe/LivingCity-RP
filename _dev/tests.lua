@@ -32404,12 +32404,12 @@ function Nov14C_MarkArtTests()
     ok(LC.ArtFile("graffiti/arrow_left.png") == nil and #LC.TagKindsOffered() == 1, "no pictures anywhere on the server: only the lambda, as before")
     for kind, rel in pairs(LC.MarkArt) do _files[LC.ArtCarried .. rel] = "CARRIED-" .. kind .. "-" .. string.rep("x", 70) end
     ok(LC.ArtFile("graffiti/arrow_left.png") == carried .. "arrow_left.png", "the gamemode's own copy is found (nothing loose in materials/)")
-    ok(#LC.TagKindsOffered() == 3, "so the can offers the tally and NO RECORD on a server that never got the pictures zip")
+    ok(#LC.TagKindsOffered() == 6, "so the can offers its five pictured marks on a server that never got the pictures zip")
     _files[loose .. "tally.png"] = "THE OWNER'S OWN TALLY"
     ok(LC.ArtFile("graffiti/tally.png") == loose .. "tally.png", "the owner's own loose picture comes first")
     local v1 = LC.ArtVersion()
     local rep = LC.ArtReport()
-    ok(string.find(rep, "1 loose", 1, true) and string.find(rep, "6 from the gamemode", 1, true) and not string.find(rep, "MISSING", 1, true), "the debug report says where they come from: " .. rep)
+    ok(string.find(rep, "1 loose", 1, true) and string.find(rep, "9 from the gamemode", 1, true) and not string.find(rep, "MISSING", 1, true), "the debug report says where they come from: " .. rep)
     -- a player's game asks for one: it comes in pieces, in order
     local ply = newPlayer("ArtAsker", "resistance")
     local chunkWas = LC.ArtChunk
@@ -32950,14 +32950,14 @@ function DreamSurfaceTests()
     ok(m == W and c == green, "no picture on the server: the plain coloured floor that dream always had", tostring(m))
     local names, count = {}, 0
     for _, s in pairs(LC.DreamSurfaces) do if not names[s[1]] then names[s[1]] = true count = count + 1 end end
-    ok(count == 31, "thirty-one pictures are spoken for", count)
+    ok(count == 32, "thirty-two pictures are spoken for", count)
     ok(LC.DreamSurfaces.freeze[1] == "ice" and LC.DreamSurfaces.tea[1] == "chintz" and LC.DreamSurfaces.doors[1] == "eyepaper" and LC.DreamSurfaces.doors[2] == nil
         and LC.DreamSurfaces.watchers[1] == "eyes", "the owner's own four (20 November): ice, the tablecloth, the wallpaper with eyes, the floor of eyes, each as it is")
     for n in pairs(names) do _files["materials/livingcity/dreams/" .. n .. ".jpg"] = "x" end
     m, c = LC.DreamSurface("sheep", green)
     ok(m == "!lc_dream_grass" and c.r == 255 and c.g == 255 and c.b == 255, "with it there: the picture, as it is", tostring(m))
     m, c = LC.DreamSurface("dance", Color(255, 0, 101))
-    ok(m == "!lc_dream_parquet" and c.r == 255 and c.g == 127 and c.b == 178, "a dance floor keeps its lights, at half strength", c.r .. " " .. c.g .. " " .. c.b)
+    ok(m == "!lc_dream_disco" and c.r == 255 and c.g == 127 and c.b == 178, "a dance floor keeps its lights, at half strength", c.r .. " " .. c.g .. " " .. c.b)
     m, c = LC.DreamSurface("ravenholm", green)
     ok(m == "!lc_dream_cobbles" and c.r == 150, "a dark dream's ground is dimmed", c.r)
     m, c = LC.DreamSurface("molasses", green)

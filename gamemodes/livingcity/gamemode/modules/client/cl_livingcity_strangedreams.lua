@@ -41,7 +41,7 @@ LC_CL.DreamArt = {
 -- pictures read at once would be about 160 MB in every player's game.
 for _, name in ipairs({ "ice", "chintz", "eyepaper", "eyes", "mud", "dirt", "sand", "grass", "field", "meadow", "petals", "track", "rubber",
     "parquet", "checker", "tiles", "marble", "mosaic", "oldmosaic", "terrazzo", "worntile", "velvet", "satin",
-    "quatrefoil", "carpet", "wallpaper", "cobbles", "rust", "pebbles", "moon", "marbled" }) do
+    "quatrefoil", "carpet", "wallpaper", "cobbles", "rust", "pebbles", "moon", "marbled", "disco", "maze", "crumble", "desk" }) do
     LC_CL.DreamArt[name] = { "livingcity/dreams/" .. name .. ".jpg", 0.25, true }
 end
 LC_CL.DreamArtMade = {}

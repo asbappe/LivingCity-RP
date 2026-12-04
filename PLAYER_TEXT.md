@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 57dac21c. Admin-only console messages and log lines are left out.
+Made from version 2a311e7. Admin-only console messages and log lines are left out.
 
-13710 lines, from 401 files.
+13716 lines, from 401 files.
 
 ## Contents
 
@@ -347,7 +347,7 @@ Made from version 57dac21c. Admin-only console messages and log lines are left o
 - [save files written safely](#save-files-written-safely-svlivingcitysafefilelua) (7)
 - [salvage, bins anywhere, the reclamation point, and workbenches](#salvage-bins-anywhere-the-reclamation-point-and-workbenches-svlivingcitysalvagelua) (42)
 - [flying a scanner from a Combine console](#flying-a-scanner-from-a-combine-console-svlivingcityscannerlua) (46)
-- [getting by](#getting-by-svlivingcityscavengelua) (86)
+- [getting by](#getting-by-svlivingcityscavengelua) (92)
 - [Combine-only areas](#combine-only-areas-svlivingcitysecuritylua) (8)
 - [sentences that fit the crimes, the work detail, probation](#sentences-that-fit-the-crimes-the-work-detail-probation-svlivingcitysentencelua) (61)
 - [headcrab shelling (the owner, 18 November, the long-term plan,](#headcrab-shelling-the-owner-18-november-the-long-term-plan-svlivingcityshellinglua) (17)
@@ -1277,7 +1277,7 @@ Made from version 57dac21c. Admin-only console messages and log lines are left o
 - "Homemade guns and ammo sell at the black market, and for more at the quartermaster. The risky part is getting them there."  (text, line 237)
 - "F3 > Give hands an item to whoever you're looking at. With a lockpick, a prisoner can pick their cell lock."  (text, line 238)
 - "In a cell with a Combine scanner console? Press E on it to fly a city scanner while your body stays in the cell. Taking a flash photo of a Civil Protection unit adds a minute to your sentence. Photographing rebels, free vortigaunts, wanted people or zombies from about ten feet away earns Civil Standing (never time off your sentence) and marks them for every unit. Scanners can't see into or through smoke."  (text, line 239)
-- "Spray cans paint a mark on walls: pressing Spray at a bare wall asks which (the lambda, the tally with one too many, or NO RECORD). Civil Protection units and loyal citizens scrub tags off with E."  (text, line 240)
+- "Spray cans paint a mark on walls: pressing Spray at a bare wall asks which mark. Civil Protection units and loyal citizens scrub tags off with E."  (text, line 240)
 - "Civil Protection units: smoke, flashbang and gas grenades unlock as you rank up. The Grenades weapon throws them; R switches type."  (text, line 241)
 - "Request resupply (Radio menu: radio out, right click): a shield scanner comes down out of the open sky with a small crate of the three things you're shortest of (ammo under 30%, health, your vest), cuffs back to three and a grenade for your rank. Not indoors or underground: stand under the sky. One every five minutes."  (text, line 242)
 - "Ammo: you carry no more than Half-Life 2 lets you: pistol 150, SMG 225, shotgun 30, pulse rifle 60, .357 12, crossbow 10, grenades 5. Anything past that isn't picked up."  (text, line 243)
@@ -5683,23 +5683,23 @@ Made from version 57dac21c. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): part of: pot label
 
-- "Empty pot"  (text, line 361)
-- "Plant a seed packet (E)"  (text, line 361)
-- "Ripe vegetables"  (text, line 362)
-- "Ripe in %d:%02d"  (message, line 364)
+- "Empty pot"  (text, line 362)
+- "Plant a seed packet (E)"  (text, line 362)
+- "Ripe vegetables"  (text, line 363)
+- "Ripe in %d:%02d"  (message, line 365)
 
 > Note for you (not shown in game): on screen
 
-- "%d meal%s stored"  (message, line 388)
+- "%d meal%s stored"  (message, line 389)
 
 > Note for you (not shown in game): the Resistance see when the next supplies are due (sv_livingcity_scavenge.lua, LC.FoodRestock)
 
-- ". More supplies in about %d minute%s"  (message, line 393)
+- ". More supplies in about %d minute%s"  (message, line 394)
 
 > Note for you (not shown in game): on screen
 
-- "Step in and they'll open fire."  (text, line 481)
-- "You're inside. They will shoot."  (text, line 485)
+- "Step in and they'll open fire."  (text, line 482)
+- "You're inside. They will shoot."  (text, line 486)
 
 ## cl_livingcity_ways.lua (cl_livingcity_ways.lua)
 
@@ -21275,80 +21275,89 @@ Made from version 57dac21c. Admin-only console messages and log lines are left o
 - "The tally, with one too many"  (label, line 780)
 - "Spraying the tally"  (what someone is doing, line 780)
 
+> Note for you (not shown in game): (the owner's pictures, 4 December)
+
+- "The closed eye"  (label, line 783)
+- "Spraying the closed eye"  (what someone is doing, line 783)
+- "The broken shield"  (label, line 784)
+- "Spraying the broken shield"  (what someone is doing, line 784)
+- "The lambda of tallies"  (label, line 785)
+- "Spraying the lambda of tallies"  (what someone is doing, line 785)
+
 > Note for you (not shown in game): For the debug report: how many of the marks' pictures the server has, and from where.
 
-- "mark pictures (spray can, way marks): %d loose in materials/livingcity/graffiti/, %d from the gamemode's own copies%s (sent to a player whose game lacks one)"  (message, line 825)
+- "mark pictures (spray can, way marks): %d loose in materials/livingcity/graffiti/, %d from the gamemode's own copies%s (sent to a player whose game lacks one)"  (message, line 829)
 
 > Note for you (not shown in game): part of: spray
 
-- "Look at a wall, up close."  (text, line 868)
+- "Look at a wall, up close."  (text, line 872)
 
 > Note for you (not shown in game): a poster on this wall: paint over it instead (entities/lc_civposter.lua, LC.DefacePoster)
 
-- "Someone has seen to this one already."  (text, line 872)
-- "That one is ours."  (text, line 873)
-- "Painting over the poster... keep looking at it"  (progress bar, line 874)
-- "You stop, half done, and the paint runs."  (text, line 875)
+- "Someone has seen to this one already."  (text, line 876)
+- "That one is ours."  (text, line 877)
+- "Painting over the poster... keep looking at it"  (progress bar, line 878)
+- "You stop, half done, and the paint runs."  (text, line 879)
 
 > Note for you (not shown in game): part of: done
 
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 883)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 887)
 
 > Note for you (not shown in game): part of: spray
 
-- "There's already one here."  (text, line 890)
-- "Never mind"  (text, line 895)
-- "Spray can"  (title, line 896)
-- "One can, one mark"  (text, line 896)
-- "What goes on the wall?"  (text, line 896)
-- "... keep looking at the wall"  (progress bar, line 901)
-- "You stop, half done, and the paint runs."  (text, line 902)
+- "There's already one here."  (text, line 894)
+- "Never mind"  (text, line 899)
+- "Spray can"  (title, line 900)
+- "One can, one mark"  (text, line 900)
+- "What goes on the wall?"  (text, line 900)
+- "... keep looking at the wall"  (progress bar, line 905)
+- "You stop, half done, and the paint runs."  (text, line 906)
 
 > Note for you (not shown in game): part of: done
 
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 912)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 916)
 
 > Note for you (not shown in game): part of: spraytag
 
-- "Spray can"  (on-screen notice, line 938)
+- "Spray can"  (on-screen notice, line 942)
 
 > Note for you (not shown in game): A Resistance paste-up from your pockets, onto a bare wall (the owner, 10 November). One of their four, not the same as the last one you put up. Anyone holding one can paste it: sympathisers too.
 
-- "Look at a wall, up close."  (text, line 946)
-- "There's a poster here already. A spray can would deal with it."  (text, line 947)
-- "Pasting it up... keep looking at the wall"  (progress bar, line 948)
-- "You stop, and the paper curls off the wall."  (text, line 949)
+- "Look at a wall, up close."  (text, line 950)
+- "There's a poster here already. A spray can would deal with it."  (text, line 951)
+- "Pasting it up... keep looking at the wall"  (progress bar, line 952)
+- "You stop, and the paper curls off the wall."  (text, line 953)
 
 > Note for you (not shown in game): part of: done
 
-- "It won't stick."  (chat message, line 956)
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 962)
+- "It won't stick."  (chat message, line 960)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 966)
 
 > Note for you (not shown in game): part of: clean tag
 
-- "Paint over our own? No."  (text, line 972)
-- "Scrubbing it off..."  (progress bar, line 973)
-- "You leave it half scrubbed."  (text, line 974)
+- "Paint over our own? No."  (text, line 976)
+- "Scrubbing it off..."  (progress bar, line 977)
+- "You leave it half scrubbed."  (text, line 978)
 
 > Note for you (not shown in game): part of: done
 
-- "cleaned up anticitizen graffiti"  (text, line 986)
-- "[Civil Protection] Gone. As if it never was."  (chat message, line 987)
-- "You scrub it off. Someone from the Union nods at you. +3 standing."  (chat message, line 991)
+- "cleaned up anticitizen graffiti"  (text, line 990)
+- "[Civil Protection] Gone. As if it never was."  (chat message, line 991)
+- "You scrub it off. Someone from the Union nods at you. +3 standing."  (chat message, line 995)
 
 > Note for you (not shown in game): part of: item use
 
-- "Find an empty pot in rebel territory."  (text, line 1048)
-- "Something's already growing in that one."  (text, line 1049)
+- "Find an empty pot in rebel territory."  (text, line 1052)
+- "Something's already growing in that one."  (text, line 1053)
 
 > Note for you (not shown in game): typing in chat
 
-- "You need a fishing line (the Commissary sells them)."  (chat message, line 1094)
+- "You need a fishing line (the Commissary sells them)."  (chat message, line 1098)
 
 > Note for you (not shown in game): the game's living city tagged moment
 
-- "Someone painted the lambda up {or}. Bold."  (text, line 1103)
-- "There's a lambda on the wall {or}. Civil Protection will have it off by morning."  (text, line 1104)
+- "Someone painted the lambda up {or}. Bold."  (text, line 1107)
+- "There's a lambda on the wall {or}. Civil Protection will have it off by morning."  (text, line 1108)
 
 ## Combine-only areas (sv_livingcity_security.lua)
 
@@ -23478,121 +23487,121 @@ Made from version 57dac21c. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): The Cheese Dream
 
-- "The Cheese Dream"  (name, line 305)
-- "Sometimes... I dream about cheese."  (text, line 306)
-- "Sometimes... I dream... about... cheese."  (text, line 306)
-- "Gather the glowing cheese (golden counts three). You're light as a crumb: jump onto the floating slabs. Keep out of the way of the rolling wheels."  (text, line 307)
-- "The cheese melts away"  (text, line 308)
-- "The plain of cheese drips into the dark, and you wake, hungry."  (text, line 308)
-- "The Cheese Dream"  (name, line 309)
-- "The Big Cheese"  (text, line 310)
-- "You wake with the taste of a cheese that doesn't exist anymore. Somewhere, a man and a woman are still talking about it."  (text, line 310)
-- "You wake feeling rolled thin. It was only cheese. Only cheese."  (text, line 311)
-- "You wake up. Sometimes you dream about cheese. Now you know why."  (text, line 312)
+- "The Cheese Dream"  (name, line 308)
+- "Sometimes... I dream about cheese."  (text, line 309)
+- "Sometimes... I dream... about... cheese."  (text, line 309)
+- "Gather the glowing cheese (golden counts three). You're light as a crumb: jump onto the floating slabs. Keep out of the way of the rolling wheels."  (text, line 310)
+- "The cheese melts away"  (text, line 311)
+- "The plain of cheese drips into the dark, and you wake, hungry."  (text, line 311)
+- "The Cheese Dream"  (name, line 312)
+- "The Big Cheese"  (text, line 313)
+- "You wake with the taste of a cheese that doesn't exist anymore. Somewhere, a man and a woman are still talking about it."  (text, line 313)
+- "You wake feeling rolled thin. It was only cheese. Only cheese."  (text, line 314)
+- "You wake up. Sometimes you dream about cheese. Now you know why."  (text, line 315)
 
 > Note for you (not shown in game): part of: tick
 
-- "A great wheel of cheese rolls right over you."  (text, line 470)
-- "Golden cheese"  (on-screen notice, line 485)
-- "Three at once. The world turns inside out for a moment."  (on-screen notice, line 485)
-- "The Big Cheese"  (text, line 488)
-- "Your arms are full of cheese. The heads in the sky sing your name. Well: they sing "cheese"."  (text, line 488)
+- "A great wheel of cheese rolls right over you."  (text, line 473)
+- "Golden cheese"  (on-screen notice, line 488)
+- "Three at once. The world turns inside out for a moment."  (on-screen notice, line 488)
+- "The Big Cheese"  (text, line 491)
+- "Your arms are full of cheese. The heads in the sky sing your name. Well: they sing "cheese"."  (text, line 491)
 
 > Note for you (not shown in game): part of: state
 
-- "Gather the glowing cheese!"  (text, line 504)
-- "Cheese: %d of %d"  (message, line 506)
+- "Gather the glowing cheese!"  (text, line 507)
+- "Cheese: %d of %d"  (message, line 509)
 
 > Note for you (not shown in game): (three lives since 11 November: the owner, "if they sit while the music is still playing they lose a life". Before, one.)
 
-- "Musical Chairs"  (name, line 521)
-- "Walk round the chairs while the music plays. When it stops, get to a free chair and press Use to sit in it. No chair, you're out. Try to sit while the music is still playing and you lose a life."  (text, line 523)
-- "The music never stops"  (text, line 524)
-- "The chairs keep drifting round and round, and you drift awake."  (text, line 524)
-- "Musical Chairs"  (name, line 525)
-- "The last one sitting"  (text, line 526)
-- "You wake up sitting bolt upright in bed, and nobody can take it from you."  (text, line 526)
-- "No chair for you"  (text, line 527)
-- "You wake with a tune stuck in your head and the feeling that a chair laughed at you."  (text, line 527)
-- "Round and round"  (text, line 528)
-- "You wake dizzy, humming. Were there always that many chairs?"  (text, line 528)
+- "Musical Chairs"  (name, line 524)
+- "Walk round the chairs while the music plays. When it stops, get to a free chair and press Use to sit in it. No chair, you're out. Try to sit while the music is still playing and you lose a life."  (text, line 526)
+- "The music never stops"  (text, line 527)
+- "The chairs keep drifting round and round, and you drift awake."  (text, line 527)
+- "Musical Chairs"  (name, line 528)
+- "The last one sitting"  (text, line 529)
+- "You wake up sitting bolt upright in bed, and nobody can take it from you."  (text, line 529)
+- "No chair for you"  (text, line 530)
+- "You wake with a tune stuck in your head and the feeling that a chair laughed at you."  (text, line 530)
+- "Round and round"  (text, line 531)
+- "You wake dizzy, humming. Were there always that many chairs?"  (text, line 531)
 
 > Note for you (not shown in game): part of: tick
 
-- "Too soon!"  (text, line 615)
-- "You tried to sit while the music was still playing."  (text, line 615)
-- "No chair for you"  (text, line 655)
-- "The music stopped and every chair was taken. The chairs laugh at you (chairs can do that, here)."  (text, line 655)
-- "The last one sitting"  (text, line 663)
-- "The music stops for good. Yours is the only chair left, and it's very comfortable."  (text, line 663)
+- "Too soon!"  (text, line 618)
+- "You tried to sit while the music was still playing."  (text, line 618)
+- "No chair for you"  (text, line 658)
+- "The music stopped and every chair was taken. The chairs laugh at you (chairs can do that, here)."  (text, line 658)
+- "The last one sitting"  (text, line 666)
+- "The music stops for good. Yours is the only chair left, and it's very comfortable."  (text, line 666)
 
 > Note for you (not shown in game): part of: state
 
-- "Get ready: the music's about to start."  (text, line 678)
-- "Keep walking round the chairs... (don't sit yet!)"  (text, line 679)
-- "You've got a chair."  (text, line 681)
-- "SIT! Press Use at a free chair!"  (text, line 681)
-- "Safe! One chair fewer..."  (text, line 682)
-- "Round %d     Chairs: %d"  (message, line 684)
+- "Get ready: the music's about to start."  (text, line 681)
+- "Keep walking round the chairs... (don't sit yet!)"  (text, line 682)
+- "You've got a chair."  (text, line 684)
+- "SIT! Press Use at a free chair!"  (text, line 684)
+- "Safe! One chair fewer..."  (text, line 685)
+- "Round %d     Chairs: %d"  (message, line 687)
 
 > Note for you (not shown in game): Wings
 
-- "You can fly! Jump, then jump again in the air to flap. Fly through the golden rings."  (text, line 697)
-- "Gently down"  (text, line 698)
-- "You float down, softly, softly, into your own bed."  (text, line 698)
-- "You flew"  (text, line 700)
-- "You wake up light as air. For a moment you're sure you could step off the roof and keep going. Don't."  (text, line 700)
+- "You can fly! Jump, then jump again in the air to flap. Fly through the golden rings."  (text, line 700)
 - "Gently down"  (text, line 701)
-- "You wake from a flying dream, arms spread, smiling."  (text, line 701)
+- "You float down, softly, softly, into your own bed."  (text, line 701)
+- "You flew"  (text, line 703)
+- "You wake up light as air. For a moment you're sure you could step off the roof and keep going. Don't."  (text, line 703)
+- "Gently down"  (text, line 704)
+- "You wake from a flying dream, arms spread, smiling."  (text, line 704)
 
 > Note for you (not shown in game): part of: tick
 
-- "You flew"  (text, line 771)
-- "Through every ring, round the pigeons, over the dream. You actually flew."  (text, line 771)
+- "You flew"  (text, line 774)
+- "Through every ring, round the pigeons, over the dream. You actually flew."  (text, line 774)
 
 > Note for you (not shown in game): part of: state
 
-- "Jump, then jump again in the air to flap!"  (text, line 784)
-- "Rings: %d of %d"  (message, line 785)
+- "Jump, then jump again in the air to flap!"  (text, line 787)
+- "Rings: %d of %d"  (message, line 788)
 
 > Note for you (not shown in game): It's Raining Melons
 
-- "It's Raining Melons"  (name, line 798)
-- "Watermelons are falling! Stand on a green glow to catch one. A red glow is a lead melon: keep out from under it."  (text, line 799)
-- "The rain stops"  (text, line 800)
-- "The last melon lands, the sun comes out, and you wake."  (text, line 800)
 - "It's Raining Melons"  (name, line 801)
-- "You wake up full, and sticky, and happy. There's no melon anywhere. There never is."  (text, line 802)
-- "You wake with a bump on your head that isn't there. Lead melons. Who grows those?"  (text, line 803)
-- "The rain stops"  (text, line 804)
-- "You wake to the sound of rain and, for a moment, hope."  (text, line 804)
+- "Watermelons are falling! Stand on a green glow to catch one. A red glow is a lead melon: keep out from under it."  (text, line 802)
+- "The rain stops"  (text, line 803)
+- "The last melon lands, the sun comes out, and you wake."  (text, line 803)
+- "It's Raining Melons"  (name, line 804)
+- "You wake up full, and sticky, and happy. There's no melon anywhere. There never is."  (text, line 805)
+- "You wake with a bump on your head that isn't there. Lead melons. Who grows those?"  (text, line 806)
+- "The rain stops"  (text, line 807)
+- "You wake to the sound of rain and, for a moment, hope."  (text, line 807)
 
 > Note for you (not shown in game): part of: melon land
 
-- "A lead melon. It's exactly as heavy as it sounds."  (text, line 864)
-- "Your arms are full of melons and the sky is still raining them. A perfect dream."  (text, line 868)
+- "A lead melon. It's exactly as heavy as it sounds."  (text, line 867)
+- "Your arms are full of melons and the sky is still raining them. A perfect dream."  (text, line 871)
 
 > Note for you (not shown in game): part of: state
 
-- "Catch the melons! Stand on the green glows."  (text, line 900)
-- "Melons: %d of %d"  (message, line 901)
-- "The Heads in the Sky"  (text, line 906)
-- "Cheeeeese. Cheeeeeeeese."  (text, line 906)
-- "a choir of giant floating heads, humming, slow, warm, reverb-heavy and slightly off-key"  (text, line 906)
-- "The Heads in the Sky"  (text, line 907)
-- "The golden cheese! The golden cheese!"  (text, line 907)
-- "the same choir, suddenly excited, overlapping, high-pitched"  (text, line 907)
-- "The Music Man"  (text, line 908)
-- "Ladies and gentlemen, musical chairs! When the music stops... sit."  (text, line 908)
-- "a cheerful old game-show host, a little too close to the microphone"  (text, line 908)
-- "The Music Man"  (text, line 909)
-- "the game-show host, sudden and loud"  (text, line 909)
-- "A Gentle Voice"  (text, line 910)
-- "Go on. You always knew you could. Just... flap."  (text, line 910)
-- "a soft, kind, dreamy narrator, almost whispering"  (text, line 910)
-- "The Weatherman"  (text, line 911)
-- "Today's forecast: melons. Heavy melons, with a chance of lead."  (text, line 911)
-- "a chirpy TV weatherman, completely serious about it"  (text, line 911)
+- "Catch the melons! Stand on the green glows."  (text, line 903)
+- "Melons: %d of %d"  (message, line 904)
+- "The Heads in the Sky"  (text, line 909)
+- "Cheeeeese. Cheeeeeeeese."  (text, line 909)
+- "a choir of giant floating heads, humming, slow, warm, reverb-heavy and slightly off-key"  (text, line 909)
+- "The Heads in the Sky"  (text, line 910)
+- "The golden cheese! The golden cheese!"  (text, line 910)
+- "the same choir, suddenly excited, overlapping, high-pitched"  (text, line 910)
+- "The Music Man"  (text, line 911)
+- "Ladies and gentlemen, musical chairs! When the music stops... sit."  (text, line 911)
+- "a cheerful old game-show host, a little too close to the microphone"  (text, line 911)
+- "The Music Man"  (text, line 912)
+- "the game-show host, sudden and loud"  (text, line 912)
+- "A Gentle Voice"  (text, line 913)
+- "Go on. You always knew you could. Just... flap."  (text, line 913)
+- "a soft, kind, dreamy narrator, almost whispering"  (text, line 913)
+- "The Weatherman"  (text, line 914)
+- "Today's forecast: melons. Heavy melons, with a chance of lead."  (text, line 914)
+- "a chirpy TV weatherman, completely serious about it"  (text, line 914)
 
 ## ten more strange dreams (dreams you play) (sv_livingcity_strangedreams2.lua)
 
@@ -25016,48 +25025,48 @@ Made from version 57dac21c. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): The work at a console begins: cutting it is the Hacker's needle game, mending it the wiring game.
 
-- "the console"  (text, line 311)
-- "The core's console"  (text, line 314)
+- "the console"  (text, line 312)
+- "The core's console"  (text, line 315)
 
 > Note for you (not shown in game): part of: core stages
 
-- "Get to the core's console (marked)"  (text, line 498)
-- "the console"  (text, line 498)
-- "Mend its wiring"  (text, line 499)
-- "Start the core with its button"  (quest step, line 503)
+- "Get to the core's console (marked)"  (text, line 506)
+- "the console"  (text, line 506)
+- "Mend its wiring"  (text, line 507)
+- "Start the core with its button"  (quest step, line 511)
 
 > Note for you (not shown in game): part of: over
 
-- "the city has fallen"  (text, line 516)
+- "the city has fallen"  (text, line 524)
 
 > Note for you (not shown in game): part of: build
 
-- "Go down to the suppression core (marked)"  (quest step, line 524)
-- "Restart the suppression core"  (title, line 529)
-- "The core under the Nexus has stopped. Mend its consoles and start it again."  (description, line 530)
+- "Go down to the suppression core (marked)"  (quest step, line 532)
+- "Restart the suppression core"  (title, line 537)
+- "The core under the Nexus has stopped. Mend its consoles and start it again."  (description, line 538)
 
 > Note for you (not shown in game): part of: core status
 
-- "(the Combine can mend in %d min)"  (message, line 550)
-- "The core is stopped: %d of %d consoles whole%s."  (message, line 552)
-- "The core runs: %d of %d consoles cut%s."  (message, line 554)
-- "The core runs."  (spoken line, line 556)
+- "(the Combine can mend in %d min)"  (message, line 558)
+- "The core is stopped: %d of %d consoles whole%s."  (message, line 560)
+- "The core runs: %d of %d consoles cut%s."  (message, line 562)
+- "The core runs."  (spoken line, line 564)
 
 > Note for you (not shown in game): part of: core
 
-- "Superadmins only."  (text, line 563)
-- "This map has no suppression core."  (text, line 564)
+- "Superadmins only."  (text, line 571)
+- "This map has no suppression core."  (text, line 572)
 
 > Note for you (not shown in game): (pressed again while it is stopped: the Combine's wait is over, so their job can be tried)
 
-- "The core is stopped already: the Combine can mend it now."  (text, line 575)
-- "The core winds down."  (text, line 577)
-- "The core runs already."  (text, line 579)
-- "The core runs again."  (text, line 580)
+- "The core is stopped already: the Combine can mend it now."  (text, line 583)
+- "The core winds down."  (text, line 585)
+- "The core runs already."  (text, line 587)
+- "The core runs again."  (text, line 588)
 
 > Note for you (not shown in game): part of: core
 
-- "Core: stop or start?"  (text, line 582)
+- "Core: stop or start?"  (text, line 590)
 
 ## talking to people (sv_livingcity_talk.lua)
 

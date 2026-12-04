@@ -32,7 +32,6 @@ To add an item: `printf '%s\n' '- [ ] **Topic:** what to try. [needs a person: w
 
 
 ## Added since the cut
-- [ ] **Infestation per district:** leave an infestation alone until its block reads "badly infested" on F2 > The state of the city; does it turn up in the next block after about 20 minutes, and does a powered checkpoint stop it? [needs a person: the pace on the real map]
 - [ ] **The tidied F1 and F2:** as a citizen, a unit, a rebel and the Administrator, does every F2 entry sit where you would look for it, and does F1 > What now? > The state of the city read well? [needs a person: whether it feels right]
 - [ ] **Stand poses:** F1 > Pose > "Stand: pose 1" and "pose 2": what do they look like, so they can be named for it? [needs a person: to see them]
 - [ ] **Testing alone:** F4 > Factions > Admin: testing tools > Testing alone: try the assassination test (her address, the job, the attempt) and the collapse with only you on. [needs a person: the real game]
@@ -106,3 +105,4 @@ To add an item: `printf '%s\n' '- [ ] **Topic:** what to try. [needs a person: w
 - [ ] **The Conga dream and the Bus, with ActMod:** in the Conga dream, do the line's people walk the conga with their feet on the floor, facing the way the line goes? With a second player: does the one in the glow at the tail walk the conga too, and stop on leaving it? On the Bus, how does the Macarena look on people in their seats? [needs a person: the look of it]
 - [ ] **The Dance Marathon, with ActMod:** with a second player in the dream, does the other one floss while walking and jumping, and do your jumps on the beat still count? [needs a person: you never see your own body in the dream, so it takes two]
 - [ ] **The reactor's own sound:** stand at the reactor under the Nexus: Episode One's core loop while it runs; F4 > Admin testing tools > "Core: stop it": the unstable loop instead, and the pounders stop. Loud enough, not too loud, gone by the top of the lift? [needs a person: how it sounds]
+- [ ] **The owner's 4 December pictures:** the disco floor (Dance Marathon, Conga!), the corridor tile (Maze: a line where it repeats?), cracked earth (Crumble), the desk (The Exam); spray the closed eye, the broken shield and the lambda of tallies: size, colours, no white box round them. [needs a person: how they look]
