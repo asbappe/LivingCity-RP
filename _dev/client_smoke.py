@@ -3687,7 +3687,7 @@ if not (LC_CL.DreamArt and LC_CL.DreamArt.cheese and LC_CL.DreamArtMade.cheese ~
 do -- the dreams' grounds (15 November): a material for each, its picture read only when a floor wears it
     local n = 0
     for _ in pairs(LC_CL.DreamArt) do n = n + 1 end
-    if n < 49 then return "dream art: " .. n .. " surfaces listed, fewer than 49" end
+    if n < 56 then return "dream art: " .. n .. " surfaces listed, fewer than 56" end
     if LC_CL.DreamArtMade.ice ~= nil then return "dream art: a ground's picture was read before any floor wore it" end
     local fbcWas = ents.FindByClass
     ents.FindByClass = function(c) if c == "prop_dynamic" then return { { GetMaterial = function() return "!lc_dream_ice" end } } end return {} end

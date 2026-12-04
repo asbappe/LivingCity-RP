@@ -21,17 +21,17 @@ The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a
 ## 2. The nonsense pool (the strange dreams put random textures on random things; the code is in since 4 December: `LC.DreamNonsenseArt`)
 
 - [x] Leopard print (drawn by code, 4 December)
-- [ ] Baked beans
+- [x] Baked beans (drawn by code, 4 December)
 - [x] Television static (drawn by code, 4 December)
-- [ ] A brick wall made of bread
+- [x] A brick wall made of bread (drawn by code, 4 December)
 - [x] Bright blue grass (drawn by code, 4 December)
-- [ ] A sky full of fish
-- [ ] Raw meat marbling
+- [x] A sky full of fish (drawn by code, 4 December)
+- [x] Raw meat marbling (drawn by code, 4 December)
 - [x] Piano keys (drawn by code, 4 December)
-- [ ] Rows of teeth
-- [ ] Googly eyes
+- [x] Rows of teeth (drawn by code, 4 December)
+- [x] Googly eyes (drawn by code, 4 December)
 - [x] Red tartan (drawn by code, 4 December)
-- [ ] Green melon rind (It's Raining Melons)
+- [x] Green melon rind (It's Raining Melons) (drawn by code, 4 December)
 - [ ] Soap bubble film, rainbow swirls (Bubbles)
 
 ## 3. Propaganda banners for the dreams (not tiles; needs code)

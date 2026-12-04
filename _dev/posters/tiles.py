@@ -348,8 +348,183 @@ def bluegrass():
     return to_img(over(base, c.done()))
 
 
+def blob(d, cx, cy, a, b, ang, fill, bend=0.0):
+    """An oval (bend: a kidney), turned."""
+    pts = []
+    ca, sa = math.cos(ang), math.sin(ang)
+    for i in range(28):
+        t = i / 28 * 2 * math.pi
+        px, py = a * math.cos(t), b * math.sin(t) + bend * b * math.cos(t) ** 2
+        pts.append((cx + px * ca - py * sa, cy + px * sa + py * ca))
+    d.polygon(pts, fill=fill)
+
+
+def beans():
+    """Baked beans, in their sauce."""
+    r = np.random.default_rng(101)
+    sauce = noise(102, 2.6, 1, 24)
+    diff, spec = light(sauce, 2.0, shine=0.5, gloss=30)
+    base = ramp(0.3 + 0.6 * diff, [(0, (150, 44, 12)), (1, (214, 86, 26))]) + spec[..., None] * 160
+    c = Canvas()
+    S = c.ss
+    for _ in range(1500):
+        px, py, ang = r.uniform(0, N), r.uniform(0, N), r.uniform(0, 2 * math.pi)
+        a, b, t = r.uniform(19, 25), r.uniform(11, 14), r.uniform(0, 1)
+        col = (int(226 + 20 * t), int(128 + 34 * t), int(58 + 26 * t))
+
+        def one(d, cx, cy, ang=ang, a=a, b=b, col=col):
+            blob(d, cx + 3 * S, cy + 4 * S, a * S, b * S, ang, (96, 26, 8, 150), 0.35)
+            blob(d, cx, cy, a * S, b * S, ang, col + (255,), 0.35)
+            blob(d, cx - math.sin(ang) * b * S * 0.2, cy + math.cos(ang) * b * S * 0.2, a * S * 0.82, b * S * 0.6, ang, tuple(int(v * 0.9) for v in col) + (255,), 0.35)
+            blob(d, cx - a * S * 0.25, cy - b * S * 0.45, a * S * 0.3, b * S * 0.16, -0.5, (255, 232, 190, 200))
+
+        c.each(px, py, 34, one)
+    return to_img(over(base, c.done()))
+
+
+def breadwall():
+    """A brick wall, the bricks loaves of bread, butter for mortar."""
+    c = Canvas((238, 214, 130, 255))
+    S = c.ss
+    d = ImageDraw.Draw(c.im, "RGBA")
+    r = np.random.default_rng(111)
+    for row in range(8):
+        for k in range(-1, 5):
+            x0, y0 = k * 256 + (128 if row % 2 else 0) + 7, row * 128 + 7
+            crust = [(150, 86, 34), (166, 100, 42), (136, 76, 30)][r.integers(0, 3)]
+            box = (x0 * S, y0 * S, (x0 + 242) * S, (y0 + 114) * S)
+            d.rounded_rectangle(box, radius=34 * S, fill=crust + (255,))
+            d.rounded_rectangle((box[0] + 9 * S, box[1] + 12 * S, box[2] - 9 * S, box[3] - 7 * S), radius=27 * S, fill=(226, 190, 128, 255))
+            d.rounded_rectangle((box[0] + 16 * S, box[1] + 20 * S, box[2] - 16 * S, box[3] - 13 * S), radius=22 * S, fill=(240, 216, 164, 255))
+    out = to_arr(wrap_blur(c.done().convert("RGB"), 1.2))
+    crumb = noise(112, 1.2, 30)
+    pores = np.clip((noise(113, 1.6, 24, 140) - 0.62) * 8, 0, 1)
+    pale = (out[..., 2] > 120)[..., None]  # (the crumb, not the crust or the butter)
+    out = np.where(pale, out * (0.9 + 0.14 * crumb[..., None]) * (1 - 0.3 * pores[..., None]), out * (0.84 + 0.3 * crumb[..., None]))
+    return to_img(out)
+
+
+def fishsky():
+    """A sky full of fish."""
+    r = np.random.default_rng(121)
+    cloud = np.clip((noise(122, 3.0, 1, 12) - 0.5) * 3.2, 0, 1)
+    base = ramp(cloud, [(0, (96, 168, 232)), (1, (246, 250, 255))])
+    c = Canvas()
+    S = c.ss
+    spots = []
+    for _ in range(3000):
+        px, py, ln = r.uniform(0, N), r.uniform(0, N), r.uniform(46, 104)
+        if all(math.hypot(min(abs(px - qx), N - abs(px - qx)), min(abs(py - qy), N - abs(py - qy))) > (ln + ql) * 0.62 for qx, qy, ql in spots):
+            spots.append((px, py, ln))
+        if len(spots) >= 46:
+            break
+    cols = [((236, 120, 40), (255, 190, 110)), ((180, 190, 204), (236, 240, 244)), ((214, 60, 60), (255, 150, 130)), ((60, 120, 96), (150, 210, 170)), ((240, 190, 50), (255, 236, 150))]
+    for (px, py, ln) in spots:
+        ang = r.uniform(-0.35, 0.35) + (math.pi if r.random() < 0.5 else 0)
+        dark, pale = cols[r.integers(0, len(cols))]
+
+        def one(d, cx, cy, ln=ln, ang=ang, dark=dark, pale=pale):
+            L = ln * S
+            ca, sa = math.cos(ang), math.sin(ang)
+            P = lambda u, v: (cx + u * L * ca - v * L * sa, cy + u * L * sa + v * L * ca)
+            d.polygon([P(-0.42, 0), P(-0.82, -0.3), P(-0.7, 0), P(-0.82, 0.3)], fill=dark + (255,))
+            d.polygon([P(-0.05, -0.2), P(0.1, -0.42), P(0.28, -0.2)], fill=dark + (255,))
+            blob(d, cx, cy, L * 0.5, L * 0.24, ang, dark + (255,))
+            blob(d, *P(0.02, 0.07), L * 0.42, L * 0.14, ang, pale + (255,))
+            ex, ey = P(0.32, -0.07)
+            d.ellipse((ex - L * 0.05, ey - L * 0.05, ex + L * 0.05, ey + L * 0.05), fill=(255, 255, 255, 255))
+            d.ellipse((ex - L * 0.025, ey - L * 0.025, ex + L * 0.025, ey + L * 0.025), fill=(10, 10, 10, 255))
+
+        c.each(px, py, ln, one)
+    return to_img(over(base, c.done()))
+
+
+def meat():
+    """Raw meat, marbled with fat."""
+    warp = noise(131, 3.0, 1, 8)
+    n1 = noise(132, 2.2, 2, 60)
+    x, y = grid()
+    vein = 1 - np.abs(2 * ((n1 + warp * 1.5 + 0.12 * np.sin((x + y) * 2 * np.pi * 3 / N)) % 1) - 1)
+    fat = np.clip((vein - 0.80) * 9, 0, 1) * np.clip(noise(133, 2.0, 2, 30) * 2 - 0.4, 0, 1)
+    fat = np.maximum(fat, np.clip((noise(134, 2.8, 2, 16) - 0.74) * 10, 0, 1))
+    flesh = ramp(noise(135, 2.4, 1, 40), [(0, (118, 14, 22)), (0.6, (176, 30, 36)), (1, (208, 62, 60))])
+    grainy = 0.92 + 0.14 * noise(136, 1.2, 40)
+    out = flesh * grainy[..., None] * (1 - fat[..., None]) + np.array([246, 226, 206.0]) * fat[..., None]
+    _, spec = light(n1 * 0.3 + fat * 0.02, 2.0, shine=0.35, gloss=24)
+    return to_img(out + spec[..., None] * 200)
+
+
+def teeth():
+    """Rows of teeth: two shut mouths, one above the other."""
+    c = Canvas((206, 96, 110, 255))
+    S = c.ss
+    d = ImageDraw.Draw(c.im, "RGBA")
+    r = np.random.default_rng(141)
+    for row in range(2):
+        mid = row * 512 + 256
+        d.rectangle((0, (mid - 12) * S, N * S, (mid + 12) * S), fill=(72, 14, 24, 255))  # (the dark between them)
+        for k in range(8):
+            for up in (True, False):
+                w, h = 114 + r.uniform(-5, 5), 168 + r.uniform(-14, 14)
+                ivory = (int(244 - r.uniform(0, 12)), int(238 - r.uniform(0, 16)), int(216 - r.uniform(0, 24)))
+                xa = (k * 128 + (128 - w) / 2) * S
+                box = (xa, (mid - 5 - h) * S, xa + w * S, (mid - 5) * S) if up else (xa, (mid + 5) * S, xa + w * S, (mid + 5 + h) * S)
+                d.rounded_rectangle(box, radius=38 * S, fill=tuple(int(v * 0.84) for v in ivory) + (255,))
+                d.rounded_rectangle((box[0] + 8 * S, box[1] + 8 * S, box[2] - 14 * S, box[3] - 14 * S), radius=30 * S, fill=ivory + (255,))
+                d.rounded_rectangle((box[0] + 22 * S, box[1] + 30 * S, box[0] + 38 * S, box[3] - 50 * S), radius=8 * S, fill=(255, 255, 250, 150))
+    out = to_arr(wrap_blur(c.done().convert("RGB"), 0.8))
+    out *= (0.92 + 0.12 * noise(142, 2.4, 1, 30))[..., None]
+    return to_img(out)
+
+
+def googly():
+    """Googly eyes, on felt."""
+    r = np.random.default_rng(151)
+    felt = noise(152, 1.0, 30)
+    base = np.array([108, 54, 150.0]) * (0.82 + 0.3 * felt)[..., None]
+    c = Canvas()
+    S = c.ss
+    spots = []
+    for _ in range(6000):
+        px, py = r.uniform(0, N), r.uniform(0, N)
+        rad = r.uniform(52, 92) if len(spots) < 14 else r.uniform(20, 48)
+        if all(math.hypot(min(abs(px - qx), N - abs(px - qx)), min(abs(py - qy), N - abs(py - qy))) > rad + qr + 5 for qx, qy, qr in spots):
+            spots.append((px, py, rad))
+    for (px, py, rad) in spots:
+        a, off = r.uniform(0, 2 * math.pi), r.uniform(0.15, 0.42)
+
+        def one(d, cx, cy, rad=rad, a=a, off=off):
+            R = rad * S
+            d.ellipse((cx - R + 4 * S, cy - R + 6 * S, cx + R + 4 * S, cy + R + 6 * S), fill=(30, 10, 50, 130))
+            d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(24, 24, 28, 255))
+            d.ellipse((cx - R * 0.93, cy - R * 0.93, cx + R * 0.93, cy + R * 0.93), fill=(250, 250, 250, 255))
+            qx, qy, pr = cx + math.cos(a) * R * off, cy + math.sin(a) * R * off, R * 0.5
+            d.ellipse((qx - pr, qy - pr, qx + pr, qy + pr), fill=(12, 12, 14, 255))
+            d.ellipse((cx - R * 0.6, cy - R * 0.72, cx - R * 0.18, cy - R * 0.44), fill=(255, 255, 255, 190))
+
+        c.each(px, py, rad + 8, one)
+    return to_img(over(base, c.done()))
+
+
+def melonrind():
+    """Watermelon rind: dark jagged stripes on green."""
+    x, y = grid()
+    jag = noise(161, 1.8, 6, 80) - 0.5
+    wob = noise(162, 3.0, 1, 5) - 0.5
+    stripe = np.sin(x * 2 * np.pi * 7 / N + jag * 5.5 + wob * 3.0 + np.sin(y * 2 * np.pi * 9 / N) * 0.6)
+    dark = np.clip(stripe * 3 + 0.4, 0, 1)
+    mott = noise(163, 2.0, 4, 90)
+    lightg = ramp(mott, [(0, (96, 160, 70)), (1, (150, 200, 104))])
+    darkg = ramp(mott, [(0, (12, 58, 24)), (1, (34, 96, 40))])
+    out = lightg * (1 - dark[..., None]) + darkg * dark[..., None]
+    diff, spec = light(noise(164, 3.2, 1, 6), 0.6, shine=0.25, gloss=20)
+    return to_img(out * (0.8 + 0.3 * diff[..., None]) + spec[..., None] * 160)
+
+
 TILES = {"clocks": clocks, "canvas": canvas, "molasses": molasses, "exampaper": exampaper,
-         "leopard": leopard, "static": static, "tartan": tartan, "piano": piano, "bluegrass": bluegrass}
+         "leopard": leopard, "static": static, "tartan": tartan, "piano": piano, "bluegrass": bluegrass,
+         "beans": beans, "breadwall": breadwall, "fishsky": fishsky, "meat": meat, "teeth": teeth, "googly": googly,
+         "melonrind": melonrind}
 
 
 SMALL = {"static": 72}
