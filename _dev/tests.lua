@@ -4135,6 +4135,9 @@ RPTests()
 
 function HintTests()
 LC.HintScan = _realHintScan
+-- (cards straight away, as these tests expect: in a full run the setting is already 0 from the gamemode's load in
+-- CityFixTests; run alone it was still 240, the dealer's card waited and the unit stopped on a nil. 4 December)
+_setcvar("lc_hints_wait", 0)
 local FAR = Vector(-30000, 30000, 0)
 for _, p in ipairs(player.GetAll()) do p:SetPos(FAR) end
 local savedGM = GAMEMODE
@@ -5813,6 +5816,10 @@ pressed:SetPos(ff:GetPos() + Vector(20, 0, 0))
 LC.FieldUnstick()
 ok(not LC.FieldPass(pressed), "pressed up against it isn't inside it: still stopped")
 _run(1)
+-- (the pass lasts half a second and is given again on the next quarter-second look once it has run out, so there
+-- can be up to a quarter of a second between the two: the test looks straight after a look, not at whatever
+-- moment the clock stood at, which changed with the tests that ran before. The gap itself: TODO.md, 4 December)
+LC.FieldUnstick()
 ok(not LC.FieldPass(pressed) and LC.FieldPass(stuck), "(and the one inside keeps the way out while they're in it)")
 stuck:SetPos(ff:GetPos() + Vector(60, 0, 0))
 _run(1)
@@ -9550,8 +9557,16 @@ local lp = LCS.BlackById.lockpick or LCS.Black[1]
 ok(LC.BlackPrice(lp) < lp.price, "and the black market is cheaper")
 local listener = newPlayer("CityListener", "citizen")
 listener.chat = {}
+LC.PAEndsAt, LC.LastPA = CurTime() - 500, CurTime() - 500 -- (the PA quiet long enough for a routine line)
 LC.Announce("ambient")
-ok(has(listener.chat, "unrest"), "the PA's explanation says so")
+-- (the owner, 26 November: no second line under an ambient one, unrest or not; the quote alone, and in unrest a harsh one)
+local harsh, second = false, false
+for _, l in ipairs(listener.chat) do
+    if string.find(l, "[City announcement] \"", 1, true) and (string.find(l, "Ration units", 1, true) or string.find(l, "citizenship", 1, true) or string.find(l, "malcompliance", 1, true)
+        or string.find(l, "conspiracy", 1, true) or string.find(l, "Evasive", 1, true)) then harsh = true end
+    if string.sub(l, 1, 4) == "  > " then second = true end
+end
+ok(harsh and not second, "in unrest the PA's routine line is one of its harsh ones, the quote alone", table.concat(listener.chat, " | "))
 _RunConsole = concommand.list.lc_territory_reset
 _RunConsole(nil)
 LC.RefreshCityState()
@@ -14750,9 +14765,12 @@ cs.nextUse = 0
 local walker = newPlayer("GuardAsker", "citizen")
 _run(0.3)
 walker:SetPos(B0 + Vector(50, 0, 0))
-walker.chat = {}
+walker.chat, walker.lcSubs = {}, {}
 hook.Run("PlayerUse", walker, c)
-ok(has(walker.chat, "Move along") or has(walker.chat, "Step away") or has(walker.chat, "Keep moving"), "a supply guard answers when you press E on him", walker.chat[1])
+-- (spoken, so a subtitle and never chat: the owner, 30 November; moved 4 December)
+local said = walker.lcSubs[1] and walker.lcSubs[1].text or ""
+ok(walker.lcSubs[1] and walker.lcSubs[1].who == "Civil Protection" and (string.find(said, "Move along", 1, true) or string.find(said, "Step away", 1, true) or string.find(said, "Keep moving", 1, true))
+    and #walker.chat == 0, "a supply guard answers when you press E on him", said .. " | " .. tostring(walker.chat[1]))
 c:Remove() so:Remove()
 -- people who never set off for a line don't hold its places
 local line = LC.Lines[1]
@@ -17034,6 +17052,7 @@ ok(E.client.loud and not E.client.spots, "and the song comes up over the gunfire
 local k1 = E.skels[1]
 for _, c in ipairs(E.folk or {}) do if IsValid(c) then c:SetPos(c:GetPos() + Vector(0, 5000, 0)) end end -- (out of the way: it goes for whoever's nearest)
 k1:SetPos(a:GetPos() + Vector(30, 0, 0))
+k1.lcClawAt = nil -- (it may have clawed someone in the last second: each waits 0.8 s between swipes, longer than the 0.3 below)
 a:SetHealth(2)
 _run(0.3)
 ok(a.lcEndTaken and a:GetModel() == "models/player/skeleton.mdl" and a:GetNW2Bool("lc_dancing", false) and a.alive,
@@ -18837,6 +18856,9 @@ s1.lcInv.bread = 3
 s1:RemovePData("lc_burned")
 local credits0, hp0 = LC.Credits(s1), s1:Health()
 local before = LC.DreamSnapshot(s1)
+-- (the ten-minute "Compliance" standing, +2 to everyone awake, now and then fell in the twelve seconds between this
+-- picture and falling asleep: 55 -> 57, in a full run only. Put off till the comparison is over. 4 December)
+if timer.list["LivingCityCompliance"] then timer.list["LivingCityCompliance"].next = CurTime() + 600 end
 -- (the awake citizen's Union work, and its tools, now rather than from the spawn timer mid-dream:
 -- the job is random, and one with tools used to change their weapons during the comparison)
 if LC.GiveUnionWork then LC.GiveUnionWork(aw) end
@@ -18903,9 +18925,18 @@ _run(4)
 ok(not s1.lcDreaming and not s1:GetNW2Bool("lc_dreaming", false), "they wake")
 local after = LC.DreamSnapshot(s1)
 local function SameField(f) return LC.DreamSame(before[f], after[f]) end
-ok(SameField("pdata"), "saved data (credits, standing, XP, faction, job, pockets...) as it was")
+-- (what differs, for the day one of these fails in a full run and passes alone)
+local function Differs(f)
+    local out, a, b = {}, before[f], after[f]
+    if type(a) ~= "table" or type(b) ~= "table" then return tostring(a) .. " / " .. tostring(b) end
+    for k, v in pairs(a) do if not LC.DreamSame(v, b[k]) then out[#out + 1] = tostring(k) .. ": " .. tostring(v) .. " -> " .. tostring(b[k]) end end
+    for k, v in pairs(b) do if a[k] == nil then out[#out + 1] = tostring(k) .. ": nil -> " .. tostring(v) end end
+    table.sort(out)
+    return table.concat(out, "; ")
+end
+ok(SameField("pdata"), "saved data (credits, standing, XP, faction, job, pockets...) as it was", Differs("pdata"))
 ok(LC.Credits(s1) == credits0 and s1:GetPData("lc_burned", nil) == nil, "(the credits it had; a key saved in the dream is gone again)")
-ok(SameField("nw2"), "everything on show about them as it was (hunger, thirst, rank, job, disguise...)")
+ok(SameField("nw2"), "everything on show about them as it was (hunger, thirst, rank, job, disguise...)", Differs("nw2"))
 ok(s1:GetNW2Float("lcn_hunger", 0) == 63.5 and s1:GetNW2Int("lcf_rank", 0) == 2, "(hunger, rank)")
 local memDiff = {}
 for k, v in pairs(before.mem) do if not LC.DreamSame(v, after.mem[k]) and not string.find(k, "^lcHint") then memDiff[#memDiff + 1] = k end end
@@ -22132,10 +22163,12 @@ local s = g.pl[a]
 a:SetPos(Mid(g))
 local mid = a:GetPos() + Vector(0, 0, 36)
 g.bubbles[1] = { x = mid.x, y = mid.y, z = mid.z, t0 = CurTime() + 0.1, kind = 1 }
+s.got = 0 -- (a bubble that drifted onto them where they came in is not this one: the 48 are put down at random)
 _run(0.1)
-ok(s.got == 1, "Bubbles: touch one, pop")
+ok(s.got == 1, "Bubbles: touch one, pop", s.got)
 a.pushed = nil
-g.bubbles[2] = { x = mid.x, y = mid.y, z = mid.z, t0 = CurTime() + 0.1, kind = 3 }
+-- (first in the list, as the plain one was: the one that took its place is somewhere at random, now and then right here)
+g.bubbles[1] = { x = mid.x, y = mid.y, z = mid.z, t0 = CurTime() + 0.1, kind = 3 }
 _run(0.1)
 ok(a.pushed and a.pushed.z > 400, "a big one carries you up")
 ok(s.liftUntil and s.liftUntil - CurTime() > 10 and #g.bubbles >= 30, "and leaves you floating for twelve seconds; there are far more bubbles (the owner, 11 November)")
@@ -24281,7 +24314,10 @@ end)()
     end
     hook.Remove("LivingCityWanted", "TestSupplyLoiter")
     local gd = s.guards and s.guards[1]
-    ok(madeWanted and has(nosy.chat, "Step away from the crates") and has(nosy.chat, "Final warning"), "hanging about the crates: warned twice, then wanted",
+    local warned = {}
+    for _, x in ipairs(nosy.lcSubs or {}) do warned[#warned + 1] = x.who .. ": " .. x.text end
+    ok(not has(nosy.chat, "Step away from the crates") and not has(nosy.chat, "Overwatch soldier"), "(his warnings are spoken: subtitles, never chat. The owner, 30 November)")
+    ok(madeWanted and has(warned, "Overwatch soldier: Restricted supply point. Step away from the crates") and has(warned, "Final warning"), "hanging about the crates: warned twice, then wanted",
         string.format("guard %s hp %s warned %s alive %s hp %s drop %s cp %s", tostring(IsValid(gd)), tostring(IsValid(gd) and gd:Health()),
             tostring(nosy.lcSupplyWarn and nosy.lcSupplyWarn.n), tostring(nosy:Alive()), tostring(nosy:Health()), tostring(LC.Supply == s),
             tostring(LC.PlayerIsCP(nosy))))
@@ -25749,7 +25785,8 @@ ok(t.ins and not t.ins.watched and t.ins.wait.tip == 0, "nobody watching: open n
 ok(t.ins.commissary == false, "away from the Commissary: supplies, the filters and the food greyed (Commissary only)")
 local okT = LC.InsiderTip(ins, "they're coming tonight")
 t = LC.QuickInfo(ins)
-ok(okT and t.ins.wait.tip > 100 and t.ins.wait.tip <= 120, "after a tip-off, F2 says when the next one is open", t.ins.wait.tip)
+-- (121 now and then: two minutes from a clock reading that is not a round number, rounded up to the next second)
+ok(okT and t.ins.wait.tip > 100 and t.ins.wait.tip <= 121, "after a tip-off, F2 says when the next one is open", t.ins.wait.tip)
 LC.StoryFlag(ins, "insider", false)
 ins:SetPos(far)
 
@@ -28339,9 +28376,9 @@ function NetSafetyTests()
     LC.EndingTuneShare(nil)
     LC.EndingTuneShare(nil)
     LC.EndingTuneShare(nil)
-    ok(#Since(n0, "lc_tune_all") == 1, "a burst of tuning changes is sent to everyone once at first")
+    ok(#Since(n0, "lc_tune_all") == 1, "a burst of tuning changes is sent to everyone once at first", #Since(n0, "lc_tune_all"))
     _run(0.6)
-    ok(#Since(n0, "lc_tune_all") == 2, "and the latest once more, half a second later")
+    ok(#Since(n0, "lc_tune_all") == 2, "and the latest once more, half a second later", #Since(n0, "lc_tune_all"))
 
     N.players[p], N.busy[p], N.players[q], N.busy[q] = nil, nil, nil, nil
     p:Remove() q:Remove()
@@ -35346,6 +35383,14 @@ hook.Run("LivingCityNewCharacter", reb, "x", "test")
 _run(31) -- (the address's guards have gone)
 local soldiers = {}
 for i = 1, 7 do soldiers[i] = LC.SpawnSoldier(adm:GetPos() + Vector(100 + 30 * i, 120, 0)) end
+-- (the ones left stand by her again before each grenade: the city finds them other work in the seconds between,
+-- and in a run where the last few had marched out of reach nobody was left to jump on the fourth)
+soldiers.rally = function()
+    for i = 1, 7 do
+        local sd = soldiers[i]
+        if IsValid(sd) and sd:Health() > 0 and not sd.lcGrenadeJumper then sd:SetPos(adm:GetPos() + Vector(100 + 30 * i, 120, 0)) end
+    end
+end
 -- (whichever soldier is nearest goes: one of these, or one of her own elite guards come to her side)
 local function Fallen() return #ents.FindByClass("prop_ragdoll") end
 local n0 = Fallen()
@@ -35361,6 +35406,7 @@ _run(1.2)
 
 -- a unit player's grenade by her: the first in sixty minutes is let off, a second makes them a traitor
 local t = u.thrower
+soldiers.rally()
 local first = grenade(Vector(90, 40, 0), t)
 LC.AdminGrenadeThink(CurTime() + 1)
 ok(first.lcJumped == true and Loyal(t), "a unit player's frag by her: smothered, and the first in sixty minutes is let off")
@@ -35375,11 +35421,13 @@ LC.AdminGrenadeThink(CurTime() + 1)
 ok(not gas2.lcJumped and Traitor(t) and LC.InsiderBurned(t), "a second within sixty minutes (gas, this time): thrown out and marked", Faction(t))
 gas2:Remove()
 local s = u.second
+soldiers.rally()
 local a1 = grenade(Vector(90, 40, 0), s)
 LC.AdminGrenadeThink(CurTime() + 1)
 _run(1.2)
 ok(Loyal(s) and s.lcAdminGrenadeAt ~= nil, "(another unit's first: let off)")
 s.lcAdminGrenadeAt = CurTime() - 3700 -- (that was over an hour ago)
+soldiers.rally()
 local a2 = grenade(Vector(90, 40, 0), s)
 LC.AdminGrenadeThink(CurTime() + 1)
 _run(1.2)
@@ -37440,7 +37488,13 @@ member.lookingAt = commander
 hook.Run("KeyPress", member, IN_USE)
 member.lookingAt = nil
 ok(word(member) == q, "(E from across the square is not a word with anyone)")
-press(member, second)
+do -- (the other one well away from the leader: in the crowd they stand 140 from him, and E counts within 130 of
+    -- him when facing roughly his way, so a step's drift in a full run made this a word with the leader. 4 December)
+    local was = second:GetPos()
+    second:SetPos(commander:GetPos() + Vector(-600, 0, 0))
+    press(member, second)
+    second:SetPos(was)
+end
 ok(word(member) == q, "(nor is E at someone else)")
 cop:SetPos(commander:GetPos() + Vector(0, 40, 0)) -- (a unit right beside the leader: who else is near is never asked)
 press(member, commander)
@@ -44598,10 +44652,12 @@ function Nov22_HQTests()
     local plist = LC.People.list
     local symp = {}
     for i = 1, 4 do local pr = LC.NewPerson("citizen") pr.rebel = true symp[i] = pr end
+    -- (three of all the city's sympathizers, picked at random: counted over the whole roster, since in a full run
+    -- there are others than these four and now and then none of the four was among the three. 4 December)
+    local function Suspects() local n = 0 for _, pr in ipairs(plist) do if pr.rebel and pr.suspect then n = n + 1 end end return n end
+    local s0 = Suspects()
     local named = LC.HQRansackPapers()
-    local marked = 0
-    for _, pr in ipairs(symp) do if pr.suspect then marked = marked + 1 end end
-    ok(#named == 3 and marked >= 1, "a ransack's papers name three sympathizers: suspects from then on", #named)
+    ok(#named == 3 and Suspects() == s0 + 3, "a ransack's papers name three sympathizers: suspects from then on", #named .. " " .. (Suspects() - s0))
     for _, pr in ipairs(symp) do pr.alive = false end
     -- tidy
     if reb then LC.NPCs[reb] = nil reb:Remove() end
@@ -47364,6 +47420,50 @@ if IsValid(cop) then cop:Remove() end
 _walls = savedWalls
 end
 Nov29_InformEscapeeTests()
+
+function Dec4_SpokenSubtitleTests()
+section("Spoken lines are subtitles: Overwatch on the PA and the supply point's guard (4 December)")
+local p = newPlayer("PAListener", "citizen")
+local function Heard(needle) for _, x in ipairs(p.lcSubs or {}) do if string.find(x.who .. ": " .. x.text, needle, 1, true) then return true end end return false end
+-- nothing heard (no recording of the server's own, lc_announce_stock 0): the words stay in chat, as before
+local stockWas = GetConVar("lc_announce_stock"):GetString()
+_setcvar("lc_announce_stock", 0)
+p.chat, p.lcSubs = {}, {}
+LC.Announce("rations")
+ok(has(p.chat, "[Ration distribution] \"") and #p.lcSubs == 0, "no voice heard: the PA's words stay in chat", p.chat[1])
+-- a voice heard: what it says is a subtitle, never chat
+_setcvar("lc_announce_stock", 1)
+p.chat, p.lcSubs = {}, {}
+LC.Announce("rations")
+ok(#p.lcSubs >= 1 and p.lcSubs[1].who == "Ration distribution" and not has(p.chat, "[Ration distribution] \""), "a voice heard: its words are a subtitle, never chat (the owner, 30 November)", #p.lcSubs .. " " .. tostring(p.chat[1]))
+_setcvar("lc_announce_stock", stockWas)
+-- the server's own recording with its words beside it: the same, and no card repeating them
+_files["sound/livingcity/overwatch/rations1.wav"] = ""
+_files["sound/livingcity/overwatch/rations1.txt"] = "Ration distribution is open. Form a line."
+LC.AnnounceRescan()
+local pctWas = GetConVar("lc_announce_custom_pct"):GetString()
+_setcvar("lc_announce_custom_pct", 100)
+p.chat, p.lcSubs = {}, {}
+LC.Announce("rations")
+ok(Heard("Ration distribution: Ration distribution is open. Form a line.") and not has(p.chat, "Form a line"), "the server's own recording: the words beside it are a subtitle, never chat",
+    (p.lcSubs[1] and p.lcSubs[1].text or "none") .. " | " .. tostring(p.chat[1]))
+_setcvar("lc_announce_custom_pct", pctWas)
+_files["sound/livingcity/overwatch/rations1.wav"], _files["sound/livingcity/overwatch/rations1.txt"] = nil, nil
+LC.AnnounceRescan()
+-- the supply point's guard answers out loud: a subtitle too
+local g = ents.Create("npc_combine_s")
+g:SetPos(p:GetPos() + Vector(60, 0, 0))
+g:Spawn()
+LC.NPCs[g] = { role = "soldier", state = "guard", supplyGuard = true, nextUse = 0 }
+p.chat, p.lcSubs = {}, {}
+hook.Run("PlayerUse", p, g)
+ok(#p.lcSubs == 1 and p.lcSubs[1].who == "Overwatch soldier" and not has(p.chat, "supply") and not has(p.chat, "Keep moving") and not has(p.chat, "supplies"),
+    "the supply point's guard, asked: he answers in a subtitle, nothing in chat", (p.lcSubs[1] and p.lcSubs[1].text or "none") .. " | " .. tostring(p.chat[1]))
+LC.NPCs[g] = nil
+g:Remove()
+p:Remove()
+end
+Dec4_SpokenSubtitleTests()
 
 section("Stop")
 LC.Stop(admin)

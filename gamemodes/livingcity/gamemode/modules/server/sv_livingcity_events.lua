@@ -242,18 +242,22 @@ function LC.Announce(kind, path, detail)
         net.WriteFloat(LC.AnnounceKnownSecs and LC.AnnounceKnownSecs(heard) or 0)
         net.Broadcast()
     end
-    -- and in chat, what it said and what it means
+    -- what it said and what it means. Words a voice spoke are a subtitle, never chat (the owner, 30 November:
+    -- "voice line subtitles should NOT show in chat"); with no voice heard (lc_announce_stock 0 and no
+    -- recording of the server's own) they stay in chat, as before.
     local key = string.match(path, "([^/]+)%.wav$") or ""
     local says = subtitle or SAYS[key]
     local title = TITLES[kind] or TITLES.ambient
+    local spoken = says and not herTurn and heard ~= "" and LC.Subtitle ~= nil
+    if spoken then LC.Subtitle(player.GetAll(), title, says, LC.AnnounceKnownSecs and LC.AnnounceKnownSecs(heard) or nil) end
     for _, ply in ipairs(player.GetAll()) do
-        if says then ply:ChatPrint("[" .. title .. "] \"" .. says .. "\"") end
+        if says and not spoken then ply:ChatPrint("[" .. title .. "] \"" .. says .. "\"") end
         local ok, means = LC.Try(function() return detail or (MEANS[kind] and MEANS[kind](ply)) end)
         -- the plain-words explanation only the first few times each player hears it (sv_livingcity_learning.lua)
         if ok and means and not detail and LC.PAExplainDue and not LC.PAExplainDue(ply, kind) then means = nil end
         if ok and means then ply:ChatPrint("  > " .. means) end
         -- and on the screen, where it won't scroll away (sv_livingcity_notices.lua)
-        local text = (ok and means) or (says and ("\"" .. says .. "\"")) or nil
+        local text = (ok and means) or (says and not spoken and ("\"" .. says .. "\"")) or nil -- (not the subtitle's words a second time)
         if text and LC.Notice and kind ~= "ambient" then LC.Notice(ply, "event", title, text) end
     end
 end

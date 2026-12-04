@@ -3243,12 +3243,12 @@ hook.Add("PlayerUse", "LivingCityUse", function(ply, ent)
         local soldier = st.role == "soldier"
         if LC.PlayerIsCP(ply) or (LC.DisguisedAsCP and LC.DisguisedAsCP(ply)) then
             ent:EmitSound(soldier and "npc/combine_soldier/vo/affirmative.wav" or "npc/metropolice/vo/affirmative.wav", 75)
-            ply:ChatPrint("[Civil Protection] \"Supply point secure. Hold the perimeter until the load moves on.\"")
+            LC.Subtitle(ply, soldier and "Overwatch soldier" or "Civil Protection", "Supply point secure. Hold the perimeter until the load moves on.")
         else
             ent:EmitSound(soldier and Pick({ "npc/combine_soldier/vo/contained.wav", "npc/combine_soldier/vo/affirmative2.wav" })
                 or Pick({ "npc/metropolice/vo/movealong.wav", "npc/metropolice/vo/movealong3.wav", "npc/metropolice/vo/keepmoving.wav" }), 75)
-            ply:ChatPrint("[Civil Protection] \"" .. Pick({ "Restricted supply point. Move along.", "Step away from the supplies, citizen.",
-                "Nothing here for you. Keep moving." }) .. "\"")
+            LC.Subtitle(ply, soldier and "Overwatch soldier" or "Civil Protection", Pick({ "Restricted supply point. Move along.",
+                "Step away from the supplies, citizen.", "Nothing here for you. Keep moving." }))
         end
         return
     end

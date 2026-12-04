@@ -310,7 +310,9 @@ def find_target(t, args):
 # A top-level setting the tests after it rely on: _setcvar("name", 0). Only with the value written out.
 # A line that puts a setting back from a local (_setcvar("lc_rebels", rebelsWas)) is not kept: the local is
 # not in the masked copy, so the line blanked the setting for everything after it (job games off, 15 November).
-SETTING_LINE = re.compile(r'^_setcvar\(\s*"[^"]+"\s*,\s*(-?\d+(\.\d+)?|"[^"]*"|true|false)\s*\)\s*(--.*)?$')
+# Several on one line count too (tests.lua has `_setcvar("lc_hints_wait", 0) _setcvar("lc_pa_explain", 0) ...`: left
+# out, the tips unit run alone waited four minutes for a card and stopped on a nil. 4 December).
+SETTING_LINE = re.compile(r'^(_setcvar\(\s*"[^"]+"\s*,\s*(-?\d+(\.\d+)?|"[^"]*"|true|false)\s*\)\s*)+(--.*)?$')
 
 
 def setting_line(line):

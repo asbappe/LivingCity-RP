@@ -194,7 +194,13 @@ end
 timer = { list = {}, simple = {} }
 -- (timers that are due fire in the order they were made, the same on every run: see hook.Run)
 local timerSeq = 0
-function timer.Create(name, delay, reps, fn) timerSeq = timerSeq + 1 timer.list[name] = { delay = delay, fn = fn, next = now + delay, seq = timerSeq } end
+-- (reps as in the game: 0 goes on for ever, N fires N times and the timer is gone. Until 4 December every timer
+-- here went on for ever, so a one-shot the game makes kept firing in the tests and never did in the game.)
+function timer.Create(name, delay, reps, fn)
+    timerSeq = timerSeq + 1
+    reps = tonumber(reps) or 0
+    timer.list[name] = { delay = delay, fn = fn, next = now + delay, seq = timerSeq, reps = reps > 0 and math.floor(reps) or nil }
+end
 function timer.Remove(name) timer.list[name] = nil end
 function timer.Simple(d, fn) table.insert(timer.simple, { at = now + d, fn = fn }) end
 function _runtimers()
@@ -203,7 +209,12 @@ function _runtimers()
     table.sort(due, function(a, b) return (timer.list[a].seq or 0) < (timer.list[b].seq or 0) end)
     for _, name in ipairs(due) do
         local t = timer.list[name]
-        if t and now + TIME_EPS >= t.next then t.next = now + t.delay; t.fn() end
+        if t and now + TIME_EPS >= t.next then
+            t.next = now + t.delay
+            -- (its last time: gone before it runs, so one it makes again under the same name inside stays)
+            if t.reps then t.reps = t.reps - 1 if t.reps <= 0 and timer.list[name] == t then timer.list[name] = nil end end
+            t.fn()
+        end
     end
     local due = {}
     for i = #timer.simple, 1, -1 do
