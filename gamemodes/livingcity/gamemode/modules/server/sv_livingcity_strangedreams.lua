@@ -945,6 +945,20 @@ LC.DreamMaterials = { "models/wireframe", "debug/env_cubemap_model", "models/sha
     "models/props_combine/portalball001_sheet", "models/props_combine/com_shield001a", "models/props_c17/frostedglass_01a", "models/props_lab/tank_glass001",
     "models/props_combine/tprings_globe", "models/rendertarget", "brick/brick_model", "models/flesh", "phoenix_storms/stripes", "phoenix_storms/wire/pcb_green",
     "phoenix_storms/wire/pcb_red", "phoenix_storms/gear", "hunter/myplastic", "models/xqm/lightlinesred_tool", "models/props_c17/paper01" }
+-- The gamemode's own nonsense (the owner, 13 November: "surely there are some custom textures that could be
+-- used?"; drawn 4 December, _dev/posters/tiles.py): tiles in materials/livingcity/dreams/ that a strange
+-- dream may put on a thing as it does Garry's Mod's own. Each is optional: only those on the server are in
+-- the draw, and each is as likely as any one of the stock materials.
+LC.DreamNonsenseArt = { "leopard", "static", "tartan", "piano", "bluegrass" }
+function LC.DreamMaterialPool()
+    local pool = {}
+    for _, m in ipairs(LC.DreamMaterials) do pool[#pool + 1] = m end
+    for _, name in ipairs(LC.DreamNonsenseArt) do
+        local m = LC.DreamArt(name)
+        if m ~= "models/debug/debugwhite" then pool[#pool + 1] = m end
+    end
+    return pool
+end
 LC.StrangeAll = {}
 local function Strange(id)
     if next(LC.StrangeAll) == nil then
@@ -963,13 +977,15 @@ end
 function LC.DreamNonsense(g)
     if not g or g.stopped then return 0 end
     local n = 0
+    local pool
     for _, e in ipairs(g.ents or {}) do
         if IsValid(e) and not e.lcNonsenseSeen then
             e.lcNonsenseSeen = true
             local facey = e.lcDreamActor and LC.DreamFacey(e.GetModel and e:GetModel())
             if facey and math.random() < LC.DreamFaces then e:SetNW2Bool("lc_dream_face", true) n = n + 1 end
             if not e.lcKeepLook and (e.lcDreamActor or not facey) and math.random() < LC.DreamRetexture and e.SetMaterial then
-                e:SetMaterial(LC.DreamMaterials[math.random(#LC.DreamMaterials)])
+                pool = pool or LC.DreamMaterialPool()
+                e:SetMaterial(pool[math.random(#pool)])
                 n = n + 1
             end
             local fx = (e.lcDreamActor or not e.lcKeepLook) and LC.DreamFxRoll() or 0 -- (not the floor)

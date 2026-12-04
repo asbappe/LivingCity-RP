@@ -13,6 +13,9 @@ const words = w => {
   const s = scrawl(w).replace(/<g [^>]*filter="url\(#over\)">.*?<\/g>/, '');
   return `<g opacity=".2" filter="url(#haze)">${s.replace(/ filter="url\(#spray\)"/, '')}</g>` + s;
 };
+// a marker pen: a thin line, no haze, no runs
+const marker = w => scrawl(w).replace(/<g [^>]*filter="url\(#over\)">.*?<\/g>/, '').replace(/<\/g><path d="M[^>]*\/>(?:<path d="M[^>]*\/>)*<\/g>$/, '</g></g>')
+  .replace(/stroke-width="([\d.]+)">/, (m, v) => `stroke-width="${(v * 0.62).toFixed(2)}">`);
 const run = (x, y, len, w, col) => `<path d="M${x},${y} L${x},${y + len}" ${st(col)} stroke-width="${w}" filter="url(#spray)"/>`;
 // neat stencilled letters: a heavy type, each letter cut through by the stencil's bridge
 function stencil(txt, cx, y, size, col, id) {
@@ -25,7 +28,7 @@ function stencil(txt, cx, y, size, col, id) {
 }
 
 // (drawn on a 768 grid, as the posters' sprayed words are; SHRINK: brought in from the edges, so nothing is cut off)
-const SHRINK = { resident: 0.9, counted: 0.86 };
+const SHRINK = { resident: 0.9, counted: 0.86, who: 0.9 };
 const MARKS = {
   // "RESIDENT 0431", neat and official, struck through; HAS A NAME by hand under it
   resident: () => stencil('RESIDENT', 384, 236, 124, NAVY, 'm1') + stencil('0431', 384, 400, 180, NAVY, 'm2') +
@@ -41,6 +44,18 @@ const MARKS = {
     const figure = `<circle cx="384" cy="352" r="62" fill="${BLACK}"/><path d="M262,596 Q270,446 384,430 Q498,446 506,596Z" fill="${BLACK}"/>`;
     return `<g opacity=".22" filter="url(#over)">${panes}</g><g filter="url(#spray)">${panes}</g><g filter="url(#spray)">${figure}</g>` +
       run(230, 596, 54, 8, YELLOW) + run(470, 596, 88, 9, YELLOW) + run(548, 596, 40, 7, YELLOW);
+  },
+  // a marker pen at shoulder height, the question mark gone over three times
+  who: () => marker(['WHO IS', 330, 300, 190, 0, BLACK]) + marker(['0398', 320, 520, 190, 0, BLACK]) +
+    marker(['?', 660, 520, 250, 0, BLACK]) + marker(['?', 666, 514, 250, 0, BLACK]) + marker(['?', 656, 526, 250, 0, BLACK]),
+  // the ration line: seven alike, the fourth painted out
+  ration: () => {
+    const man = x => `<circle cx="${x}" cy="300" r="27"/><path d="M${x - 34},520 L${x - 34},372 Q${x - 34},338 ${x},338 Q${x + 34},338 ${x + 34},372 L${x + 34},520Z"/>`;
+    let men = '';
+    for (let i = 0; i < 7; i++) if (i !== 3) men += man(84 + i * 100);
+    const out = `<path d="M338,246 L432,252 L436,540 L330,534Z" fill="${RUST}"/>`;
+    return `<g fill="${NAVY}" opacity=".22" filter="url(#over)">${men}</g><g fill="${NAVY}" filter="url(#spray)">${men}</g>` +
+      `<g opacity=".25" filter="url(#over)">${out}</g><g filter="url(#brush)">${out}</g>` + run(352, 532, 80, 10, RUST) + run(404, 536, 46, 8, RUST);
   },
 };
 

@@ -45,6 +45,11 @@ for _, name in ipairs({ "ice", "chintz", "eyepaper", "eyes", "mud", "dirt", "san
     "clocks", "canvas", "molasses", "exampaper" }) do
     LC_CL.DreamArt[name] = { "livingcity/dreams/" .. name .. ".jpg", 0.25, true }
 end
+-- (the nonsense pool: tiles a strange dream may put on any thing, at the picture's own size; the server's
+-- list, LC.DreamNonsenseArt in sv_livingcity_strangedreams.lua)
+for _, name in ipairs({ "leopard", "static", "tartan", "piano", "bluegrass" }) do
+    LC_CL.DreamArt[name] = { "livingcity/dreams/" .. name .. ".jpg", 1, true }
+end
 LC_CL.DreamArtMade = {}
 -- Reads one picture into its material (once: a picture that isn't there stays plain white).
 function LC_CL.LoadDreamArt(name)

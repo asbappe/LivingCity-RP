@@ -32975,6 +32975,16 @@ function DreamSurfaceTests()
     ok(m == "!lc_dream_cobbles" and c.r == 150, "a dark dream's ground is dimmed", c.r)
     m, c = LC.DreamSurface("potato", green)
     ok(m == W and c == green, "a dream with no ground of its own stays as it was")
+    -- the nonsense pool (4 December): the gamemode's own tiles join the stock materials, where they are on the server
+    local stock = #LC.DreamMaterials
+    for _, n in ipairs(LC.DreamNonsenseArt) do _files["materials/livingcity/dreams/" .. n .. ".jpg"] = nil end
+    ok(#LC.DreamMaterialPool() == stock, "no nonsense tiles on the server: the stock materials only")
+    _files["materials/livingcity/dreams/tartan.jpg"] = "x"
+    local pool = LC.DreamMaterialPool()
+    ok(#pool == stock + 1 and pool[#pool] == "!lc_dream_tartan", "with one there: it is in the draw", tostring(pool[#pool]))
+    for _, n in ipairs(LC.DreamNonsenseArt) do _files["materials/livingcity/dreams/" .. n .. ".jpg"] = "x" end
+    ok(#LC.DreamMaterialPool() == stock + #LC.DreamNonsenseArt and #LC.DreamNonsenseArt >= 5, "with all of them: every one", #LC.DreamNonsenseArt)
+    for _, n in ipairs(LC.DreamNonsenseArt) do _files["materials/livingcity/dreams/" .. n .. ".jpg"] = nil end
     local dream = { pos = Vector(223000, -223000, 0) }
     local g = { id = "sheep", ents = {} }
     LC.StrangeKit.Plain(g, dream, 2, function() return green end)

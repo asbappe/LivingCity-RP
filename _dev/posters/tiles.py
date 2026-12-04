@@ -240,7 +240,119 @@ def exampaper():
     return to_img(base)
 
 
-TILES = {"clocks": clocks, "canvas": canvas, "molasses": molasses, "exampaper": exampaper}
+# ---- the nonsense pool: what a strange dream may put on anything ------------------------------
+
+def leopard():
+    """Leopard print: broken dark rings on gold fur."""
+    r = np.random.default_rng(51)
+    fur = noise(52, 1.6, 20)
+    patch = noise(53, 2.6, 1, 10)
+    base = ramp(0.2 + 0.6 * patch + 0.2 * fur, [(0, (176, 118, 44)), (0.6, (214, 160, 76)), (1, (236, 198, 120))])
+    c = Canvas()
+    S = c.ss
+    spots = []
+    for _ in range(4000):
+        px, py, rad = r.uniform(0, N), r.uniform(0, N), r.uniform(22, 44)
+        if all(math.hypot(min(abs(px - qx), N - abs(px - qx)), min(abs(py - qy), N - abs(py - qy))) > (rad + qr) * 1.12 for qx, qy, qr in spots):
+            spots.append((px, py, rad))
+    for (px, py, rad) in spots:
+        arcs = [(r.uniform(0, 360), r.uniform(50, 130)) for _ in range(int(r.integers(2, 5)))]
+        sq, wd = r.uniform(0.7, 1.0), r.uniform(0.3, 0.46)
+
+        def one(d, cx, cy, rad=rad, arcs=arcs, sq=sq, wd=wd):
+            R = rad * S
+            d.ellipse((cx - R * 0.7, cy - R * 0.7 * sq, cx + R * 0.7, cy + R * 0.7 * sq), fill=(150, 92, 30, 255))
+            for a0, ext in arcs:
+                d.arc((cx - R, cy - R * sq, cx + R, cy + R * sq), a0, a0 + ext, fill=(28, 18, 10, 255), width=int(R * wd))
+
+        c.each(px, py, rad + 4, one)
+    out = over(base, wrap_blur(c.done(), 1.4))
+    out *= (0.9 + 0.2 * fur)[..., None]
+    return to_img(out)
+
+
+def static():
+    """Television static: snow, in bands."""
+    r = np.random.default_rng(61)
+    snow = np.kron(r.random((N // 2, N // 2)), np.ones((2, 2)))
+    x, y = grid()
+    band = 0.5 + 0.5 * np.sin(y * 2 * np.pi * 3 / N + noise(62, 3.0, 1, 4) * 6)
+    line = 0.9 + 0.1 * np.sin(y * 2 * np.pi * 256 / N)
+    v = np.clip((snow * 0.85 + 0.15 * band) * line, 0, 1) ** 1.2 * 255
+    tint = np.dstack([v * 0.97, v, v * 1.04])
+    return to_img(tint)
+
+
+def tartan():
+    """Red tartan: the sett twice across, woven two over, two under."""
+    sett = [(96, (176, 28, 34)), (16, (16, 34, 78)), (16, (176, 28, 34)), (40, (16, 34, 78)), (8, (236, 208, 80)),
+            (48, (18, 70, 44)), (8, (240, 236, 224)), (48, (18, 70, 44)), (8, (236, 208, 80)), (40, (16, 34, 78)),
+            (16, (176, 28, 34)), (16, (16, 34, 78)), (152, (176, 28, 34))]  # (512 in all)
+    line = np.zeros((512, 3))
+    p = 0
+    for w, col in sett:
+        line[p:p + w] = col
+        p += w
+    line = np.tile(line, (2, 1))
+    x, y = grid()
+    xi, yi = x.astype(int), y.astype(int)
+    warp, weft = line[xi], line[yi]
+    over_ = (((xi // 2) + (yi // 2)) % 4) < 2
+    out = np.where(over_[..., None], warp, weft)
+    out *= (0.88 + 0.12 * np.where(over_, 0.5 + 0.5 * np.sin(x * np.pi), 0.5 + 0.5 * np.sin(y * np.pi)))[..., None]
+    out *= (0.9 + 0.18 * noise(71, 1.2, 30))[..., None]
+    return to_img(out)
+
+
+def piano():
+    """Piano keys: two keyboards, one above the other."""
+    c = Canvas((20, 16, 14, 255))
+    S = c.ss
+    d = ImageDraw.Draw(c.im, "RGBA")
+    kw = N / 14
+    for row in range(2):
+        y0 = row * 512
+        for k in range(14):
+            d.rectangle((k * kw * S + S * 1.5, (y0 + 6) * S, (k + 1) * kw * S - S * 1.5, (y0 + 506) * S), fill=(240, 236, 224, 255))
+            d.rectangle((k * kw * S + S * 1.5, (y0 + 470) * S, (k + 1) * kw * S - S * 1.5, (y0 + 506) * S), fill=(206, 200, 186, 255))
+        for k in range(14):
+            if k % 7 in (0, 1, 3, 4, 5):  # (a black key after C, D, F, G and A)
+                bx = (k + 1) * kw
+                for ox in (-N, 0, N):
+                    d.rectangle(((bx - kw * 0.3 + ox) * S, (y0 + 6) * S, (bx + kw * 0.3 + ox) * S, (y0 + 320) * S), fill=(18, 16, 16, 255))
+                    d.rectangle(((bx - kw * 0.2 + ox) * S, (y0 + 12) * S, (bx + kw * 0.2 + ox) * S, (y0 + 296) * S), fill=(46, 44, 46, 255))
+    out = to_arr(c.done())
+    out *= (0.93 + 0.1 * noise(81, 2.4, 1, 30))[..., None]
+    return to_img(out)
+
+
+def bluegrass():
+    """Grass, but bright blue."""
+    r = np.random.default_rng(91)
+    soil = noise(92, 2.4, 1, 30)
+    base = ramp(soil, [(0, (6, 22, 70)), (1, (14, 52, 128))])
+    c = Canvas()
+    S = c.ss
+    for _ in range(15000):
+        px, py = r.uniform(0, N), r.uniform(0, N)
+        ln, lean, w = r.uniform(18, 46), r.uniform(-0.6, 0.6), r.uniform(1.6, 3.4)
+        t = r.random()
+        col = (int(20 + 60 * t), int(90 + 110 * t), int(190 + 65 * t), 255)
+
+        def one(d, cx, cy, ln=ln, lean=lean, w=w, col=col):
+            mx, my = cx + lean * ln * S * 0.4, cy - ln * S * 0.55
+            tx, ty = cx + lean * ln * S, cy - ln * S
+            d.line((cx, cy, mx, my, tx, ty), fill=col, width=int(w * S), joint="curve")
+
+        c.each(px, py, 50, one)
+    return to_img(over(base, c.done()))
+
+
+TILES = {"clocks": clocks, "canvas": canvas, "molasses": molasses, "exampaper": exampaper,
+         "leopard": leopard, "static": static, "tartan": tartan, "piano": piano, "bluegrass": bluegrass}
+
+
+SMALL = {"static": 72}
 
 
 def seam(im):
@@ -256,6 +368,8 @@ if __name__ == "__main__":
     for name in (sys.argv[2:] or list(TILES)):
         im = TILES[name]()
         path = os.path.join(out, name + ".jpg")
-        im.save(path, quality=86, optimize=True)
+        if name in SMALL:  # (snow is all detail: half the size, a quarter the file)
+            im = im.resize((512, 512), Image.LANCZOS)
+        im.save(path, quality=SMALL.get(name, 86), optimize=True)
         lr, tb, usual = seam(im)
         print("%-10s %4d KB   seam %.1f / %.1f (usual step %.1f)" % (name, os.path.getsize(path) // 1024, lr, tb, usual))

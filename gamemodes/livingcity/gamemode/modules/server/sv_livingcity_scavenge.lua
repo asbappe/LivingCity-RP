@@ -787,6 +787,8 @@ LC.TagKinds = {
     { id = "resident", label = "RESIDENT 0431 HAS A NAME", doing = "Spraying HAS A NAME", art = "graffiti/resident.png" },
     { id = "counted", label = "THEY COUNTED WRONG", doing = "Painting THEY COUNTED WRONG", art = "graffiti/counted.png" },
     { id = "window", label = "The lit window", doing = "Stencilling the lit window", art = "graffiti/window.png" },
+    { id = "who", label = "WHO IS 0398?", doing = "Writing WHO IS 0398?", art = "graffiti/who.png" },
+    { id = "ration", label = "The ration line", doing = "Stencilling the ration line", art = "graffiti/ration.png" },
 }
 -- Is one of the gamemode's pictures on the server (materials/livingcity/<rel>)?
 function LC.HasArt(rel)
@@ -804,7 +806,8 @@ LC.ArtCarried = "gamemodes/livingcity/content/"
 LC.MarkArt = { tally = "graffiti/tally.png", norecord = "graffiti/norecord.png", arrow_left = "graffiti/arrow_left.png",
     arrow_right = "graffiti/arrow_right.png", arrow_up = "graffiti/arrow_up.png", arrow_down = "graffiti/arrow_down.png",
     freedom = "graffiti/freedom.png", eye = "graffiti/eye.png", shield = "graffiti/shield.png", lambdatally = "graffiti/lambdatally.png",
-    resident = "graffiti/resident.png", counted = "graffiti/counted.png", window = "graffiti/window.png" }
+    resident = "graffiti/resident.png", counted = "graffiti/counted.png", window = "graffiti/window.png",
+    who = "graffiti/who.png", ration = "graffiti/ration.png" }
 -- Where that picture is on this server (the owner's loose one first, else the gamemode's copy), or nil.
 function LC.ArtFile(rel)
     if not (rel and file and file.Exists) then return nil end

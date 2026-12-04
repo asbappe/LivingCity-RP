@@ -18,19 +18,19 @@ The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a
 - [x] **Running in Molasses:** Thick dark treacle, glossy, slow ripples and stretched sticky strands. (drawn by code, 4 December)
 - [x] **The Exam (paper):** Blank lined exam paper, faint blue lines, a red margin line. (drawn by code, 4 December)
 
-## 2. The nonsense pool (needs a little code: the strange dreams put random textures on random things)
+## 2. The nonsense pool (the strange dreams put random textures on random things; the code is in since 4 December: `LC.DreamNonsenseArt`)
 
-- [ ] Leopard print
+- [x] Leopard print (drawn by code, 4 December)
 - [ ] Baked beans
-- [ ] Television static
+- [x] Television static (drawn by code, 4 December)
 - [ ] A brick wall made of bread
-- [ ] Bright blue grass
+- [x] Bright blue grass (drawn by code, 4 December)
 - [ ] A sky full of fish
 - [ ] Raw meat marbling
-- [ ] Piano keys
+- [x] Piano keys (drawn by code, 4 December)
 - [ ] Rows of teeth
 - [ ] Googly eyes
-- [ ] Red tartan
+- [x] Red tartan (drawn by code, 4 December)
 - [ ] Green melon rind (It's Raining Melons)
 - [ ] Soap bubble film, rainbow swirls (Bubbles)
 
@@ -56,8 +56,8 @@ Paste after each: *"Single graffiti mark isolated on a plain pure white backgrou
 - [x] "RESIDENT 0431" in neat navy stencil, slashed through with one rust-red brush stroke, "HAS A NAME" scrawled underneath by hand. (drawn by code, 4 December)
 - [x] "THEY COUNTED WRONG" in tall hurried white house-paint lettering, wide brush, runs at the bottom of each letter. (drawn by code, 4 December)
 - [x] A small stencil of a four-pane window in warm yellow with a black figure silhouette inside. (drawn by code, 4 December)
-- [ ] "WHO IS 0398?" in cramped black marker, the question mark gone over three times.
-- [ ] A row of seven identical navy stencilled figures, the fourth painted over in solid rust red.
+- [x] "WHO IS 0398?" in cramped black marker, the question mark gone over three times. (drawn by code, 4 December)
+- [x] A row of seven identical navy stencilled figures, the fourth painted over in solid rust red. (drawn by code, 4 December)
 
 Variants for any mark: "old and faded, partly scrubbed off, ghost of the paint remaining", or "mostly covered by a rough rectangle of grey paint, the mark still showing through".
 

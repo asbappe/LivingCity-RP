@@ -168,7 +168,8 @@ LC_CL.TagArt = { tally = "livingcity/graffiti/tally.png", norecord = "livingcity
     arrow_left = "livingcity/graffiti/arrow_left.png", arrow_right = "livingcity/graffiti/arrow_right.png",
     arrow_up = "livingcity/graffiti/arrow_up.png", arrow_down = "livingcity/graffiti/arrow_down.png", freedom = "livingcity/graffiti/freedom.png",
     eye = "livingcity/graffiti/eye.png", shield = "livingcity/graffiti/shield.png", lambdatally = "livingcity/graffiti/lambdatally.png",
-    resident = "livingcity/graffiti/resident.png", counted = "livingcity/graffiti/counted.png", window = "livingcity/graffiti/window.png" }
+    resident = "livingcity/graffiti/resident.png", counted = "livingcity/graffiti/counted.png", window = "livingcity/graffiti/window.png",
+    who = "livingcity/graffiti/who.png", ration = "livingcity/graffiti/ration.png" }
 -- (a way mark is half as big again as a sprayed tag: about 107 units across)
 LC_CL.TagSize = { arrow_left = 0.21, arrow_right = 0.21, arrow_up = 0.21, arrow_down = 0.21, freedom = 0.21 }
 local TAG_DECAL_SCALE = 0.14 -- (a 512 picture comes out about 72 units across, a little over the lambda's size)

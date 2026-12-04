@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 7912e50. Admin-only console messages and log lines are left out.
+Made from version 3ae00bb. Admin-only console messages and log lines are left out.
 
-13719 lines, from 401 files.
+13721 lines, from 401 files.
 
 ## Contents
 
@@ -347,7 +347,7 @@ Made from version 7912e50. Admin-only console messages and log lines are left ou
 - [save files written safely](#save-files-written-safely-svlivingcitysafefilelua) (7)
 - [salvage, bins anywhere, the reclamation point, and workbenches](#salvage-bins-anywhere-the-reclamation-point-and-workbenches-svlivingcitysalvagelua) (42)
 - [flying a scanner from a Combine console](#flying-a-scanner-from-a-combine-console-svlivingcityscannerlua) (46)
-- [getting by](#getting-by-svlivingcityscavengelua) (94)
+- [getting by](#getting-by-svlivingcityscavengelua) (96)
 - [Combine-only areas](#combine-only-areas-svlivingcitysecuritylua) (8)
 - [sentences that fit the crimes, the work detail, probation](#sentences-that-fit-the-crimes-the-work-detail-probation-svlivingcitysentencelua) (61)
 - [headcrab shelling (the owner, 18 November, the long-term plan,](#headcrab-shelling-the-owner-18-november-the-long-term-plan-svlivingcityshellinglua) (17)
@@ -5388,19 +5388,19 @@ Made from version 7912e50. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): Once a second: the picture of any dream floor in the world that hasn't been read yet.
 
-- "!lc_dream_"  (text, line 82)
+- "!lc_dream_"  (text, line 87)
 
 > Note for you (not shown in game): How it looks
 
-- "$pp_colour_addr"  (text, line 357)
-- "$pp_colour_addg"  (text, line 357)
-- "$pp_colour_addb"  (text, line 357)
-- "$pp_colour_brightness"  (text, line 357)
-- "$pp_colour_contrast"  (text, line 358)
-- "$pp_colour_colour"  (text, line 358)
-- "$pp_colour_mulr"  (text, line 358)
-- "$pp_colour_mulg"  (text, line 358)
-- "$pp_colour_mulb"  (text, line 358)
+- "$pp_colour_addr"  (text, line 362)
+- "$pp_colour_addg"  (text, line 362)
+- "$pp_colour_addb"  (text, line 362)
+- "$pp_colour_brightness"  (text, line 362)
+- "$pp_colour_contrast"  (text, line 363)
+- "$pp_colour_colour"  (text, line 363)
+- "$pp_colour_mulr"  (text, line 363)
+- "$pp_colour_mulg"  (text, line 363)
+- "$pp_colour_mulb"  (text, line 363)
 
 ## the play study (the player's side) (cl_livingcity_study.lua)
 
@@ -5687,23 +5687,23 @@ Made from version 7912e50. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: pot label
 
-- "Empty pot"  (text, line 363)
-- "Plant a seed packet (E)"  (text, line 363)
-- "Ripe vegetables"  (text, line 364)
-- "Ripe in %d:%02d"  (message, line 366)
+- "Empty pot"  (text, line 364)
+- "Plant a seed packet (E)"  (text, line 364)
+- "Ripe vegetables"  (text, line 365)
+- "Ripe in %d:%02d"  (message, line 367)
 
 > Note for you (not shown in game): on screen
 
-- "%d meal%s stored"  (message, line 390)
+- "%d meal%s stored"  (message, line 391)
 
 > Note for you (not shown in game): the Resistance see when the next supplies are due (sv_livingcity_scavenge.lua, LC.FoodRestock)
 
-- ". More supplies in about %d minute%s"  (message, line 395)
+- ". More supplies in about %d minute%s"  (message, line 396)
 
 > Note for you (not shown in game): on screen
 
-- "Step in and they'll open fire."  (text, line 483)
-- "You're inside. They will shoot."  (text, line 487)
+- "Step in and they'll open fire."  (text, line 484)
+- "You're inside. They will shoot."  (text, line 488)
 
 ## cl_livingcity_ways.lua (cl_livingcity_ways.lua)
 
@@ -21292,81 +21292,83 @@ Made from version 7912e50. Admin-only console messages and log lines are left ou
 
 - "The lit window"  (label, line 789)
 - "Stencilling the lit window"  (what someone is doing, line 789)
+- "The ration line"  (label, line 791)
+- "Stencilling the ration line"  (what someone is doing, line 791)
 
 > Note for you (not shown in game): For the debug report: how many of the marks' pictures the server has, and from where.
 
-- "mark pictures (spray can, way marks): %d loose in materials/livingcity/graffiti/, %d from the gamemode's own copies%s (sent to a player whose game lacks one)"  (message, line 834)
+- "mark pictures (spray can, way marks): %d loose in materials/livingcity/graffiti/, %d from the gamemode's own copies%s (sent to a player whose game lacks one)"  (message, line 837)
 
 > Note for you (not shown in game): part of: spray
 
-- "Look at a wall, up close."  (text, line 877)
+- "Look at a wall, up close."  (text, line 880)
 
 > Note for you (not shown in game): a poster on this wall: paint over it instead (entities/lc_civposter.lua, LC.DefacePoster)
 
-- "Someone has seen to this one already."  (text, line 881)
-- "That one is ours."  (text, line 882)
-- "Painting over the poster... keep looking at it"  (progress bar, line 883)
-- "You stop, half done, and the paint runs."  (text, line 884)
+- "Someone has seen to this one already."  (text, line 884)
+- "That one is ours."  (text, line 885)
+- "Painting over the poster... keep looking at it"  (progress bar, line 886)
+- "You stop, half done, and the paint runs."  (text, line 887)
 
 > Note for you (not shown in game): part of: done
 
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 892)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 895)
 
 > Note for you (not shown in game): part of: spray
 
-- "There's already one here."  (text, line 899)
-- "Never mind"  (text, line 904)
-- "Spray can"  (title, line 905)
-- "One can, one mark"  (text, line 905)
-- "What goes on the wall?"  (text, line 905)
-- "... keep looking at the wall"  (progress bar, line 910)
-- "You stop, half done, and the paint runs."  (text, line 911)
+- "There's already one here."  (text, line 902)
+- "Never mind"  (text, line 907)
+- "Spray can"  (title, line 908)
+- "One can, one mark"  (text, line 908)
+- "What goes on the wall?"  (text, line 908)
+- "... keep looking at the wall"  (progress bar, line 913)
+- "You stop, half done, and the paint runs."  (text, line 914)
 
 > Note for you (not shown in game): part of: done
 
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 921)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 924)
 
 > Note for you (not shown in game): part of: spraytag
 
-- "Spray can"  (on-screen notice, line 947)
+- "Spray can"  (on-screen notice, line 950)
 
 > Note for you (not shown in game): A Resistance paste-up from your pockets, onto a bare wall (the owner, 10 November). One of their four, not the same as the last one you put up. Anyone holding one can paste it: sympathisers too.
 
-- "Look at a wall, up close."  (text, line 955)
-- "There's a poster here already. A spray can would deal with it."  (text, line 956)
-- "Pasting it up... keep looking at the wall"  (progress bar, line 957)
-- "You stop, and the paper curls off the wall."  (text, line 958)
+- "Look at a wall, up close."  (text, line 958)
+- "There's a poster here already. A spray can would deal with it."  (text, line 959)
+- "Pasting it up... keep looking at the wall"  (progress bar, line 960)
+- "You stop, and the paper curls off the wall."  (text, line 961)
 
 > Note for you (not shown in game): part of: done
 
-- "It won't stick."  (chat message, line 965)
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 971)
+- "It won't stick."  (chat message, line 968)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 974)
 
 > Note for you (not shown in game): part of: clean tag
 
-- "Paint over our own? No."  (text, line 981)
-- "Scrubbing it off..."  (progress bar, line 982)
-- "You leave it half scrubbed."  (text, line 983)
+- "Paint over our own? No."  (text, line 984)
+- "Scrubbing it off..."  (progress bar, line 985)
+- "You leave it half scrubbed."  (text, line 986)
 
 > Note for you (not shown in game): part of: done
 
-- "cleaned up anticitizen graffiti"  (text, line 995)
-- "[Civil Protection] Gone. As if it never was."  (chat message, line 996)
-- "You scrub it off. Someone from the Union nods at you. +3 standing."  (chat message, line 1000)
+- "cleaned up anticitizen graffiti"  (text, line 998)
+- "[Civil Protection] Gone. As if it never was."  (chat message, line 999)
+- "You scrub it off. Someone from the Union nods at you. +3 standing."  (chat message, line 1003)
 
 > Note for you (not shown in game): part of: item use
 
-- "Find an empty pot in rebel territory."  (text, line 1057)
-- "Something's already growing in that one."  (text, line 1058)
+- "Find an empty pot in rebel territory."  (text, line 1060)
+- "Something's already growing in that one."  (text, line 1061)
 
 > Note for you (not shown in game): typing in chat
 
-- "You need a fishing line (the Commissary sells them)."  (chat message, line 1103)
+- "You need a fishing line (the Commissary sells them)."  (chat message, line 1106)
 
 > Note for you (not shown in game): the game's living city tagged moment
 
-- "Someone painted the lambda up {or}. Bold."  (text, line 1112)
-- "There's a lambda on the wall {or}. Civil Protection will have it off by morning."  (text, line 1113)
+- "Someone painted the lambda up {or}. Bold."  (text, line 1115)
+- "There's a lambda on the wall {or}. Civil Protection will have it off by morning."  (text, line 1116)
 
 ## Combine-only areas (sv_livingcity_security.lua)
 
