@@ -20849,7 +20849,14 @@ do -- the dreams' own banners and backdrops (4 December): only where the picture
     bg = Start("massgames")
     ok(bg and bg.banners == 0 and bg.backdrop >= 4, "The Mass Games: the card crowd across the far end", bg and tostring(bg.backdrop))
     Stop(LC.DreamActive)
-    for _, f in ipairs({ "posters/dream_rosesbanner.jpg", "posters/dream_kneelbanner.jpg", "dreams/roses.jpg", "dreams/masscards.jpg" }) do _files["materials/livingcity/" .. f] = nil end
+    for _, f in ipairs({ "posters/dream_quizbanner.jpg", "posters/dream_talkbanner.jpg" }) do _files["materials/livingcity/" .. f] = "x" end
+    bg = Start("quiz")
+    ok(bg and bg.banners == 2, "The Loyalty Quiz: the game show's backdrop at each side", bg and (tostring(bg.banners) .. " bounds " .. tostring(bg.bounds ~= nil)))
+    Stop(LC.DreamActive)
+    bg = Start("spy")
+    ok(bg and bg.banners == 2, "Careless Talk: the ear in the wall at each side", bg and (tostring(bg.banners) .. " bounds " .. tostring(bg.bounds ~= nil)))
+    Stop(LC.DreamActive)
+    for _, f in ipairs({ "posters/dream_rosesbanner.jpg", "posters/dream_kneelbanner.jpg", "dreams/roses.jpg", "dreams/masscards.jpg", "posters/dream_quizbanner.jpg", "posters/dream_talkbanner.jpg" }) do _files["materials/livingcity/" .. f] = nil end
     g, d = Start("harvest")
 end
 local s = g.pl[a]

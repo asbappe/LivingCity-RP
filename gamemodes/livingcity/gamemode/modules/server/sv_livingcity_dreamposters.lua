@@ -187,7 +187,7 @@ end
 -- billboard at each side of its floor, facing in, as Record Harvest hangs the owner's; one with a backdrop
 -- stands it as a wall across the far end. Each is optional: a server without the picture has the dream as
 -- it was. (banner: posters/dream_<name>.jpg; backdrop: dreams/<name>.jpg)
-LC.DreamBanners = { adore = "kneelbanner", mirror = "kneelbanner", roses = "rosesbanner", shift = "shiftbanner", newsreel = "newsreelbanner" }
+LC.DreamBanners = { adore = "kneelbanner", mirror = "kneelbanner", roses = "rosesbanner", shift = "shiftbanner", newsreel = "newsreelbanner", quiz = "quizbanner", spy = "talkbanner" }
 LC.DreamBackdrops = { roses = "roses", massgames = "masscards" }
 LC.DreamBannerBig = 3 -- (times a wall poster's size, as LC.HarvestBillboard)
 function LC.HangDreamBanners(g, dream)

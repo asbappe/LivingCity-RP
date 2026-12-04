@@ -86,6 +86,51 @@ const BANNERS = {
     for (let i = 0; i < 90; i++) s += E((r() * 768).toFixed(0), (r() * 1024).toFixed(0), (1 + r() * 4).toFixed(1), (1 + r() * 3).toFixed(1), r() > 0.4 ? W : K, `opacity="${(0.3 + r() * 0.5).toFixed(2)}"`);
     return svg(s + wear(34), 'filter:grayscale(1) contrast(1.08)');
   },
+  // The Loyalty Quiz: a game show's backdrop, sunburst and bulbs
+  quiz: () => {
+    const GOLD = '#e8b33a', BULB = '#fff3c4';
+    let s = R(0, 0, 768, 1024, RUST) + rays(384, 430, 28, 1500, GOLD, 0, 360) + rays(384, 430, 56, 1500, CREAM, 0, 360, 'opacity=".35"');
+    const bulb = (x, y, r, on) => `<circle cx="${x}" cy="${y}" r="${r * 2.1}" fill="${BULB}" opacity="${on ? 0.28 : 0}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${on ? BULB : '#c9a24a'}" stroke="${RUSTD}" stroke-width="3"/>`;
+    // the board: a navy disc in a ring of bulbs, the question on it
+    s += `<circle cx="384" cy="430" r="268" fill="${RUSTD}"/><circle cx="384" cy="430" r="250" fill="${GOLD}"/><circle cx="384" cy="430" r="212" fill="${NAVY}"/><circle cx="384" cy="430" r="196" fill="none" stroke="${CREAM}" stroke-width="5"/>`;
+    for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; s += bulb((384 + Math.cos(a) * 231).toFixed(1), (430 + Math.sin(a) * 231).toFixed(1), 13, i % 2 == 0); }
+    s += T(384, 560, '?', 380, CREAM) + emblem(354, 232, 0.78, GOLD);
+    // the marquee: bulbs all the way round
+    s += R(0, 0, 768, 64, NAVY) + R(0, 960, 768, 64, NAVY) + R(0, 0, 64, 1024, NAVY) + R(704, 0, 64, 1024, NAVY);
+    for (let i = 0; i < 12; i++) s += bulb(32 + i * 64, 32, 15, i % 2 == 0) + bulb(32 + i * 64, 992, 15, i % 2 == 1);
+    for (let i = 1; i < 15; i++) s += bulb(32, 32 + i * 64, 15, i % 2 == 0) + bulb(736, 32 + i * 64, 15, i % 2 == 1);
+    // the contestants' desks, and a star for each right answer
+    s += P('M64,960 L64,800 L330,760 L330,960Z', NAVY2) + P('M704,960 L704,800 L438,760 L438,960Z', NAVY2) + P('M64,800 L330,760 L330,780 L64,822Z', GOLD) + P('M704,800 L438,760 L438,780 L704,822Z', GOLD);
+    const star = (x, y, r, col) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.42 : r; d += (i ? 'L' : 'M') + (x + Math.cos(a) * q).toFixed(1) + ',' + (y + Math.sin(a) * q).toFixed(1); } return P(d + 'Z', col); };
+    for (const [x, y] of [[130, 890], [200, 884], [270, 878]]) s += star(x, y, 30, GOLD) + star(768 - x, y, 30, GOLD);
+    return svg(s + wear(35));
+  },
+  // Careless Talk: the walls have ears
+  talk: () => {
+    const r = rng(41), MORTAR = '#d9cdb0', B = ['#a63c28', '#b8432c', '#93331f', '#c2513a'];
+    let s = R(0, 0, 768, 1024, MORTAR);
+    for (let row = 0; row < 22; row++) for (let i = -1; i < 7; i++) {
+      const x = i * 128 + (row % 2 ? 64 : 0), y = row * 48;
+      s += R(x + 4, y + 4, 120, 40, B[Math.floor(r() * 4)]) + R(x + 4, y + 38, 120, 6, RUSTD, 'opacity=".5"');
+    }
+    // the hole it listens through, and its shadow
+    s += E(396, 500, 262, 372, '#120f0d', 'opacity=".55"') + E(384, 488, 250, 360, '#191512');
+    // the ear
+    const SKIN = CREAM, SH = '#cdbf9d', INK = NAVY;
+    s += P('M330,790 C250,740 190,610 196,450 C202,270 300,170 420,176 C540,182 606,290 596,420 C588,520 540,580 506,650 C480,706 470,790 400,812 C370,820 348,806 330,790Z', SKIN, `stroke="${INK}" stroke-width="12" stroke-linejoin="round"`);
+    s += P('M330,790 C250,740 190,610 196,450 C200,330 246,244 316,202 C262,280 246,400 262,520 C278,640 318,720 400,812 C370,820 348,806 330,790Z', SH);
+    s += L('M270,470 C262,330 330,236 420,240 C500,244 540,320 530,410 C522,480 476,520 452,570', INK, 12);
+    s += L('M330,560 C312,450 350,330 426,330 C476,330 486,390 466,430 C444,474 400,470 392,520 C386,560 420,590 436,640 C448,690 420,730 386,724', INK, 12);
+    s += P('M392,520 C400,470 444,474 466,430 C470,470 452,500 430,520 C416,534 412,560 420,590 C400,572 388,548 392,520Z', '#191512');
+    s += L('M340,700 C356,740 380,748 400,736', INK, 9);
+    // what it hears
+    for (const [a, len] of [[-28, 150], [0, 190], [28, 150]]) {
+      const q = a * Math.PI / 180, x0 = 640 + Math.cos(q) * 0, y0 = 470;
+      s += L(`M${(x0 + Math.cos(q) * 20).toFixed(0)},${(y0 + Math.sin(q) * 130).toFixed(0)} l${(Math.cos(q) * len * 0.5).toFixed(0)},${(Math.sin(q) * len * 0.5).toFixed(0)}`, CREAM, 16);
+    }
+    s += R(0, 0, 768, 30, NAVY) + R(0, 994, 768, 30, NAVY);
+    return svg(s + wear(36));
+  },
 };
 
 if (require.main === module) (async () => {

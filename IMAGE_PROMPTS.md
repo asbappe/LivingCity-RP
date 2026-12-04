@@ -1,6 +1,6 @@
 # Picture prompts for DALL-E (Copilot)
 
-The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a zip. First drawn up 13 November ("Game mode images with DALLE" chat), saved here 4 December so the list is not lost again. Tick an item when its picture is in the game. Since 4 December the rest are drawn by code at the owner's asking (`_dev/posters/tiles.py` for tiles, `marks.js` for spray marks); a DALL-E picture of the same name can replace any of them.
+The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a zip. First drawn up 13 November ("Game mode images with DALLE" chat), saved here 4 December so the list is not lost again. Tick an item when its picture is in the game. Since 4 December the rest are drawn by code at the owner's asking (`_dev/posters/tiles.py` for tiles, `marks.js` for spray marks, `banners.js` for the dreams' banners); a DALL-E picture of the same name can replace any of them.
 
 **Every time:** download the original PNG (not a screenshot or a saved preview). Never write "Half-Life", "Combine" or "Breen" in a prompt: describe the thing instead. Say "navy, rust red, cream" so the set hangs together.
 
@@ -44,8 +44,8 @@ Paste after each: *"Flat 1940s propaganda print style, navy, rust red and cream 
 - [x] **The Stakhanov Shift (wide):** Factory mural of heroic workers at furnaces and lathes. (drawn by code, 4 December)
 - [x] **The Newsreel:** 1940s newsreel title card, black and white, film scratches and dust, blank centre panel. (drawn by code, 4 December)
 - [x] **Mass Games (tileable):** Stadium crowd holding coloured cards that form a mosaic. (drawn by code, 4 December)
-- [ ] **The Loyalty Quiz (wide):** Garish game show backdrop, sunburst rays and rows of light bulbs.
-- [ ] **Careless Talk (768x1024):** Wartime "walls have ears" style poster, a giant ear in a brick wall.
+- [x] **The Loyalty Quiz (wide):** Garish game show backdrop, sunburst rays and rows of light bulbs. (drawn by code, 4 December)
+- [x] **Careless Talk (768x1024):** Wartime "walls have ears" style poster, a giant ear in a brick wall. (drawn by code, 4 December)
 
 ## 4. Spray can graffiti (each becomes a mark the can offers)
 
