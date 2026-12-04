@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version c94af82. Admin-only console messages and log lines are left out.
+Made from version 7912e50. Admin-only console messages and log lines are left out.
 
-13717 lines, from 401 files.
+13719 lines, from 401 files.
 
 ## Contents
 
@@ -347,7 +347,7 @@ Made from version c94af82. Admin-only console messages and log lines are left ou
 - [save files written safely](#save-files-written-safely-svlivingcitysafefilelua) (7)
 - [salvage, bins anywhere, the reclamation point, and workbenches](#salvage-bins-anywhere-the-reclamation-point-and-workbenches-svlivingcitysalvagelua) (42)
 - [flying a scanner from a Combine console](#flying-a-scanner-from-a-combine-console-svlivingcityscannerlua) (46)
-- [getting by](#getting-by-svlivingcityscavengelua) (92)
+- [getting by](#getting-by-svlivingcityscavengelua) (94)
 - [Combine-only areas](#combine-only-areas-svlivingcitysecuritylua) (8)
 - [sentences that fit the crimes, the work detail, probation](#sentences-that-fit-the-crimes-the-work-detail-probation-svlivingcitysentencelua) (61)
 - [headcrab shelling (the owner, 18 November, the long-term plan,](#headcrab-shelling-the-owner-18-november-the-long-term-plan-svlivingcityshellinglua) (17)
@@ -5388,19 +5388,19 @@ Made from version c94af82. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): Once a second: the picture of any dream floor in the world that hasn't been read yet.
 
-- "!lc_dream_"  (text, line 81)
+- "!lc_dream_"  (text, line 82)
 
 > Note for you (not shown in game): How it looks
 
-- "$pp_colour_addr"  (text, line 356)
-- "$pp_colour_addg"  (text, line 356)
-- "$pp_colour_addb"  (text, line 356)
-- "$pp_colour_brightness"  (text, line 356)
-- "$pp_colour_contrast"  (text, line 357)
-- "$pp_colour_colour"  (text, line 357)
-- "$pp_colour_mulr"  (text, line 357)
-- "$pp_colour_mulg"  (text, line 357)
-- "$pp_colour_mulb"  (text, line 357)
+- "$pp_colour_addr"  (text, line 357)
+- "$pp_colour_addg"  (text, line 357)
+- "$pp_colour_addb"  (text, line 357)
+- "$pp_colour_brightness"  (text, line 357)
+- "$pp_colour_contrast"  (text, line 358)
+- "$pp_colour_colour"  (text, line 358)
+- "$pp_colour_mulr"  (text, line 358)
+- "$pp_colour_mulg"  (text, line 358)
+- "$pp_colour_mulb"  (text, line 358)
 
 ## the play study (the player's side) (cl_livingcity_study.lua)
 
@@ -5687,23 +5687,23 @@ Made from version c94af82. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: pot label
 
-- "Empty pot"  (text, line 362)
-- "Plant a seed packet (E)"  (text, line 362)
-- "Ripe vegetables"  (text, line 363)
-- "Ripe in %d:%02d"  (message, line 365)
+- "Empty pot"  (text, line 363)
+- "Plant a seed packet (E)"  (text, line 363)
+- "Ripe vegetables"  (text, line 364)
+- "Ripe in %d:%02d"  (message, line 366)
 
 > Note for you (not shown in game): on screen
 
-- "%d meal%s stored"  (message, line 389)
+- "%d meal%s stored"  (message, line 390)
 
 > Note for you (not shown in game): the Resistance see when the next supplies are due (sv_livingcity_scavenge.lua, LC.FoodRestock)
 
-- ". More supplies in about %d minute%s"  (message, line 394)
+- ". More supplies in about %d minute%s"  (message, line 395)
 
 > Note for you (not shown in game): on screen
 
-- "Step in and they'll open fire."  (text, line 482)
-- "You're inside. They will shoot."  (text, line 486)
+- "Step in and they'll open fire."  (text, line 483)
+- "You're inside. They will shoot."  (text, line 487)
 
 ## cl_livingcity_ways.lua (cl_livingcity_ways.lua)
 
@@ -21288,80 +21288,85 @@ Made from version c94af82. Admin-only console messages and log lines are left ou
 - "The lambda of tallies"  (label, line 785)
 - "Spraying the lambda of tallies"  (what someone is doing, line 785)
 
+> Note for you (not shown in game): (drawn by code, 4 December, at the owner's asking: _dev/posters/marks.js)
+
+- "The lit window"  (label, line 789)
+- "Stencilling the lit window"  (what someone is doing, line 789)
+
 > Note for you (not shown in game): For the debug report: how many of the marks' pictures the server has, and from where.
 
-- "mark pictures (spray can, way marks): %d loose in materials/livingcity/graffiti/, %d from the gamemode's own copies%s (sent to a player whose game lacks one)"  (message, line 829)
+- "mark pictures (spray can, way marks): %d loose in materials/livingcity/graffiti/, %d from the gamemode's own copies%s (sent to a player whose game lacks one)"  (message, line 834)
 
 > Note for you (not shown in game): part of: spray
 
-- "Look at a wall, up close."  (text, line 872)
+- "Look at a wall, up close."  (text, line 877)
 
 > Note for you (not shown in game): a poster on this wall: paint over it instead (entities/lc_civposter.lua, LC.DefacePoster)
 
-- "Someone has seen to this one already."  (text, line 876)
-- "That one is ours."  (text, line 877)
-- "Painting over the poster... keep looking at it"  (progress bar, line 878)
-- "You stop, half done, and the paint runs."  (text, line 879)
+- "Someone has seen to this one already."  (text, line 881)
+- "That one is ours."  (text, line 882)
+- "Painting over the poster... keep looking at it"  (progress bar, line 883)
+- "You stop, half done, and the paint runs."  (text, line 884)
 
 > Note for you (not shown in game): part of: done
 
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 887)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 892)
 
 > Note for you (not shown in game): part of: spray
 
-- "There's already one here."  (text, line 894)
-- "Never mind"  (text, line 899)
-- "Spray can"  (title, line 900)
-- "One can, one mark"  (text, line 900)
-- "What goes on the wall?"  (text, line 900)
-- "... keep looking at the wall"  (progress bar, line 905)
-- "You stop, half done, and the paint runs."  (text, line 906)
+- "There's already one here."  (text, line 899)
+- "Never mind"  (text, line 904)
+- "Spray can"  (title, line 905)
+- "One can, one mark"  (text, line 905)
+- "What goes on the wall?"  (text, line 905)
+- "... keep looking at the wall"  (progress bar, line 910)
+- "You stop, half done, and the paint runs."  (text, line 911)
 
 > Note for you (not shown in game): part of: done
 
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 916)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 921)
 
 > Note for you (not shown in game): part of: spraytag
 
-- "Spray can"  (on-screen notice, line 942)
+- "Spray can"  (on-screen notice, line 947)
 
 > Note for you (not shown in game): A Resistance paste-up from your pockets, onto a bare wall (the owner, 10 November). One of their four, not the same as the last one you put up. Anyone holding one can paste it: sympathisers too.
 
-- "Look at a wall, up close."  (text, line 950)
-- "There's a poster here already. A spray can would deal with it."  (text, line 951)
-- "Pasting it up... keep looking at the wall"  (progress bar, line 952)
-- "You stop, and the paper curls off the wall."  (text, line 953)
+- "Look at a wall, up close."  (text, line 955)
+- "There's a poster here already. A spray can would deal with it."  (text, line 956)
+- "Pasting it up... keep looking at the wall"  (progress bar, line 957)
+- "You stop, and the paper curls off the wall."  (text, line 958)
 
 > Note for you (not shown in game): part of: done
 
-- "It won't stick."  (chat message, line 960)
-- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 966)
+- "It won't stick."  (chat message, line 965)
+- "[Civil Protection] A Civil Protection unit saw that."  (chat message, line 971)
 
 > Note for you (not shown in game): part of: clean tag
 
-- "Paint over our own? No."  (text, line 976)
-- "Scrubbing it off..."  (progress bar, line 977)
-- "You leave it half scrubbed."  (text, line 978)
+- "Paint over our own? No."  (text, line 981)
+- "Scrubbing it off..."  (progress bar, line 982)
+- "You leave it half scrubbed."  (text, line 983)
 
 > Note for you (not shown in game): part of: done
 
-- "cleaned up anticitizen graffiti"  (text, line 990)
-- "[Civil Protection] Gone. As if it never was."  (chat message, line 991)
-- "You scrub it off. Someone from the Union nods at you. +3 standing."  (chat message, line 995)
+- "cleaned up anticitizen graffiti"  (text, line 995)
+- "[Civil Protection] Gone. As if it never was."  (chat message, line 996)
+- "You scrub it off. Someone from the Union nods at you. +3 standing."  (chat message, line 1000)
 
 > Note for you (not shown in game): part of: item use
 
-- "Find an empty pot in rebel territory."  (text, line 1052)
-- "Something's already growing in that one."  (text, line 1053)
+- "Find an empty pot in rebel territory."  (text, line 1057)
+- "Something's already growing in that one."  (text, line 1058)
 
 > Note for you (not shown in game): typing in chat
 
-- "You need a fishing line (the Commissary sells them)."  (chat message, line 1098)
+- "You need a fishing line (the Commissary sells them)."  (chat message, line 1103)
 
 > Note for you (not shown in game): the game's living city tagged moment
 
-- "Someone painted the lambda up {or}. Bold."  (text, line 1107)
-- "There's a lambda on the wall {or}. Civil Protection will have it off by morning."  (text, line 1108)
+- "Someone painted the lambda up {or}. Bold."  (text, line 1112)
+- "There's a lambda on the wall {or}. Civil Protection will have it off by morning."  (text, line 1113)
 
 ## Combine-only areas (sv_livingcity_security.lua)
 
@@ -23491,121 +23496,121 @@ Made from version c94af82. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): The Cheese Dream
 
-- "The Cheese Dream"  (name, line 308)
-- "Sometimes... I dream about cheese."  (text, line 309)
-- "Sometimes... I dream... about... cheese."  (text, line 309)
-- "Gather the glowing cheese (golden counts three). You're light as a crumb: jump onto the floating slabs. Keep out of the way of the rolling wheels."  (text, line 310)
-- "The cheese melts away"  (text, line 311)
-- "The plain of cheese drips into the dark, and you wake, hungry."  (text, line 311)
-- "The Cheese Dream"  (name, line 312)
-- "The Big Cheese"  (text, line 313)
-- "You wake with the taste of a cheese that doesn't exist anymore. Somewhere, a man and a woman are still talking about it."  (text, line 313)
-- "You wake feeling rolled thin. It was only cheese. Only cheese."  (text, line 314)
-- "You wake up. Sometimes you dream about cheese. Now you know why."  (text, line 315)
+- "The Cheese Dream"  (name, line 310)
+- "Sometimes... I dream about cheese."  (text, line 311)
+- "Sometimes... I dream... about... cheese."  (text, line 311)
+- "Gather the glowing cheese (golden counts three). You're light as a crumb: jump onto the floating slabs. Keep out of the way of the rolling wheels."  (text, line 312)
+- "The cheese melts away"  (text, line 313)
+- "The plain of cheese drips into the dark, and you wake, hungry."  (text, line 313)
+- "The Cheese Dream"  (name, line 314)
+- "The Big Cheese"  (text, line 315)
+- "You wake with the taste of a cheese that doesn't exist anymore. Somewhere, a man and a woman are still talking about it."  (text, line 315)
+- "You wake feeling rolled thin. It was only cheese. Only cheese."  (text, line 316)
+- "You wake up. Sometimes you dream about cheese. Now you know why."  (text, line 317)
 
 > Note for you (not shown in game): part of: tick
 
-- "A great wheel of cheese rolls right over you."  (text, line 473)
-- "Golden cheese"  (on-screen notice, line 488)
-- "Three at once. The world turns inside out for a moment."  (on-screen notice, line 488)
-- "The Big Cheese"  (text, line 491)
-- "Your arms are full of cheese. The heads in the sky sing your name. Well: they sing "cheese"."  (text, line 491)
+- "A great wheel of cheese rolls right over you."  (text, line 475)
+- "Golden cheese"  (on-screen notice, line 490)
+- "Three at once. The world turns inside out for a moment."  (on-screen notice, line 490)
+- "The Big Cheese"  (text, line 493)
+- "Your arms are full of cheese. The heads in the sky sing your name. Well: they sing "cheese"."  (text, line 493)
 
 > Note for you (not shown in game): part of: state
 
-- "Gather the glowing cheese!"  (text, line 507)
-- "Cheese: %d of %d"  (message, line 509)
+- "Gather the glowing cheese!"  (text, line 509)
+- "Cheese: %d of %d"  (message, line 511)
 
 > Note for you (not shown in game): (three lives since 11 November: the owner, "if they sit while the music is still playing they lose a life". Before, one.)
 
-- "Musical Chairs"  (name, line 524)
-- "Walk round the chairs while the music plays. When it stops, get to a free chair and press Use to sit in it. No chair, you're out. Try to sit while the music is still playing and you lose a life."  (text, line 526)
-- "The music never stops"  (text, line 527)
-- "The chairs keep drifting round and round, and you drift awake."  (text, line 527)
-- "Musical Chairs"  (name, line 528)
-- "The last one sitting"  (text, line 529)
-- "You wake up sitting bolt upright in bed, and nobody can take it from you."  (text, line 529)
-- "No chair for you"  (text, line 530)
-- "You wake with a tune stuck in your head and the feeling that a chair laughed at you."  (text, line 530)
-- "Round and round"  (text, line 531)
-- "You wake dizzy, humming. Were there always that many chairs?"  (text, line 531)
+- "Musical Chairs"  (name, line 526)
+- "Walk round the chairs while the music plays. When it stops, get to a free chair and press Use to sit in it. No chair, you're out. Try to sit while the music is still playing and you lose a life."  (text, line 528)
+- "The music never stops"  (text, line 529)
+- "The chairs keep drifting round and round, and you drift awake."  (text, line 529)
+- "Musical Chairs"  (name, line 530)
+- "The last one sitting"  (text, line 531)
+- "You wake up sitting bolt upright in bed, and nobody can take it from you."  (text, line 531)
+- "No chair for you"  (text, line 532)
+- "You wake with a tune stuck in your head and the feeling that a chair laughed at you."  (text, line 532)
+- "Round and round"  (text, line 533)
+- "You wake dizzy, humming. Were there always that many chairs?"  (text, line 533)
 
 > Note for you (not shown in game): part of: tick
 
-- "Too soon!"  (text, line 618)
-- "You tried to sit while the music was still playing."  (text, line 618)
-- "No chair for you"  (text, line 658)
-- "The music stopped and every chair was taken. The chairs laugh at you (chairs can do that, here)."  (text, line 658)
-- "The last one sitting"  (text, line 666)
-- "The music stops for good. Yours is the only chair left, and it's very comfortable."  (text, line 666)
+- "Too soon!"  (text, line 620)
+- "You tried to sit while the music was still playing."  (text, line 620)
+- "No chair for you"  (text, line 660)
+- "The music stopped and every chair was taken. The chairs laugh at you (chairs can do that, here)."  (text, line 660)
+- "The last one sitting"  (text, line 668)
+- "The music stops for good. Yours is the only chair left, and it's very comfortable."  (text, line 668)
 
 > Note for you (not shown in game): part of: state
 
-- "Get ready: the music's about to start."  (text, line 681)
-- "Keep walking round the chairs... (don't sit yet!)"  (text, line 682)
-- "You've got a chair."  (text, line 684)
-- "SIT! Press Use at a free chair!"  (text, line 684)
-- "Safe! One chair fewer..."  (text, line 685)
-- "Round %d     Chairs: %d"  (message, line 687)
+- "Get ready: the music's about to start."  (text, line 683)
+- "Keep walking round the chairs... (don't sit yet!)"  (text, line 684)
+- "You've got a chair."  (text, line 686)
+- "SIT! Press Use at a free chair!"  (text, line 686)
+- "Safe! One chair fewer..."  (text, line 687)
+- "Round %d     Chairs: %d"  (message, line 689)
 
 > Note for you (not shown in game): Wings
 
-- "You can fly! Jump, then jump again in the air to flap. Fly through the golden rings."  (text, line 700)
-- "Gently down"  (text, line 701)
-- "You float down, softly, softly, into your own bed."  (text, line 701)
-- "You flew"  (text, line 703)
-- "You wake up light as air. For a moment you're sure you could step off the roof and keep going. Don't."  (text, line 703)
-- "Gently down"  (text, line 704)
-- "You wake from a flying dream, arms spread, smiling."  (text, line 704)
+- "You can fly! Jump, then jump again in the air to flap. Fly through the golden rings."  (text, line 702)
+- "Gently down"  (text, line 703)
+- "You float down, softly, softly, into your own bed."  (text, line 703)
+- "You flew"  (text, line 705)
+- "You wake up light as air. For a moment you're sure you could step off the roof and keep going. Don't."  (text, line 705)
+- "Gently down"  (text, line 706)
+- "You wake from a flying dream, arms spread, smiling."  (text, line 706)
 
 > Note for you (not shown in game): part of: tick
 
-- "You flew"  (text, line 774)
-- "Through every ring, round the pigeons, over the dream. You actually flew."  (text, line 774)
+- "You flew"  (text, line 776)
+- "Through every ring, round the pigeons, over the dream. You actually flew."  (text, line 776)
 
 > Note for you (not shown in game): part of: state
 
-- "Jump, then jump again in the air to flap!"  (text, line 787)
-- "Rings: %d of %d"  (message, line 788)
+- "Jump, then jump again in the air to flap!"  (text, line 789)
+- "Rings: %d of %d"  (message, line 790)
 
 > Note for you (not shown in game): It's Raining Melons
 
-- "It's Raining Melons"  (name, line 801)
-- "Watermelons are falling! Stand on a green glow to catch one. A red glow is a lead melon: keep out from under it."  (text, line 802)
-- "The rain stops"  (text, line 803)
-- "The last melon lands, the sun comes out, and you wake."  (text, line 803)
-- "It's Raining Melons"  (name, line 804)
-- "You wake up full, and sticky, and happy. There's no melon anywhere. There never is."  (text, line 805)
-- "You wake with a bump on your head that isn't there. Lead melons. Who grows those?"  (text, line 806)
-- "The rain stops"  (text, line 807)
-- "You wake to the sound of rain and, for a moment, hope."  (text, line 807)
+- "It's Raining Melons"  (name, line 803)
+- "Watermelons are falling! Stand on a green glow to catch one. A red glow is a lead melon: keep out from under it."  (text, line 804)
+- "The rain stops"  (text, line 805)
+- "The last melon lands, the sun comes out, and you wake."  (text, line 805)
+- "It's Raining Melons"  (name, line 806)
+- "You wake up full, and sticky, and happy. There's no melon anywhere. There never is."  (text, line 807)
+- "You wake with a bump on your head that isn't there. Lead melons. Who grows those?"  (text, line 808)
+- "The rain stops"  (text, line 809)
+- "You wake to the sound of rain and, for a moment, hope."  (text, line 809)
 
 > Note for you (not shown in game): part of: melon land
 
-- "A lead melon. It's exactly as heavy as it sounds."  (text, line 867)
-- "Your arms are full of melons and the sky is still raining them. A perfect dream."  (text, line 871)
+- "A lead melon. It's exactly as heavy as it sounds."  (text, line 869)
+- "Your arms are full of melons and the sky is still raining them. A perfect dream."  (text, line 873)
 
 > Note for you (not shown in game): part of: state
 
-- "Catch the melons! Stand on the green glows."  (text, line 903)
-- "Melons: %d of %d"  (message, line 904)
-- "The Heads in the Sky"  (text, line 909)
-- "Cheeeeese. Cheeeeeeeese."  (text, line 909)
-- "a choir of giant floating heads, humming, slow, warm, reverb-heavy and slightly off-key"  (text, line 909)
-- "The Heads in the Sky"  (text, line 910)
-- "The golden cheese! The golden cheese!"  (text, line 910)
-- "the same choir, suddenly excited, overlapping, high-pitched"  (text, line 910)
-- "The Music Man"  (text, line 911)
-- "Ladies and gentlemen, musical chairs! When the music stops... sit."  (text, line 911)
-- "a cheerful old game-show host, a little too close to the microphone"  (text, line 911)
-- "The Music Man"  (text, line 912)
-- "the game-show host, sudden and loud"  (text, line 912)
-- "A Gentle Voice"  (text, line 913)
-- "Go on. You always knew you could. Just... flap."  (text, line 913)
-- "a soft, kind, dreamy narrator, almost whispering"  (text, line 913)
-- "The Weatherman"  (text, line 914)
-- "Today's forecast: melons. Heavy melons, with a chance of lead."  (text, line 914)
-- "a chirpy TV weatherman, completely serious about it"  (text, line 914)
+- "Catch the melons! Stand on the green glows."  (text, line 905)
+- "Melons: %d of %d"  (message, line 906)
+- "The Heads in the Sky"  (text, line 911)
+- "Cheeeeese. Cheeeeeeeese."  (text, line 911)
+- "a choir of giant floating heads, humming, slow, warm, reverb-heavy and slightly off-key"  (text, line 911)
+- "The Heads in the Sky"  (text, line 912)
+- "The golden cheese! The golden cheese!"  (text, line 912)
+- "the same choir, suddenly excited, overlapping, high-pitched"  (text, line 912)
+- "The Music Man"  (text, line 913)
+- "Ladies and gentlemen, musical chairs! When the music stops... sit."  (text, line 913)
+- "a cheerful old game-show host, a little too close to the microphone"  (text, line 913)
+- "The Music Man"  (text, line 914)
+- "the game-show host, sudden and loud"  (text, line 914)
+- "A Gentle Voice"  (text, line 915)
+- "Go on. You always knew you could. Just... flap."  (text, line 915)
+- "a soft, kind, dreamy narrator, almost whispering"  (text, line 915)
+- "The Weatherman"  (text, line 916)
+- "Today's forecast: melons. Heavy melons, with a chance of lead."  (text, line 916)
+- "a chirpy TV weatherman, completely serious about it"  (text, line 916)
 
 ## ten more strange dreams (dreams you play) (sv_livingcity_strangedreams2.lua)
 
@@ -23712,330 +23717,330 @@ Made from version c94af82. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: tick
 
-- "Pencils down"  (text, line 569)
-- "The exam's over."  (text, line 569)
-- "Your exam"  (on-screen notice, line 617)
-- "He's eaten it. Your score: %d out of %d. %s"  (message, line 617)
-- "(in the dream) Doctor Kleiner ate %s's exam: %d out of %d."  (message, line 620)
-- "Top of the class"  (text, line 631)
-- "See me after class"  (text, line 631)
-- "%d out of %d. He chewed it thoughtfully, and %s."  (message, line 632)
-- "spat out the margins"  (message, line 632)
+- "Pencils down"  (text, line 574)
+- "The exam's over."  (text, line 574)
+- "Your exam"  (on-screen notice, line 622)
+- "He's eaten it. Your score: %d out of %d. %s"  (message, line 622)
+- "(in the dream) Doctor Kleiner ate %s's exam: %d out of %d."  (message, line 625)
+- "Top of the class"  (text, line 636)
+- "See me after class"  (text, line 636)
+- "%d out of %d. He chewed it thoughtfully, and %s."  (message, line 637)
+- "spat out the margins"  (message, line 637)
 
 > Note for you (not shown in game): part of: state
 
-- "Your papers will now be collected."  (text, line 668)
-- "Take your seats."  (text, line 669)
-- "Your answer: %s. (Type another letter to change it.) %d"  (message, line 674)
-- "Type A, B, C or D in chat. %d"  (message, line 675)
-- "Read the question..."  (text, line 676)
-- "He's eating YOUR exam..."  (text, line 679)
-- "Your score: %d out of %d"  (message, line 679)
-- "He's coming for YOUR paper..."  (text, line 679)
-- "Doctor Kleiner is eating"  (text, line 680)
-- "Doctor Kleiner is collecting"  (text, line 680)
-- "Your score: %d out of %d"  (message, line 683)
-- "Your score: ? (he hasn't eaten your paper yet)"  (text, line 683)
+- "Your papers will now be collected."  (text, line 673)
+- "Take your seats."  (text, line 674)
+- "Your answer: %s. (Type another letter to change it.) %d"  (message, line 679)
+- "Type A, B, C or D in chat. %d"  (message, line 680)
+- "Read the question..."  (text, line 681)
+- "He's eating YOUR exam..."  (text, line 684)
+- "Your score: %d out of %d"  (message, line 684)
+- "He's coming for YOUR paper..."  (text, line 684)
+- "Doctor Kleiner is eating"  (text, line 685)
+- "Doctor Kleiner is collecting"  (text, line 685)
+- "Your score: %d out of %d"  (message, line 688)
+- "Your score: ? (he hasn't eaten your paper yet)"  (text, line 688)
 
 > Note for you (not shown in game): The Last Train
 
-- "The Last Train"  (name, line 693)
-- "Catch the last train: reach its door at the end of the carriage before it leaves."  (text, line 694)
-- "The train leaves without you"  (text, line 695)
-- "The doors close, the train pulls away, and you wake up on the platform of your bed."  (text, line 695)
-- "The Last Train"  (name, line 696)
-- "All aboard"  (text, line 697)
-- "You wake as the train pulls out, safe on board. Where was it going? Away. That was enough."  (text, line 697)
-- "Missed it"  (text, line 698)
-- "You wake up running. You missed it. You always miss it."  (text, line 698)
+- "The Last Train"  (name, line 698)
+- "Catch the last train: reach its door at the end of the carriage before it leaves."  (text, line 699)
+- "The train leaves without you"  (text, line 700)
+- "The doors close, the train pulls away, and you wake up on the platform of your bed."  (text, line 700)
+- "The Last Train"  (name, line 701)
+- "All aboard"  (text, line 702)
+- "You wake as the train pulls out, safe on board. Where was it going? Away. That was enough."  (text, line 702)
+- "Missed it"  (text, line 703)
+- "You wake up running. You missed it. You always miss it."  (text, line 703)
 
 > Note for you (not shown in game): part of: tick
 
-- "All aboard"  (text, line 784)
-- "You slip through the doors just as they close. The train pulls out of the dream."  (text, line 784)
+- "All aboard"  (text, line 789)
+- "You slip through the doors just as they close. The train pulls out of the dream."  (text, line 789)
 
 > Note for you (not shown in game): part of: state
 
-- "The last train leaves in %d:%02d"  (message, line 792)
-- "(it only moves while someone's looking at it)"  (text, line 793)
+- "The last train leaves in %d:%02d"  (message, line 797)
+- "(it only moves while someone's looking at it)"  (text, line 798)
 
 > Note for you (not shown in game): Where's Lamarr?
 
-- "Where's Lamarr?"  (name, line 804)
-- "Doctor Kleiner's pet is loose among a room full of harmless headcrabs. Catch them (touch them). Lamarr, the golden one, counts three."  (text, line 805)
-- "Lamarr gets away"  (text, line 806)
-- "Somewhere a kind old voice is still calling "Lamarr?" as you wake."  (text, line 806)
-- "Where's Lamarr?"  (name, line 807)
-- "Found her"  (text, line 808)
-- "You wake up cuddling your pillow like a debeaked headcrab. It's oddly comforting."  (text, line 808)
-- "Still looking"  (text, line 809)
-- "You wake up checking under the bed for a headcrab. Just in case."  (text, line 809)
+- "Where's Lamarr?"  (name, line 809)
+- "Doctor Kleiner's pet is loose among a room full of harmless headcrabs. Catch them (touch them). Lamarr, the golden one, counts three."  (text, line 810)
+- "Lamarr gets away"  (text, line 811)
+- "Somewhere a kind old voice is still calling "Lamarr?" as you wake."  (text, line 811)
+- "Where's Lamarr?"  (name, line 812)
+- "Found her"  (text, line 813)
+- "You wake up cuddling your pillow like a debeaked headcrab. It's oddly comforting."  (text, line 813)
+- "Still looking"  (text, line 814)
+- "You wake up checking under the bed for a headcrab. Just in case."  (text, line 814)
 
 > Note for you (not shown in game): part of: tick
 
-- "Found her"  (text, line 869)
-- "Your arms are full of wriggling, harmless headcrabs, and Lamarr is licking your ear. Probably licking."  (text, line 869)
+- "Found her"  (text, line 874)
+- "Your arms are full of wriggling, harmless headcrabs, and Lamarr is licking your ear. Probably licking."  (text, line 874)
 
 > Note for you (not shown in game): part of: state
 
-- "Catch the headcrabs! Lamarr (golden) counts three."  (text, line 882)
-- "Caught: %d of %d"  (message, line 883)
+- "Catch the headcrabs! Lamarr (golden) counts three."  (text, line 887)
+- "Caught: %d of %d"  (message, line 888)
 
 > Note for you (not shown in game): Running in Molasses
 
-- "Running in Molasses"  (name, line 894)
-- "Your legs won't go. Reach the four glowing corners in turn while the giant zombie shambles after you."  (text, line 895)
-- "Still running"  (text, line 896)
-- "You run and run and get nowhere, and then you're awake, legs tangled in the sheets."  (text, line 896)
+- "Running in Molasses"  (name, line 899)
+- "Your legs won't go. Reach the four glowing corners in turn while the giant zombie shambles after you."  (text, line 900)
+- "Still running"  (text, line 901)
+- "You run and run and get nowhere, and then you're awake, legs tangled in the sheets."  (text, line 901)
 
 > Note for you (not shown in game): part of: tick
 
-- "It got you. You couldn't run."  (text, line 934)
-- "You got away"  (text, line 940)
-- "The last corner, and the floor lets go of your feet. You beat the nightmare."  (text, line 940)
+- "It got you. You couldn't run."  (text, line 939)
+- "You got away"  (text, line 945)
+- "The last corner, and the floor lets go of your feet. You beat the nightmare."  (text, line 945)
 
 > Note for you (not shown in game): part of: state
 
-- "Corners: %d of 4"  (message, line 950)
+- "Corners: %d of 4"  (message, line 955)
 
 > Note for you (not shown in game): Hot Potato
 
-- "Hot Potato"  (name, line 961)
-- "A live grenade! Touch someone (or a stand-in) to pass it on. Whoever's holding it when it goes off loses a life."  (text, line 962)
-- "The fuse fizzles"  (text, line 963)
-- "The grenade fizzles out, and so does the dream."  (text, line 963)
-- "Hot Potato"  (name, line 964)
-- "Still in one piece"  (text, line 965)
-- "You wake up and count your fingers. All there. Excellent."  (text, line 965)
-- "You wake up with your ears ringing. Which is odd, since it was a dream."  (text, line 966)
-- "It fizzled"  (text, line 967)
-- "You wake up holding nothing. Good."  (text, line 967)
+- "Hot Potato"  (name, line 966)
+- "A live grenade! Touch someone (or a stand-in) to pass it on. Whoever's holding it when it goes off loses a life."  (text, line 967)
+- "The fuse fizzles"  (text, line 968)
+- "The grenade fizzles out, and so does the dream."  (text, line 968)
+- "Hot Potato"  (name, line 969)
+- "Still in one piece"  (text, line 970)
+- "You wake up and count your fingers. All there. Excellent."  (text, line 970)
+- "You wake up with your ears ringing. Which is odd, since it was a dream."  (text, line 971)
+- "It fizzled"  (text, line 972)
+- "You wake up holding nothing. Good."  (text, line 972)
 
 > Note for you (not shown in game): part of: tick
 
-- "Still in one piece"  (text, line 1012)
-- "Six blasts, and you're still standing. Mostly."  (text, line 1012)
-- "It went off in your hands."  (text, line 1061)
+- "Still in one piece"  (text, line 1017)
+- "Six blasts, and you're still standing. Mostly."  (text, line 1017)
+- "It went off in your hands."  (text, line 1066)
 
 > Note for you (not shown in game): part of: state
 
-- "Blast %d of %d coming up..."  (message, line 1072)
-- "YOU HAVE THE GRENADE! Touch someone to pass it!"  (text, line 1073)
-- "has the grenade!"  (text, line 1074)
-- "Blasts: %d of %d"  (message, line 1075)
+- "Blast %d of %d coming up..."  (message, line 1077)
+- "YOU HAVE THE GRENADE! Touch someone to pass it!"  (text, line 1078)
+- "has the grenade!"  (text, line 1079)
+- "Blasts: %d of %d"  (message, line 1080)
 
 > Note for you (not shown in game): Overwatch Says
 
-- "Overwatch Says"  (name, line 1087)
-- "Do what the giant officer says, but only when he says "Overwatch says". Jump, crouch, freeze, or walk about."  (text, line 1088)
-- ""Dismissed," he says, and you wake standing to attention in bed."  (text, line 1089)
-- "Overwatch Says"  (name, line 1090)
-- "Model citizen"  (text, line 1091)
-- "You wake and jump out of bed before anyone tells you to. Then wonder why."  (text, line 1091)
-- "Overwatch didn't say"  (text, line 1092)
-- "You wake up crouching for no reason. He didn't say. He never said."  (text, line 1092)
-- "You wake standing to attention in bed."  (text, line 1093)
+- "Overwatch Says"  (name, line 1092)
+- "Do what the giant officer says, but only when he says "Overwatch says". Jump, crouch, freeze, or walk about."  (text, line 1093)
+- ""Dismissed," he says, and you wake standing to attention in bed."  (text, line 1094)
+- "Overwatch Says"  (name, line 1095)
+- "Model citizen"  (text, line 1096)
+- "You wake and jump out of bed before anyone tells you to. Then wonder why."  (text, line 1096)
+- "Overwatch didn't say"  (text, line 1097)
+- "You wake up crouching for no reason. He didn't say. He never said."  (text, line 1097)
+- "You wake standing to attention in bed."  (text, line 1098)
 
 > Note for you (not shown in game): part of: tick
 
-- "Model citizen"  (text, line 1133)
-- "Every order, to the letter. The officer salutes you. You've never felt so proud, or so strange."  (text, line 1133)
-- "Too slow"  (text, line 1148)
-- "Overwatch didn't say"  (text, line 1148)
-- "You didn't do as you were told."  (text, line 1148)
-- "He never said "Overwatch says"."  (text, line 1148)
+- "Model citizen"  (text, line 1138)
+- "Every order, to the letter. The officer salutes you. You've never felt so proud, or so strange."  (text, line 1138)
+- "Too slow"  (text, line 1153)
+- "Overwatch didn't say"  (text, line 1153)
+- "You didn't do as you were told."  (text, line 1153)
+- "He never said "Overwatch says"."  (text, line 1153)
 
 > Note for you (not shown in game): part of: state
 
-- "Order %d of %d"  (message, line 1161)
+- "Order %d of %d"  (message, line 1166)
 
 > Note for you (not shown in game): Dance Marathon
 
-- "Dance Marathon"  (name, line 1172)
-- "Dance! Jump on the big beat (every fourth, when the floor flashes). Twenty on the beat wins."  (text, line 1173)
-- "The last song"  (text, line 1174)
-- "The music slows, the lights come up, and you wake still tapping your foot."  (text, line 1174)
-- "Dance Marathon"  (name, line 1175)
-- "Dancing queen"  (text, line 1176)
-- "You wake up with your feet still moving. You've got rhythm. Who knew?"  (text, line 1176)
-- "The last song"  (text, line 1177)
-- "You wake humming something with a beat. Your foot taps on its own."  (text, line 1177)
+- "Dance Marathon"  (name, line 1177)
+- "Dance! Jump on the big beat (every fourth, when the floor flashes). Twenty on the beat wins."  (text, line 1178)
+- "The last song"  (text, line 1179)
+- "The music slows, the lights come up, and you wake still tapping your foot."  (text, line 1179)
+- "Dance Marathon"  (name, line 1180)
+- "Dancing queen"  (text, line 1181)
+- "You wake up with your feet still moving. You've got rhythm. Who knew?"  (text, line 1181)
+- "The last song"  (text, line 1182)
+- "You wake humming something with a beat. Your foot taps on its own."  (text, line 1182)
 
 > Note for you (not shown in game): part of: tick
 
-- "Dancing queen"  (text, line 1234)
-- "Twenty on the beat. The Strider bows to you. Striders can't bow. It bows anyway."  (text, line 1234)
-- "On the beat"  (on-screen notice, line 1235)
+- "Dancing queen"  (text, line 1239)
+- "Twenty on the beat. The Strider bows to you. Striders can't bow. It bows anyway."  (text, line 1239)
+- "On the beat"  (on-screen notice, line 1240)
 
 > Note for you (not shown in game): part of: state
 
-- "Get ready to jump on the big beat..."  (text, line 1243)
-- "On the beat: %d of %d"  (message, line 1244)
+- "Get ready to jump on the big beat..."  (text, line 1248)
+- "On the beat: %d of %d"  (message, line 1249)
 
 > Note for you (not shown in game): Counting Headcrabs
 
-- "Counting Headcrabs"  (name, line 1254)
-- "Count the headcrabs jumping over the fence (not the watermelons!). Then say how many in chat."  (text, line 1256)
-- "Fast asleep"  (text, line 1257)
-- "You lose count, and drift off properly."  (text, line 1257)
-- "Counting Headcrabs"  (name, line 1258)
-- "Well rested"  (text, line 1259)
-- "You wake up having slept like a baby. A baby who counts headcrabs. Very accurately."  (text, line 1259)
-- "Lost count"  (text, line 1260)
-- "You wake up still counting. Forty-one? Forty-two? There were never that many."  (text, line 1260)
-- "Fast asleep"  (text, line 1261)
-- "You lost count somewhere, and slept the deepest sleep you've had in years."  (text, line 1261)
+- "Counting Headcrabs"  (name, line 1259)
+- "Count the headcrabs jumping over the fence (not the watermelons!). Then say how many in chat."  (text, line 1261)
+- "Fast asleep"  (text, line 1262)
+- "You lose count, and drift off properly."  (text, line 1262)
+- "Counting Headcrabs"  (name, line 1263)
+- "Well rested"  (text, line 1264)
+- "You wake up having slept like a baby. A baby who counts headcrabs. Very accurately."  (text, line 1264)
+- "Lost count"  (text, line 1265)
+- "You wake up still counting. Forty-one? Forty-two? There were never that many."  (text, line 1265)
+- "Fast asleep"  (text, line 1266)
+- "You lost count somewhere, and slept the deepest sleep you've had in years."  (text, line 1266)
 
 > Note for you (not shown in game): part of: say
 
-- "Your count"  (on-screen notice, line 1306)
-- "You said {n}."  (on-screen notice, line 1306)
+- "Your count"  (on-screen notice, line 1311)
+- "You said {n}."  (on-screen notice, line 1311)
 
 > Note for you (not shown in game): part of: tick
 
-- "Well rested"  (text, line 1336)
-- "%d points. You counted every last one."  (message, line 1336)
-- "Lost count"  (text, line 1337)
-- "%d points, of the %d it took. You drifted off."  (message, line 1337)
-- "There were {n}"  (on-screen notice, line 1355)
-- "Exactly right: 2 points."  (text, line 1355)
-- "One off: 1 point."  (text, line 1355)
-- "Not even close."  (text, line 1355)
-- "You didn't say."  (on-screen notice, line 1355)
+- "Well rested"  (text, line 1341)
+- "%d points. You counted every last one."  (message, line 1341)
+- "Lost count"  (text, line 1342)
+- "%d points, of the %d it took. You drifted off."  (message, line 1342)
+- "There were {n}"  (on-screen notice, line 1360)
+- "Exactly right: 2 points."  (text, line 1360)
+- "One off: 1 point."  (text, line 1360)
+- "Not even close."  (text, line 1360)
+- "You didn't say."  (on-screen notice, line 1360)
 
 > Note for you (not shown in game): part of: state
 
-- "Count the headcrabs... (not the watermelons)"  (text, line 1364)
-- "You said {answer}. (Say another number to change it.)"  (text, line 1365)
-- "How many headcrabs? Say the number in chat. (%d)"  (message, line 1365)
-- "There were {n}."  (text, line 1366)
-- "Round %d of %d     Points: %d of %d"  (message, line 1368)
+- "Count the headcrabs... (not the watermelons)"  (text, line 1369)
+- "You said {answer}. (Say another number to change it.)"  (text, line 1370)
+- "How many headcrabs? Say the number in chat. (%d)"  (message, line 1370)
+- "There were {n}."  (text, line 1371)
+- "Round %d of %d     Points: %d of %d"  (message, line 1373)
 
 > Note for you (not shown in game): Every line said in these dreams (to record: VOICE_SCRIPTS.md)
 
-- "Father Grigori"  (text, line 1395)
-- "Back! Back to the pit, foul beast!"  (text, line 1395)
-- "an old, wild-eyed priest with a booming, theatrical voice, laughing between words"  (text, line 1395)
-- "Father Grigori"  (text, line 1396)
-- "It will not die! Why will it not die?!"  (text, line 1396)
-- "the old priest, delighted and horrified at once"  (text, line 1396)
-- "Father Grigori"  (text, line 1397)
-- "Eat, my children! Eat, while it stands still!"  (text, line 1397)
-- "the old priest, preaching at the top of his lungs"  (text, line 1397)
-- "Father Grigori"  (text, line 1398)
-- "I have been shooting this horse since the old days. I will shoot it until the end of days!"  (text, line 1398)
-- "the old priest, proud and completely mad"  (text, line 1398)
-- "Father Grigori"  (text, line 1399)
-- "Hah! Feel the wrath of the Lord, and buckshot!"  (text, line 1399)
-- "the old priest, cackling"  (text, line 1399)
 - "Father Grigori"  (text, line 1400)
-- "Hooves and all, children. Hooves and all."  (text, line 1400)
-- "the old priest, suddenly quiet and tender"  (text, line 1400)
+- "Back! Back to the pit, foul beast!"  (text, line 1400)
+- "an old, wild-eyed priest with a booming, theatrical voice, laughing between words"  (text, line 1400)
 - "Father Grigori"  (text, line 1401)
-- "insane yelling"  (text, line 1401)
-- "The Ring Announcer"  (text, line 1402)
-- "Ladies and gentlemen, citizens of all ages... welcome... to the Main Event!"  (text, line 1402)
-- "a classic big-fight ring announcer, stretching every vowel"  (text, line 1402)
-- "The Ring Announcer"  (text, line 1403)
-- "In the far corner, weighing in at four hundred pounds of pure debeaked fury... Lamarr!"  (text, line 1403)
-- "the ring announcer, building to a roar"  (text, line 1403)
-- "The Ring Announcer"  (text, line 1404)
-- "And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Vending Machine!"  (text, line 1404)
-- "the ring announcer, deadly serious"  (text, line 1404)
-- "The Ring Announcer"  (text, line 1405)
-- "And your final opponent... he's big, he's bald, he's barely a month old... the Baby!"  (text, line 1405)
-- "the ring announcer, almost screaming"  (text, line 1405)
-- "The Ring Announcer"  (text, line 1406)
-- "the ring announcer, ecstatic"  (text, line 1406)
+- "It will not die! Why will it not die?!"  (text, line 1401)
+- "the old priest, delighted and horrified at once"  (text, line 1401)
+- "Father Grigori"  (text, line 1402)
+- "Eat, my children! Eat, while it stands still!"  (text, line 1402)
+- "the old priest, preaching at the top of his lungs"  (text, line 1402)
+- "Father Grigori"  (text, line 1403)
+- "I have been shooting this horse since the old days. I will shoot it until the end of days!"  (text, line 1403)
+- "the old priest, proud and completely mad"  (text, line 1403)
+- "Father Grigori"  (text, line 1404)
+- "Hah! Feel the wrath of the Lord, and buckshot!"  (text, line 1404)
+- "the old priest, cackling"  (text, line 1404)
+- "Father Grigori"  (text, line 1405)
+- "Hooves and all, children. Hooves and all."  (text, line 1405)
+- "the old priest, suddenly quiet and tender"  (text, line 1405)
+- "Father Grigori"  (text, line 1406)
+- "insane yelling"  (text, line 1406)
 - "The Ring Announcer"  (text, line 1407)
-- "They're down and out!"  (text, line 1407)
-- "the ring announcer, ecstatic"  (text, line 1407)
+- "Ladies and gentlemen, citizens of all ages... welcome... to the Main Event!"  (text, line 1407)
+- "a classic big-fight ring announcer, stretching every vowel"  (text, line 1407)
 - "The Ring Announcer"  (text, line 1408)
-- "Your new... champion... of the world!"  (text, line 1408)
-- "the ring announcer, over a roaring crowd"  (text, line 1408)
-- "Doctor Kleiner"  (text, line 1409)
-- "Good morning, class. Pencils ready. Oh dear. You did study, didn't you? And... where are your trousers?"  (text, line 1409)
-- "an elderly, fussy, kindly professor, absent-minded and a little alarmed"  (text, line 1409)
-- "Doctor Kleiner"  (text, line 1410)
-- "Next question. Take your time. Actually, don't."  (text, line 1410)
-- "the old professor, peering over his glasses"  (text, line 1410)
-- "Doctor Kleiner"  (text, line 1411)
-- "This one will be on the test. This is the test."  (text, line 1411)
-- "the old professor, puzzled by his own words"  (text, line 1411)
-- "Doctor Kleiner"  (text, line 1412)
-- "Hmm. I'm not sure I know this one either."  (text, line 1412)
-- "the old professor, mumbling"  (text, line 1412)
-- "Doctor Kleiner"  (text, line 1413)
-- "Marvellous. All graded. I couldn't eat another bite."  (text, line 1413)
-- "the old professor, very full, patting his stomach"  (text, line 1413)
+- "In the far corner, weighing in at four hundred pounds of pure debeaked fury... Lamarr!"  (text, line 1408)
+- "the ring announcer, building to a roar"  (text, line 1408)
+- "The Ring Announcer"  (text, line 1409)
+- "And now, undefeated in forty bouts, dispensing pain at a reasonable price... the Vending Machine!"  (text, line 1409)
+- "the ring announcer, deadly serious"  (text, line 1409)
+- "The Ring Announcer"  (text, line 1410)
+- "And your final opponent... he's big, he's bald, he's barely a month old... the Baby!"  (text, line 1410)
+- "the ring announcer, almost screaming"  (text, line 1410)
+- "The Ring Announcer"  (text, line 1411)
+- "the ring announcer, ecstatic"  (text, line 1411)
+- "The Ring Announcer"  (text, line 1412)
+- "They're down and out!"  (text, line 1412)
+- "the ring announcer, ecstatic"  (text, line 1412)
+- "The Ring Announcer"  (text, line 1413)
+- "Your new... champion... of the world!"  (text, line 1413)
+- "the ring announcer, over a roaring crowd"  (text, line 1413)
 - "Doctor Kleiner"  (text, line 1414)
-- "Pencils down! I shall now collect your papers. Personally."  (text, line 1414)
-- "the old professor, licking his lips"  (text, line 1414)
+- "Good morning, class. Pencils ready. Oh dear. You did study, didn't you? And... where are your trousers?"  (text, line 1414)
+- "an elderly, fussy, kindly professor, absent-minded and a little alarmed"  (text, line 1414)
 - "Doctor Kleiner"  (text, line 1415)
-- "Mmm. A little dry."  (text, line 1415)
-- "the old professor, chewing loudly, mouth full"  (text, line 1415)
+- "Next question. Take your time. Actually, don't."  (text, line 1415)
+- "the old professor, peering over his glasses"  (text, line 1415)
 - "Doctor Kleiner"  (text, line 1416)
-- "Delicious. Absolutely delicious."  (text, line 1416)
-- "the old professor, mouth full, ecstatic"  (text, line 1416)
+- "This one will be on the test. This is the test."  (text, line 1416)
+- "the old professor, puzzled by his own words"  (text, line 1416)
 - "Doctor Kleiner"  (text, line 1417)
-- "I grade with my mouth. It's the only fair way."  (text, line 1417)
-- "the old professor, chewing, matter-of-fact"  (text, line 1417)
+- "Hmm. I'm not sure I know this one either."  (text, line 1417)
+- "the old professor, mumbling"  (text, line 1417)
 - "Doctor Kleiner"  (text, line 1418)
-- "Oh, this one has a lot of crossing out. Crunchy."  (text, line 1418)
-- "the old professor, crunching, delighted"  (text, line 1418)
-- "The Conductor"  (text, line 1419)
-- "Last train! Last train out of City Seventeen! All aboard!"  (text, line 1419)
-- "a hoarse old train conductor, echoing down a station platform"  (text, line 1419)
-- "The Conductor"  (text, line 1420)
-- "You're looking right at it. That never works in dreams."  (text, line 1420)
-- "the conductor, conspiratorial, a stage whisper"  (text, line 1420)
-- "The Conductor"  (text, line 1421)
-- "Doors closing! Doors closing!"  (text, line 1421)
-- "the conductor, urgent"  (text, line 1421)
+- "Marvellous. All graded. I couldn't eat another bite."  (text, line 1418)
+- "the old professor, very full, patting his stomach"  (text, line 1418)
+- "Doctor Kleiner"  (text, line 1419)
+- "Pencils down! I shall now collect your papers. Personally."  (text, line 1419)
+- "the old professor, licking his lips"  (text, line 1419)
+- "Doctor Kleiner"  (text, line 1420)
+- "Mmm. A little dry."  (text, line 1420)
+- "the old professor, chewing loudly, mouth full"  (text, line 1420)
+- "Doctor Kleiner"  (text, line 1421)
+- "Delicious. Absolutely delicious."  (text, line 1421)
+- "the old professor, mouth full, ecstatic"  (text, line 1421)
 - "Doctor Kleiner"  (text, line 1422)
-- "Lamarr? Lamarr! Oh, where has she got to now? Has anyone seen my headcrab?"  (text, line 1422)
-- "the old professor, fretting over a lost pet"  (text, line 1422)
+- "I grade with my mouth. It's the only fair way."  (text, line 1422)
+- "the old professor, chewing, matter-of-fact"  (text, line 1422)
 - "Doctor Kleiner"  (text, line 1423)
-- "Lamarr! There you are, you naughty girl!"  (text, line 1423)
-- "the old professor, overjoyed"  (text, line 1423)
-- "Run. Why aren't you running? Run..."  (text, line 1424)
-- "a slow, breathy, menacing whisper, dragged out"  (text, line 1424)
-- "The Host"  (text, line 1425)
-- "Hot potato! Don't be holding it when the music... I mean the grenade... stops!"  (text, line 1425)
-- "a manic children's party host"  (text, line 1425)
-- "The Officer"  (text, line 1426)
-- "Citizens. You will do as Overwatch says. Only as Overwatch says."  (text, line 1426)
-- "a Civil Protection officer through a gas mask radio, flat and clipped"  (text, line 1426)
-- "The Officer"  (text, line 1427)
-- "Overwatch says: jump."  (text, line 1427)
-- "the masked officer, flat"  (text, line 1427)
-- "The Officer"  (text, line 1428)
-- "Overwatch says: crouch."  (text, line 1428)
-- "the masked officer, flat"  (text, line 1428)
-- "The Officer"  (text, line 1429)
-- "Overwatch says: freeze."  (text, line 1429)
-- "the masked officer, flat"  (text, line 1429)
-- "The Officer"  (text, line 1430)
-- "Overwatch says: walk."  (text, line 1430)
-- "the masked officer, flat"  (text, line 1430)
+- "Oh, this one has a lot of crossing out. Crunchy."  (text, line 1423)
+- "the old professor, crunching, delighted"  (text, line 1423)
+- "The Conductor"  (text, line 1424)
+- "Last train! Last train out of City Seventeen! All aboard!"  (text, line 1424)
+- "a hoarse old train conductor, echoing down a station platform"  (text, line 1424)
+- "The Conductor"  (text, line 1425)
+- "You're looking right at it. That never works in dreams."  (text, line 1425)
+- "the conductor, conspiratorial, a stage whisper"  (text, line 1425)
+- "The Conductor"  (text, line 1426)
+- "Doors closing! Doors closing!"  (text, line 1426)
+- "the conductor, urgent"  (text, line 1426)
+- "Doctor Kleiner"  (text, line 1427)
+- "Lamarr? Lamarr! Oh, where has she got to now? Has anyone seen my headcrab?"  (text, line 1427)
+- "the old professor, fretting over a lost pet"  (text, line 1427)
+- "Doctor Kleiner"  (text, line 1428)
+- "Lamarr! There you are, you naughty girl!"  (text, line 1428)
+- "the old professor, overjoyed"  (text, line 1428)
+- "Run. Why aren't you running? Run..."  (text, line 1429)
+- "a slow, breathy, menacing whisper, dragged out"  (text, line 1429)
+- "The Host"  (text, line 1430)
+- "Hot potato! Don't be holding it when the music... I mean the grenade... stops!"  (text, line 1430)
+- "a manic children's party host"  (text, line 1430)
 - "The Officer"  (text, line 1431)
-- "the masked officer, flat, sly"  (text, line 1431)
+- "Citizens. You will do as Overwatch says. Only as Overwatch says."  (text, line 1431)
+- "a Civil Protection officer through a gas mask radio, flat and clipped"  (text, line 1431)
 - "The Officer"  (text, line 1432)
-- "the masked officer, flat, sly"  (text, line 1432)
+- "Overwatch says: jump."  (text, line 1432)
+- "the masked officer, flat"  (text, line 1432)
 - "The Officer"  (text, line 1433)
-- "Compliance noted. Dismissed."  (text, line 1433)
-- "the masked officer, almost pleased"  (text, line 1433)
-- "City Seventeen, are you ready to move? Jump on the big beat!"  (text, line 1434)
-- "an over-excited club DJ with heavy reverb"  (text, line 1434)
-- "A Sleepy Voice"  (text, line 1435)
-- "Close your eyes... and count the headcrabs. One... two..."  (text, line 1435)
-- "a soft, slow, yawning bedtime voice"  (text, line 1435)
-- "A Sleepy Voice"  (text, line 1436)
-- "How many was that? Say it... before you drift off..."  (text, line 1436)
-- "the sleepy voice, half asleep"  (text, line 1436)
-- "A Sleepy Voice"  (text, line 1437)
-- "Again... from the beginning..."  (text, line 1437)
-- "the sleepy voice, yawning"  (text, line 1437)
+- "Overwatch says: crouch."  (text, line 1433)
+- "the masked officer, flat"  (text, line 1433)
+- "The Officer"  (text, line 1434)
+- "Overwatch says: freeze."  (text, line 1434)
+- "the masked officer, flat"  (text, line 1434)
+- "The Officer"  (text, line 1435)
+- "Overwatch says: walk."  (text, line 1435)
+- "the masked officer, flat"  (text, line 1435)
+- "The Officer"  (text, line 1436)
+- "the masked officer, flat, sly"  (text, line 1436)
+- "The Officer"  (text, line 1437)
+- "the masked officer, flat, sly"  (text, line 1437)
+- "The Officer"  (text, line 1438)
+- "Compliance noted. Dismissed."  (text, line 1438)
+- "the masked officer, almost pleased"  (text, line 1438)
+- "City Seventeen, are you ready to move? Jump on the big beat!"  (text, line 1439)
+- "an over-excited club DJ with heavy reverb"  (text, line 1439)
+- "A Sleepy Voice"  (text, line 1440)
+- "Close your eyes... and count the headcrabs. One... two..."  (text, line 1440)
+- "a soft, slow, yawning bedtime voice"  (text, line 1440)
+- "A Sleepy Voice"  (text, line 1441)
+- "How many was that? Say it... before you drift off..."  (text, line 1441)
+- "the sleepy voice, half asleep"  (text, line 1441)
+- "A Sleepy Voice"  (text, line 1442)
+- "Again... from the beginning..."  (text, line 1442)
+- "the sleepy voice, yawning"  (text, line 1442)
 
 ## ten more strange dreams, nonsense on purpose (sv_livingcity_strangedreams3.lua)
 

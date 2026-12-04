@@ -1,6 +1,6 @@
 # Picture prompts for DALL-E (Copilot)
 
-The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a zip. First drawn up 13 November ("Game mode images with DALLE" chat), saved here 4 December so the list is not lost again. Tick an item when its picture is in the game.
+The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a zip. First drawn up 13 November ("Game mode images with DALLE" chat), saved here 4 December so the list is not lost again. Tick an item when its picture is in the game. Since 4 December the rest are drawn by code at the owner's asking (`_dev/posters/tiles.py` for tiles, `marks.js` for spray marks); a DALL-E picture of the same name can replace any of them.
 
 **Every time:** download the original PNG (not a screenshot or a saved preview). Never write "Half-Life", "Combine" or "Breen" in a prompt: describe the thing instead. Say "navy, rust red, cream" so the set hangs together.
 
@@ -13,10 +13,10 @@ The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a
 - [x] Freeze: ice. The Tea Party: chintz tablecloth. The Doors: wallpaper with eyes. The Watchers: eyes (20 November)
 - [x] Dance Marathon / Conga: disco floor. Maze: corridor tile. Crumble: cracked earth. The Exam: desk (4 December)
 - [x] The Last Train: seat fabric and carriage wall (4 December: the dream is now inside a carriage)
-- [ ] **Stop the Clocks:** Dense overlapping antique clock faces, cream enamel and brass, every clock showing a different time.
-- [ ] **The Main Event:** Worn off-white boxing ring canvas, scuffs, faded old bloodstains, a faint printed ring in the centre.
-- [ ] **Running in Molasses:** Thick dark treacle, glossy, slow ripples and stretched sticky strands.
-- [ ] **The Exam (paper):** Blank lined exam paper, faint blue lines, a red margin line.
+- [x] **Stop the Clocks:** Dense overlapping antique clock faces, cream enamel and brass, every clock showing a different time. (drawn by code, 4 December)
+- [x] **The Main Event:** Worn off-white boxing ring canvas, scuffs, faded old bloodstains, a faint printed ring in the centre. (drawn by code, 4 December)
+- [x] **Running in Molasses:** Thick dark treacle, glossy, slow ripples and stretched sticky strands. (drawn by code, 4 December)
+- [x] **The Exam (paper):** Blank lined exam paper, faint blue lines, a red margin line. (drawn by code, 4 December)
 
 ## 2. The nonsense pool (needs a little code: the strange dreams put random textures on random things)
 
@@ -53,9 +53,9 @@ Paste after each: *"Single graffiti mark isolated on a plain pure white backgrou
 
 - [x] The tally with one too many; NO RECORD (13 November)
 - [x] The closed eye; the broken shield; the lambda of tallies (4 December)
-- [ ] "RESIDENT 0431" in neat navy stencil, slashed through with one rust-red brush stroke, "HAS A NAME" scrawled underneath by hand.
-- [ ] "THEY COUNTED WRONG" in tall hurried white house-paint lettering, wide brush, runs at the bottom of each letter.
-- [ ] A small stencil of a four-pane window in warm yellow with a black figure silhouette inside.
+- [x] "RESIDENT 0431" in neat navy stencil, slashed through with one rust-red brush stroke, "HAS A NAME" scrawled underneath by hand. (drawn by code, 4 December)
+- [x] "THEY COUNTED WRONG" in tall hurried white house-paint lettering, wide brush, runs at the bottom of each letter. (drawn by code, 4 December)
+- [x] A small stencil of a four-pane window in warm yellow with a black figure silhouette inside. (drawn by code, 4 December)
 - [ ] "WHO IS 0398?" in cramped black marker, the question mark gone over three times.
 - [ ] A row of seven identical navy stencilled figures, the fourth painted over in solid rust red.
 

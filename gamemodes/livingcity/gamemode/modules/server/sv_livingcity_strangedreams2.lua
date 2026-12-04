@@ -469,6 +469,11 @@ do
 
     function def.build(g, dream)
         Plain(g, dream, 2, function(i, j) return (i + j) % 2 == 0 and Color(120, 95, 70) or Color(105, 82, 60) end)
+        -- (every other plate is a sheet of lined exam paper, where that picture is on the server)
+        local paper = LC.DreamArt("exampaper")
+        if paper ~= "models/debug/debugwhite" then
+            for _, f in ipairs(g.floor or {}) do if f.odd and IsValid(f.ent) then f.ent:SetMaterial(paper) f.ent:SetColor(Color(255, 255, 255)) f.col = Color(255, 255, 255) end end
+        end
         local c = dream.pos
         g.seats, g.desks, g.papers, g.seatOf, g.deskTop = {}, {}, {}, {}, {}
         local desk, chair = Model(DESK), Model(CHAIR)

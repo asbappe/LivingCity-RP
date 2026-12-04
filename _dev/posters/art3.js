@@ -31,6 +31,15 @@ const HAND = {
   U: ['M0,0 L0,9 Q0,14 5,14 Q10,14 10,9 L10,0', 10], V: ['M0,0 L5,14 L10,0', 10], W: ['M0,0 L3.5,14 L7,3 L10.5,14 L14,0', 14],
   X: ['M0,0 L10,14 M10,0 L0,14', 10], Y: ['M0,0 L5,7 L10,0 M5,7 L5,14', 10], Z: ['M0,0 L10,0 L0,14 L10,14', 10],
   "'": ['M1.2,0 L0.6,3.5', 2], '.': ['M1,13.4 L1.3,14', 2], ' ': ['', 5],
+  // (figures and a question mark, 4 December, for the spray can's marks: marks.js)
+  0: ['M5,0 Q0,0 0,7 Q0,14 5,14 Q10,14 10,7 Q10,0 5,0', 10], 1: ['M0.5,3.5 L4,0 L4,14', 5],
+  2: ['M0.5,3 Q1,0 5,0 Q9.5,0 9.5,3.5 Q9.5,6.5 0,14 L10,14', 10],
+  3: ['M0.5,2 Q2,0 5,0 Q9.5,0 9.5,3.5 Q9.5,7 4.5,7 Q10,7 10,10.5 Q10,14 5,14 Q1.5,14 0,11.5', 10],
+  4: ['M7.5,14 L7.5,0 L0,9.5 L10,9.5', 10], 5: ['M9,0 L1.5,0 L1,6 Q3,5 5,5 Q10,5 10,9.5 Q10,14 5,14 Q1.5,14 0,11.5', 10],
+  6: ['M9,1.5 Q7.5,0 5.5,0 Q0.5,0 0.5,8 Q0.5,14 5.2,14 Q9.8,14 9.8,10 Q9.8,6.2 5.2,6.2 Q1.5,6.2 0.6,9', 10], 7: ['M0,0 L10,0 L4,14', 10],
+  8: ['M5,7 Q0.8,7 0.8,3.5 Q0.8,0 5,0 Q9.2,0 9.2,3.5 Q9.2,7 5,7 Q0,7 0,10.5 Q0,14 5,14 Q10,14 10,10.5 Q10,7 5,7', 10],
+  9: ['M9.5,4.5 Q9.5,9 5,9 Q0.5,9 0.5,4.5 Q0.5,0 5,0 Q9.5,0 9.5,4.5 L9.5,10 Q9.5,14 5,14 Q2,14 0.5,12', 10],
+  '?': ['M0.5,3 Q1,0 4.5,0 Q8.5,0 8.5,3.5 Q8.5,6 4.5,8 L4.5,10.5 M4.5,13.4 L4.8,14', 9],
 };
 // sprayed words: [text, x (centre), y (baseline), size, turn (ignored: each line finds its own), colour]
 function scrawl(w) {
@@ -182,4 +191,4 @@ const FILTERS = `
   <filter id="over" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
   <filter id="spray" x="-10%" y="-20%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.5" result="d"/><feGaussianBlur in="d" stdDeviation="0.7"/></filter>`;
 
-module.exports = { DEFACE, defaceLayer, REBEL, rebelPage, FILTERS, lambda, scrawl, WHITE, ORANGE };
+module.exports = { DEFACE, defaceLayer, REBEL, rebelPage, FILTERS, lambda, scrawl, WHITE, ORANGE, BLACK };

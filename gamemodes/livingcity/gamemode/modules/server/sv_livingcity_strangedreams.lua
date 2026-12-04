@@ -119,17 +119,19 @@ LC.DreamSurfaces = {
     spy = { "wallpaper" }, newsreel = { "carpet" }, massgames = { "track" }, scrap = { "rust" },
     flowers = { "meadow" }, duck = { "sand" }, ravenholm = { "cobbles", DIM },
     chairs = { "tiles" }, flying = { "marbled" }, melons = { "petals" }, horse = { "dirt", DIM },
-    boxing = { "rubber" }, exam = { "desk" }, dance = { "disco", "soft" }, conga = { "disco", "soft" },
-    sheep = { "grass" }, clocks = { "moon", "soft" }, tea = { "chintz" }, derby = { "dirt" },
+    boxing = { "canvas" }, exam = { "desk" }, dance = { "disco", "soft" }, conga = { "disco", "soft" },
+    sheep = { "grass" }, clocks = { "clocks", "soft" }, tea = { "chintz" }, derby = { "dirt" },
     doors = { "eyepaper" }, shh = { "satin", "soft" }, bubbles = { "pebbles", "soft" },
-    watchers = { "eyes" }, train = { "seat" },
+    watchers = { "eyes" }, train = { "seat" }, molasses = { "molasses" },
 }
 -- (the owner's own pictures, 20 November, in place of the free ones those four had: ice under Freeze,
 -- Citizen (it was snow), a stained chintz tablecloth under The Tea Party (gingham), a wallpaper with
 -- eyes in it under The Doors (a lilac damask), a floor of eyes under The Watchers (dark wallpaper);
 -- 4 December, four more: a lit disco floor under both dance dreams (parquet), a green and cream
 -- corridor tile under Maze (worn tile), cracked earth under Crumble (old mosaic), a carved school desk
--- under The Exam (terrazzo))
+-- under The Exam (terrazzo); and drawn by code that day (_dev/posters/tiles.py), at the owner's asking:
+-- clock faces under Stop the Clocks (the moon), a ring canvas under The Main Event (rubber), treacle
+-- under Running in Molasses (it had none), lined exam paper on every other plate of The Exam)
 -- The surface and the colour for a dream's ground: its picture, or the plain floor in col as before.
 function LC.DreamSurface(id, col)
     local s = LC.DreamSurfaces[id]
