@@ -126,9 +126,18 @@ def main():
     #  November leaked at a test trigger whose middle was in the void over the buried inlet's roof)
     run([py, "map_leak_points.py", args.out], show=("OUTSIDE", "entities in air"))
     fin = map_budget.count(os.path.join(HERE, args.out))
-    for key in ("faces", "verts"):
-        if map_budget.over(fin, key):
-            print("  OVER vbsp's limit on %s: it will not compile" % key)
+    if map_budget.over(fin, "faces"):
+        print("  OVER vbsp's limit on faces: it will not compile")
+    # (the vertices are a range since 4 December: what the file holds, and what a compile may make of it. City 18 compiled
+    #  to 1.54 times its count; this map's own first compile came to its count)
+    most = map_budget.LIMITS["verts"]
+    if fin["verts_counted"] > most:
+        print("  OVER vbsp's limit on verts: it will not compile")
+    elif map_budget.over(fin, "verts"):
+        print("  vertices: %s counted, but a compile's vertex lump may come to about %s (an estimate): past %s stock vbsp stops, and "
+              "vbsp++ drops the ones no face uses (those used: up to about %s, which %s)" % (
+                  format(fin["verts_counted"], ","), format(fin["verts"], ","), format(most, ","), format(fin["verts_used"], ","),
+                  "is over too: cut geometry" if fin["verts_used"] > most else "fits"))
     print("written: %s (compile it alone: a spawn on the first canal's quay, the owner's sun)" % args.out)
 
 

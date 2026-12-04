@@ -6,6 +6,8 @@ vbsp: "Too many detail brush faces, max = 65536"; and City 18 and every other pi
     python3 map_budget.py FILE.vmf --by vis            ...and where its brushes and drawn faces go, by visgroup
     python3 map_budget.py FILE.vmf --by mat            ...by material (--by ent: by brush entity class; --top N)
     python3 map_budget.py FILE.vmf --line              one line (what every build prints)
+    python3 map_budget.py --bsp FILE.bsp               a COMPILED map's own counts, exact (needs numpy and scipy)
+    python3 map_budget.py FILE.vmf --bsp FILE.bsp      both, and how this tool's vertex count stood to that compile
 
 What it counts, as vbsp will (read off the VMF, so a floor under what the compile reports):
   brushes      every solid: the world's, func_detail's, every brush entity's (triggers, clips and hints too)
@@ -18,12 +20,24 @@ What it counts, as vbsp will (read off the VMF, so a floor under what the compil
                and the world's faces again wherever the BSP divides the world. Detail and the world share one limit.
   displacements, props (prop_static apart), entities (every entity block but the world), overlays, brush models
                (every brush entity but func_detail is a model of its own, func_areaportal too)
-  vertices     an estimate of vbsp's unique vertices (MAX_MAP_VERTS, 65,536: the owner's compile of the ring's test
-               map, 24 November, stopped on "Too many unique verts, 70769/65536" with its faces well under their limit):
-               the corners of every drawn face and of every displacement's base, plus VERT_CUT_SHARE of the corners
-               vbsp adds where it cuts a face every 31 luxels for its lightmap (a face's corners are worked out from
-               its brush's planes, so it needs no vertices_plus). Calibrated on that compile: 50,570 corners and
-               34,045 cut corners against vbsp's 70,769
+  vertices     vbsp's unique vertices (MAX_MAP_VERTS, 65,536), as a RANGE, because a VMF does not say how the
+               compile will cut it. COUNTED: the corners of every drawn face and of every displacement's base, plus
+               VERT_CUT_SHARE of the corners vbsp adds where it cuts a face every 31 luxels for its lightmap (a face's
+               corners are worked out from its brush's planes, so it needs no vertices_plus). UP TO: what a compile's
+               vertex lump may hold, VERT_LUMP_MOST times the counted, and of those what its faces may use,
+               VERT_USED_MOST times. NEAR and OVER go by the lump's "up to". The compiles these come from:
+                 the ring's test map, 24 November (ours, built by map_ring_walk.py): counted 50,570 corners and
+                   34,045 cut corners, 70,997; vbsp stopped on "Too many unique verts, 70769/65536": 1.00 times
+                 City 18, 28 to 30 November (the owner's, c18_lc_yours_1128 to 1130a): counted about 38,900; its
+                   compile's vertex lump 60,020 (their vrad log; 59,882 by their vbsp++ run alone): 1.54 times; of
+                   them 45,836 used by a face: 1.18 times. Until 4 December this tool printed 38,900 "of 65,536"
+                   for it and no warning
+               The lump is fuller than what the faces use (City 18 76%, the ring with the bunker 53,527 of 65,201,
+               the cave 10,058 of 10,746): vbsp joins faces again and leaves their corners behind. vbsp++ drops
+               those leftovers by itself when the lump is full (-cullverts or -cullall: always), so with it the
+               "used" figure is the one that must fit; stock vbsp stops on the lump. A compiled map gives the real
+               numbers: --bsp (map_viscluster.Bsp reads it). When a VMF and its own compile are both at hand, run
+               both together and write the pair down here: two are not enough to do better than a range
 
 The limits are Garry's Mod's (its own vbsp, as its changelists raised them: 19 February 2019, 9 June 2021, March 2024):
 faces 65,536 (MAX_MAP_FACES, never raised: world, detail and brush entities share it; the one the ring hit), brush
@@ -86,7 +100,23 @@ def axial(n):
 
 
 VERT_CUT_SHARE = 0.6     # (of the cut corners counted, vbsp's own count had about 59%: cuts that line up are shared)
-VERT_NEAR = 58000        # (an estimate: warn this far below the limit)
+VERT_NEAR = 58000        # (warn this far below the limit; measured against the lump's "up to")
+VERT_LUMP_MOST = 1.55    # (a compile's vertex lump over the counted: City 18, 60,020 over about 38,900; the ring's test map 1.00)
+VERT_USED_MOST = 1.18    # (of the lump, what the faces use, over the counted: City 18, 45,836 over about 38,900)
+
+
+def vert_range(c):
+    """Fill in the vertex range from what was counted: verts_counted (the floor), verts_used (the most a compile's faces
+    are likely to use) and verts (the most its vertex lump is likely to hold: what NEAR and OVER go by)."""
+    c["verts_counted"] = c["vert_corners"] + int(VERT_CUT_SHARE * c["vert_cuts"])
+    c["verts_used"] = int(math.ceil(VERT_USED_MOST * c["verts_counted"]))
+    c["verts"] = int(math.ceil(VERT_LUMP_MOST * c["verts_counted"]))
+    return c
+
+
+def vert_flag(c):
+    """" OVER", " NEAR" or "" for the vertices, by the most the lump may hold."""
+    return over(c, "verts") or (" NEAR" if c["verts"] > VERT_NEAR else "")
 
 
 def plane3(text):
@@ -322,7 +352,7 @@ def count(path, deep=False, by=None, luxels=31):
             take(sol, "detail" if cls == "func_detail" else "ent", cls)
     c["planes"] = 2 * len(planes)
     c["vert_corners"] = len(vset)
-    c["verts"] = len(vset) + int(VERT_CUT_SHARE * c["vert_cuts"])
+    vert_range(c)
     c["faces"] = c["world"] + c["sky"] + c["detail"] + c["detail_sky"] + c["brush_ents"]
     c["groups"] = groups
     return c
@@ -336,6 +366,9 @@ def add(counts):
                 t[k] = t.get(k, 0) + v
     t["groups"] = {}
     t["planes_note"] = "planes added together count shared ones twice"
+    if "verts_counted" in t:                   # (the range again from the summed count, not three rounded sums)
+        t["verts_used"] = int(math.ceil(VERT_USED_MOST * t["verts_counted"]))
+        t["verts"] = int(math.ceil(VERT_LUMP_MOST * t["verts_counted"]))
     return t
 
 
@@ -349,10 +382,10 @@ def line(c):
     """One line, for a build's output."""
     deep = " (+%s lightmap cuts)" % format(c["lightmap_cuts"], ",") if c.get("lightmap_cuts") else ""
     return ("budget: %s brushes, %s sides, faces %s world (+%s sky) + %s detail + %s brush entities = %s of 65,536%s%s, "
-            "vertices about %s of 65,536%s, %s displacements, %s props, %s entities" % (
+            "vertices %s counted, a compile up to about %s of 65,536%s, %s displacements, %s props, %s entities" % (
                 format(c["brushes"], ","), format(c["sides"], ","), format(c["world"], ","), format(c["sky"] + c["detail_sky"], ","),
                 format(c["detail"], ","), format(c["brush_ents"], ","), format(c["faces"], ","), deep, over(c, "faces"),
-                format(c["verts"], ","), over(c, "verts") or (" NEAR" if c["verts"] > VERT_NEAR else ""),
+                format(c["verts_counted"], ","), format(c["verts"], ","), vert_flag(c),
                 format(c["displacements"], ","), format(c["props"], ","), format(c["entities"], ",")))
 
 
@@ -389,23 +422,240 @@ def report(c):
     row("  brush entities", c["brush_ents"])
     if c.get("lightmap_cuts"):
         row("  + lightmap cuts (about)", c["lightmap_cuts"], note="  -> %s" % format(c["faces"] + c["lightmap_cuts"], ","))
-    row("vertices (estimate)", c["verts"], "verts", "  (%s corners + %d%% of %s lightmap cut corners)" % (
+    row("vertices, counted in the VMF", c["verts_counted"], note="   (%s corners + %d%% of %s lightmap cut corners: the floor)" % (
         format(c["vert_corners"], ","), round(VERT_CUT_SHARE * 100), format(c["vert_cuts"], ",")))
+    row("  a compile's lump, up to", c["verts"], "verts", "%s  (an estimate, x%.2f: City 18's compile; ours have come to x1.00)" % (
+        " NEAR" if vert_flag(c) == " NEAR" else "", VERT_LUMP_MOST))
+    row("  used by its faces, up to", c["verts_used"], note="   (an estimate, x%.2f: what must fit with vbsp++, which drops the rest; --bsp reads a real compile)" % VERT_USED_MOST)
     row("displacements", c["displacements"], "displacements")
     row("brush models", c["models"], "models")
     row("entities", c["entities"], "entities", "  (%s props, %s of them prop_static)" % (format(c["props"], ","), format(c["static_props"], ",")))
     row("overlays", c["overlays"], "overlays")
 
 
+# a compiled map's lumps, as this report names them (the lump numbers, sizes and limits are map_compile.LIMITS: Garry's
+# Mod's, as the owner's vrad++ prints them)
+BSP_NAMES = {"vertexes": "vertices (the vertex lump)", "faces": "faces", "planes": "planes", "nodes": "nodes", "leaves": "leaves",
+             "leaffaces": "leaf faces", "leafbrushes": "leaf brushes", "primindices": "t-junction list (primindices)",
+             "brushes": "brushes", "brushsides": "brush sides", "texinfos": "texture infos", "dispinfos": "displacements",
+             "overlays": "overlays", "edges": "edges", "surfedges": "surfedges", "entdata": "entity text, bytes"}
+
+
+def bsp_count(path):
+    """A COMPILED map's own counts: nothing here is an estimate. Each is the size of a lump of the file, read by
+    map_viscluster.Bsp, and "used by a face" is counted from the face, surfedge and edge lumps (every vertex some face's
+    edge names: what vbsp++ keeps when it drops the rest). Returns {"file", "version", "rows": [(name, count, limit)],
+    "verts", "verts_used", "faces", "models", "entities"}."""
+    import os
+    import struct
+    if not os.path.isfile(path):
+        sys.exit("STOP: no such file: %s" % path)
+    try:
+        import map_compile
+        import map_viscluster
+    except ImportError as e:
+        sys.exit("STOP: --bsp reads the map with map_viscluster.py, which needs numpy and scipy (pip install numpy scipy): %s" % e)
+    b = map_viscluster.Bsp(path)
+    c = {"file": path, "version": b.version, "rows": [(name, len(b.lump(k)) // size, lim) for name, k, size, lim in map_compile.LIMITS]}
+    got = {name: v for name, v, _lim in c["rows"]}
+    faces, edges, surf = b.lump(7), b.lump(12), b.lump(13)
+    ev = struct.unpack("<%dH" % (len(edges) // 2), edges[:len(edges) // 2 * 2])
+    se = struct.unpack("<%di" % (len(surf) // 4), surf[:len(surf) // 4 * 4])
+    used = set()
+    for k in range(got["faces"]):
+        first, n = struct.unpack_from("<ih", faces, 56 * k + 4)
+        for e in se[first:first + n]:
+            used.add(ev[2 * e] if e >= 0 else ev[-2 * e + 1])
+    c["verts"], c["verts_used"], c["faces"] = got["vertexes"], len(used), got["faces"]
+    c["models"] = len(b.lump(14)) // 48
+    c["entities"] = len(re.findall(rb"(?m)^\{", b.lump(0)))
+    return c
+
+
+def bsp_report(c):
+    def row(name, v, lim=None, note=""):
+        tail = "   of %s (%d%%)%s" % (format(lim, ","), round(100.0 * v / lim), " OVER" if v > lim else "") if lim else ""
+        print("  %-30s %9s%s%s" % (name, format(v, ","), tail, note))
+    print("%s   (a compiled map, BSP version %d: every count below is EXACT, read from its lumps)" % (c["file"], c["version"]))
+    for name, v, lim in c["rows"]:
+        row(BSP_NAMES.get(name, name), v, lim, "  NEAR" if name == "vertexes" and VERT_NEAR < v <= lim else "")
+        if name == "vertexes":
+            left = v - c["verts_used"]
+            row("  used by a face", c["verts_used"], lim, "   (what must fit with vbsp++: it drops the rest when the lump is full, or always with -cullverts)")
+            row("  left over", left, note="   (%d%% of the lump: corners no face uses any more)" % round(100.0 * left / v) if v else "")
+    row("brush models", c["models"], LIMITS["models"])
+    row("entities", c["entities"], note="   (as compiled: static props, details and overlays are no longer entities)")
+
+
+def pair_report(v, b):
+    """A VMF's count beside its own compile: the figures to write down in this file's notes."""
+    n = max(v["verts_counted"], 1)
+    print("this pair (when the BSP is this VMF's own compile, write it in map_budget.py's notes on the vertices):")
+    print("  counted in the VMF %s (%s corners, %s lightmap cut corners); the compile's vertex lump %s: %.2f times; used by a face %s: %.2f times" % (
+        format(v["verts_counted"], ","), format(v["vert_corners"], ","), format(v["vert_cuts"], ","),
+        format(b["verts"], ","), b["verts"] / float(n), format(b["verts_used"], ","), b["verts_used"] / float(n)))
+    out = [name for name, est, real in (("the lump", v["verts"], b["verts"]), ("the faces' use", v["verts_used"], b["verts_used"])) if real > est]
+    low = b["verts_used"] < v["verts_counted"]
+    print("  the range said: lump up to %s, used up to %s: %s" % (
+        format(v["verts"], ","), format(v["verts_used"], ","),
+        ("ABOVE the range on %s: raise VERT_LUMP_MOST or VERT_USED_MOST" % " and ".join(out)) if out else
+        ("inside it" + (", though the faces use fewer than were counted" if low else ""))))
+
+
+def synthetic_bsp(path, verts=10, faces=((0, 1, 2, 3), (2, 3, 4, 5, 6)), brushes=3, sides=20, planes=5, disps=1, overlays=2, models=1,
+                  prims=4, entities=2):
+    """Write a small made-up compiled map: a real header (VBSP, version 20, 64 lump entries, a revision) and lumps of
+    known sizes. Its faces' edges name the given vertex numbers, so "used by a face" is known too. For the check."""
+    import struct
+    lumps = {k: b"" for k in range(64)}
+    lumps[3] = b"".join(struct.pack("<3f", k, 0, 0) for k in range(verts))
+    edges, surf, frec = [(0, 0)], [], b""                  # (edge 0 is never used: a surfedge of 0 has no sign)
+    for n, ring in enumerate(faces):
+        first = len(surf)
+        for i, a in enumerate(ring):
+            nxt = ring[(i + 1) % len(ring)]
+            edges.append((a, nxt) if n % 2 == 0 else (nxt, a))
+            surf.append(len(edges) - 1 if n % 2 == 0 else -(len(edges) - 1))   # (every other face names its edges backwards)
+        frec += struct.pack("<HBBihhhh4BifiiiiiHHI", 0, 0, 1, first, len(ring), 0, -1, -1, 0, 0, 0, 0, -1, 0.0, 0, 0, 0, 0, n, 0, 0, 0)
+    lumps[12] = b"".join(struct.pack("<2H", *e) for e in edges)
+    lumps[13] = b"".join(struct.pack("<i", e) for e in surf)
+    lumps[7] = frec
+    for k, size, n in ((18, 12, brushes), (19, 8, sides), (1, 20, planes), (26, 176, disps), (45, 352, overlays), (14, 48, models), (39, 2, prims)):
+        lumps[k] = b"\0" * (size * n)
+    lumps[0] = ("".join('{\n"classname" "%s"\n}\n' % ("worldspawn" if k == 0 else "info_player_start") for k in range(entities))).encode() + b"\0"
+    head, body, at = b"", b"", 8 + 16 * 64 + 4
+    for k in range(64):
+        head += struct.pack("<iii4s", at + len(body) if lumps[k] else 0, len(lumps[k]), 0, b"\0\0\0\0")
+        body += lumps[k] + b"\0" * (-len(lumps[k]) % 4)
+    with open(path, "wb") as fh:
+        fh.write(struct.pack("<4si", b"VBSP", 20) + head + struct.pack("<i", 1) + body)
+
+
+CHECK_VMF = """versioninfo
+{
+}
+world
+{
+\t"id" "1"
+\t"classname" "worldspawn"
+\tsolid
+\t{
+\t\t"id" "2"
+%s\t}
+}
+"""
+
+
+def self_check():
+    """The tool's own check (no compiler needed): --bsp against a made-up compiled map whose counts are known, and the
+    vertex range and its warnings against the two compiles it comes from. Returns the problems found."""
+    import contextlib
+    import io
+    import os
+    import shutil
+    import tempfile
+    bad = []
+
+    def want(what, got, exp):
+        if got != exp:
+            bad.append("%s: %r, expected %r" % (what, got, exp))
+
+    def printed(fn, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            fn(*args)
+        return out.getvalue()
+    tmp = tempfile.mkdtemp()
+    try:
+        # 1. a compiled map of known sizes: 10 vertices of which two faces name 7, and so on
+        path = os.path.join(tmp, "made_up.bsp")
+        synthetic_bsp(path)
+        b = bsp_count(path)
+        got = {name: v for name, v, _lim in b["rows"]}
+        for name, exp in (("vertexes", 10), ("faces", 2), ("brushes", 3), ("brushsides", 20), ("planes", 5), ("dispinfos", 1),
+                          ("overlays", 2), ("primindices", 4), ("edges", 10), ("surfedges", 9)):
+            want("--bsp " + name, got[name], exp)
+        for key, exp in (("version", 20), ("verts", 10), ("verts_used", 7), ("faces", 2), ("models", 1), ("entities", 2)):
+            want("--bsp " + key, b[key], exp)
+        lines = printed(bsp_report, b).split("\n")
+        want("--bsp says its counts are exact", "EXACT" in lines[0], True)
+        want("--bsp vertices line, the first", " ".join(lines[1].split()[:8]), "vertices (the vertex lump) 10 of 65,536 (0%)")
+        want("--bsp used line", " ".join(lines[2].split()[:8]), "used by a face 7 of 65,536 (0%)")
+        want("--bsp left over line", " ".join(lines[3].split()[:3]), "left over 3")
+        # a lump as full as City 18's is said to be near the limit
+        synthetic_bsp(path, verts=60020, faces=((0, 1, 2),))
+        want("--bsp marks a lump of 60,020 NEAR", "(92%)  NEAR" in printed(bsp_report, bsp_count(path)).split("\n")[1], True)
+        # what is not a compiled map is refused
+        with open(path, "wb") as fh:
+            fh.write(b"nope" + b"\0" * 2000)
+        try:
+            bsp_count(path)
+            bad.append("--bsp read a file that is not a Source map")
+        except SystemExit as e:
+            want("--bsp refuses what is not a Source map", "not a Source map" in str(e), True)
+        # 2. the range. A cube: 8 corners counted
+        cube = "".join('\t\tside\n\t\t{\n\t\t\t"id" "%d"\n\t\t\t"plane" "%s"\n\t\t\t"material" "CONCRETE/CONCRETEFLOOR001A"\n'
+                       '\t\t\t"uaxis" "[%s 0] 0.25"\n\t\t\t"vaxis" "[%s 0] 0.25"\n\t\t\t"lightmapscale" "16"\n\t\t}\n' % (k + 3, pl, u, v)
+                       for k, (pl, u, v) in enumerate((
+                           ("(0 64 64) (64 64 64) (64 0 64)", "1 0 0", "0 -1 0"), ("(0 0 0) (64 0 0) (64 64 0)", "1 0 0", "0 -1 0"),
+                           ("(0 64 64) (0 0 64) (0 0 0)", "0 1 0", "0 0 -1"), ("(64 64 0) (64 0 0) (64 0 64)", "0 1 0", "0 0 -1"),
+                           ("(64 64 64) (0 64 64) (0 64 0)", "1 0 0", "0 0 -1"), ("(64 0 0) (0 0 0) (0 0 64)", "1 0 0", "0 0 -1"))))
+        c = text_count(CHECK_VMF % cube)
+        want("a cube's corners", c["vert_corners"], 8)
+        want("a cube's counted vertices", c["verts_counted"], 8 + int(VERT_CUT_SHARE * c["vert_cuts"]))
+        want("a cube's range", (c["verts_used"], c["verts"]),
+             (int(math.ceil(VERT_USED_MOST * c["verts_counted"])), int(math.ceil(VERT_LUMP_MOST * c["verts_counted"]))))
+        want("a cube is not flagged", vert_flag(c), "")
+        want("a cube's line names both figures", "vertices %d counted, a compile up to about %d of 65,536," % (c["verts_counted"], c["verts"]) in line(c), True)
+        want("a cube's report marks the estimates", printed(report, c).count("(an estimate"), 2)
+        # City 18 as this tool counted it (about 38,900: 37,600 corners) compiled to a lump of 60,020 with 45,836 used
+        city = vert_range(dict(c, vert_corners=37600, vert_cuts=2166))
+        want("City 18's count", city["verts_counted"], 38899)
+        want("City 18's lump (60,020) is inside the range", city["verts_counted"] <= 60020 <= city["verts"], True)
+        want("City 18's used vertices (45,836) are inside the range", city["verts_counted"] <= 45836 <= city["verts_used"], True)
+        want("City 18 is flagged", vert_flag(city), " NEAR")
+        want("City 18's line says so", "of 65,536 NEAR," in line(city), True)
+        # the ring's test map (50,570 corners, 34,045 cut corners) stopped vbsp at 70,769
+        ring = vert_range(dict(c, vert_corners=50570, vert_cuts=34045))
+        want("the ring's test map is inside the range", ring["verts_counted"] * 0.99 <= 70769 <= ring["verts"], True)
+        want("the ring's test map is flagged", vert_flag(ring), " OVER")
+        # a map past the limit by the upper figure is OVER, though its count alone would fit
+        edge = vert_range(dict(c, vert_corners=42300, vert_cuts=0))
+        want("42,300 counted is OVER", (edge["verts_counted"] < LIMITS["verts"], vert_flag(edge), over(edge, "verts")), (True, " OVER", " OVER"))
+        # several files together: the range of the sum
+        both = add([city, city])
+        want("two files together", (both["verts_counted"], both["verts"]), (2 * 38899, int(math.ceil(VERT_LUMP_MOST * 2 * 38899))))
+        # a VMF beside its compile
+        synthetic_bsp(path, verts=60020, faces=((0, 1, 2),))
+        said = printed(pair_report, city, dict(bsp_count(path), verts_used=45836))
+        want("the pair line", "vertex lump 60,020: 1.54 times; used by a face 45,836: 1.18 times" in said and "inside it" in said, True)
+        said = printed(pair_report, city, dict(bsp_count(path), verts=64000, verts_used=45836))
+        want("a compile above the range is said to be", "ABOVE the range on the lump" in said, True)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("vmf", nargs="+")
+    ap.add_argument("vmf", nargs="*")
+    ap.add_argument("--bsp", action="append", default=[], metavar="FILE.bsp",
+                    help="a COMPILED map: print its own counts against the limits (exact, vertices first); with one VMF, also how the count stood to it")
+    ap.add_argument("--check", action="store_true", help="the tool's own check: --bsp on a made-up compiled map, and the vertex range")
     ap.add_argument("--line", action="store_true", help="one line a file")
     ap.add_argument("--deep", action="store_true", help="also estimate the faces vbsp cuts for lightmaps (needs the vertices_plus blocks)")
     ap.add_argument("--luxels", type=int, default=31, help="with --deep: the most luxels a face's lightmap may have a side (31; Garry's Mod's may be 127)")
     ap.add_argument("--by", choices=["vis", "mat", "ent"], help="where the brushes and drawn faces go")
     ap.add_argument("--top", type=int, default=25)
     a = ap.parse_args()
+    if a.check:
+        bad = self_check()
+        for b in bad:
+            print("  FAIL " + b)
+        print("map_budget check: %s" % ("%d problems" % len(bad) if bad else "passed"))
+        sys.exit(1 if bad else 0)
+    if not a.vmf and not a.bsp:
+        ap.error("give a VMF, --bsp FILE.bsp, or both")
     counts = []
     for p in a.vmf:
         c = count(p, deep=a.deep, by=a.by, luxels=a.luxels)
@@ -424,6 +674,15 @@ def main():
             print("together: " + line(t))
         else:
             report(t)
+    bsps = [bsp_count(p) for p in a.bsp]
+    for b in bsps:
+        if a.line:
+            print("%s: compiled (exact): vertices %s of 65,536 (%s used by a face), faces %s of 65,536" % (
+                b["file"], format(b["verts"], ","), format(b["verts_used"], ","), format(b["faces"], ",")))
+        else:
+            bsp_report(b)
+    if len(counts) == 1 and len(bsps) == 1:
+        pair_report(counts[0], bsps[0])
 
 
 if __name__ == "__main__":
