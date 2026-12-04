@@ -366,22 +366,46 @@ net.Receive("lc_papers_card", function()
 end)
 function LC_CL.ShowPapersCard(t) card = t and { info = t, untilT = CurTime() + 9 } or nil end
 
+-- The card's own picture (4 December, drawn by _dev/posters/cards.js: a worn laminated card, a photograph's box at
+-- the right; idcard_none.jpg is its red twin, NO RECORD): materials/livingcity/ui/idcard.jpg. Without it, the
+-- plain card as before.
+local cardMats = {}
+function LC_CL.PapersCardBack(name)
+    if cardMats[name] == nil then
+        cardMats[name] = false
+        local path = "livingcity/ui/" .. name .. ".jpg"
+        if file.Exists("materials/" .. path, "GAME") then cardMats[name] = Material(path, "smooth") end
+    end
+    return cardMats[name]
+end
+
 hook.Add("HUDPaint", "LivingCityPapers", function()
     if not card or CurTime() > card.untilT then card = nil return end
     local t = card.info
     local W, H = 360, 190
     local x, y = ScrW() - W - 30, ScrH() * 0.3
     local a = math.Clamp((card.untilT - CurTime()) / 0.5, 0, 1)
-    draw.RoundedBox(4, x, y, W, H, Color(214, 206, 180, 245 * a))
-    draw.RoundedBox(0, x, y, W, 30, Color(60, 80, 100, 245 * a))
+    local back = LC_CL.PapersCardBack(t.none and "idcard_none" or "idcard")
+    back = back and not back:IsError() and back or nil
+    if back then
+        surface.SetDrawColor(255, 255, 255, 255 * a) surface.SetMaterial(back) surface.DrawTexturedRect(x, y, W, H)
+    else
+        draw.RoundedBox(4, x, y, W, H, Color(214, 206, 180, 245 * a))
+        draw.RoundedBox(0, x, y, W, 30, t.none and Color(143, 42, 28, 245 * a) or Color(60, 80, 100, 245 * a))
+    end
     local ink = Color(40, 36, 30, 255 * a)
     draw.SimpleText("CIVIL REGISTRY: IDENTITY", "LCPapers", x + 12, y + 15, Color(230, 235, 240, 255 * a), TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+    if t.none then -- (nobody the registry knows: the red card says so itself)
+        if not back then LC_CL.PapersStamp(x + W / 2, y + H / 2 + 10, "NO RECORD", a) end
+        return
+    end
     draw.SimpleText(t.from and "SHOWN TO YOU" or "YOUR PAPERS", "DefaultSmall", x + W - 12, y + 15, Color(200, 210, 220, 255 * a), TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
     draw.SimpleText(string.upper(t.name or "?"), "LCPapersBig", x + 14, y + 50, ink, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     draw.SimpleText("CID " .. (t.cid or "?"), "LCPapers", x + 14, y + 78, ink, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     draw.SimpleText("HOUSING  " .. string.upper(t.block or "?"), "LCPapers", x + 14, y + 100, ink, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     local desc = t.desc or ""
-    if #desc > 44 then desc = string.sub(desc, 1, 42) .. "..." end
+    local fit = back and 38 or 44 -- (the picture has a photograph's box at the right)
+    if #desc > fit then desc = string.sub(desc, 1, fit - 2) .. "..." end
     draw.SimpleText(desc, "DefaultSmall", x + 14, y + 122, Color(70, 64, 56, 255 * a), TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     draw.SimpleText((t.cards or 0) > 0 and string.format("RATION CARDS: %d", t.cards) or "NO RATION CARD", "DefaultSmall", x + 14, y + 142, ink, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     if t.stalker then LC_CL.PapersStamp(x + W / 2, y + H / 2 + 10, "STALKER", a)

@@ -1145,6 +1145,11 @@ do
         for id, fn in pairs(hook.t.HUDPaint or {}) do
             if id == "LivingCityNotices" or id == "LivingCityPapers" then fn() end
         end
+        -- (4 December: the card's picture, and its red twin for nobody the registry knows)
+        if LC_CL.PapersCardBack("idcard") == nil then error("the papers card never looked for its picture") end
+        LC_CL.ShowPapersCard({ none = true })
+        for id, fn in pairs(hook.t.HUDPaint or {}) do if id == "LivingCityPapers" then fn() end end
+        LC_CL.ShowPapersCard(nil)
         _me:SetPos(Vector(890, 0, 0))
         for id, fn in pairs(hook.t.HUDPaint or {}) do if id == "LivingCityNotices" then fn() end end
         if LC_CL.Waypoint() then error("the waypoint didn't clear on arrival") end
