@@ -147,7 +147,8 @@ LC.CivPosterTips = {
     -- (the Director's hand-hung posters are propaganda: they teach no tip)
     work = {}, loyalty = {}, informants = {}, contraband = {}, radio = {}, illness = {}, infestation = {}, housing = {},
     vortigaunt = {}, recruit = {}, administrator = {}, unseen = {},
-    rebel_leash = {}, rebel_water = {}, rebel_home = {}, rebel_watch = {},
+    benefactors = {}, rumours = {}, enough = {},
+    rebel_leash = {}, rebel_water = {}, rebel_home = {}, rebel_watch = {}, rebel_name = {},
 }
 
 function LC.CivPosterNotice(pos)

@@ -7872,6 +7872,30 @@ do -- the owner's eye (4 December): NOTHING IS UNSEEN, on the roll, with its pai
     ok(not E.Notices or (E.Notices.unseen and E.Notices.unseen[1] == "NOTHING IS UNSEEN" and E.Defaced.unseen == "BLIND THEM"), "its words, and what the Resistance paints over it")
     if IsValid(eye) then LC.TakeDownPoster(hanger, eye) end
 end
+do -- every poster on a roll (5 December, more of them): its words, what is painted over it, and no tip of its own
+    local E = scripted_ents and scripted_ents.GetStored and scripted_ents.GetStored("lc_civposter")
+    E = E and (E.t or E) or {}
+    local bad, n = {}, 0
+    for _, k in ipairs(E.NoticeOrder or {}) do
+        n = n + 1
+        local w = E.Notices[k]
+        if not (w and w[1] and w[1] ~= "" and w[2]) then bad[#bad + 1] = k .. " has no words" end
+        if not E.Defaced[k] then bad[#bad + 1] = k .. " has nothing painted over it" end
+        if not LC.CivPosterTips[k] then bad[#bad + 1] = k .. " would teach the curfew's tips" end
+    end
+    for _, k in ipairs(E.RebelOrder or {}) do
+        n = n + 1
+        local w = E.Notices[k]
+        if not (w and w[1] and w[1] ~= "" and w[2] and string.sub(k, 1, 6) == "rebel_") then bad[#bad + 1] = k .. " has no words" end
+        if not LC.CivPosterTips[k] then bad[#bad + 1] = k .. " would teach the curfew's tips" end
+    end
+    ok(not E.NoticeOrder or (#bad == 0 and n >= 27), "every poster on the Director's roll and the Resistance's has its words (and the city's, what is painted over them)", bad[1] or tostring(n))
+    if E.Notices then
+        local nb = LC.HangPoster(hanger, "benefactors", wallAt + Vector(0, 900, 0), Vector(1, 0, 0))
+        ok(IsValid(nb) and nb:GetNW2String("lc_notice", "") == "benefactors", "one of the new ones hangs from the Director's roll")
+        if IsValid(nb) then LC.TakeDownPoster(hanger, nb) end
+    end
+end
 local cityPoster = ents.Create("lc_civposter")
 cityPoster:SetPos(LB + Vector(5000, 6000, 60)) cityPoster:Spawn()
 -- the Resistance paints over it; a fresh sheet from the roll covers the paint
