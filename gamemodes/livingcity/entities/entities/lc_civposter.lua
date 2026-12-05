@@ -79,6 +79,9 @@ local NOTICES = {
     search = { "STOP WHEN TOLD", "Stand still and show your hands; only traitors resist a search." },
     sleep = { "EARLY TO BED", "A good citizen sleeps when the city sleeps; only traitors stay awake." },
     equipment = { "HANDS OFF CITY EQUIPMENT", "Tampering is sabotage, and sabotage is treason." },
+    moving = { "KEEP MOVING", "Loitering is an offence; if you have nowhere to be, report to Labor Assignment." },
+    volunteer = { "VOLUNTEER TODAY", "Extra shifts earn extra rations; your Administrator remembers those who give more." },
+    reading = { "APPROVED READING ONLY", "Old books are full of old lies; hand them in at any Civil Protection post." },
     neighbour = { "LOVE YOUR NEIGHBOUR, HATE THE TRAITOR", "" },
     -- while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
     assassin = { "REPORT THE TRAITOR ASSASSIN TO A CIVIL PROTECTION UNIT TODAY!", "Reward: 250 credits and 250 Civil Standing." },
@@ -88,10 +91,11 @@ local NOTICES = {
     rebel_home = { "THIS IS NOT YOUR HOME", "Remember who you were." },
     rebel_watch = { "SHE WATCHES. WE SEE.", "The Resistance is closer than you think." },
     rebel_name = { "YOU HAVE A NAME", "They gave you a number. Don't answer to it." },
+    rebel_way = { "THERE IS A WAY OUT", "Follow the lambda." },
     rebel_fear = { "THEY FEAR YOU", "Count them. Then count us." },
 }
 ENT.Notices = NOTICES
-ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear" }
+ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way" }
 -- what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 local DEFACED = {
     dispenser = "CHAINS", commissary = "THE COMBINE", intake = "LIKE CATTLE", water = "DON'T DRINK IT. It makes you forget",
@@ -100,6 +104,7 @@ local DEFACED = {
     infestation = "THEY LET IT GROW", housing = "IS A CELL", vortigaunt = "FREE THEM", recruit = "TRAITORS", administrator = "LIAR", neighbour = "HATE THE ADMINISTRATOR", assassin = "HERO", unseen = "BLIND THEM",
     benefactors = "NO MASTERS. NO BENEFACTORS", rumours = "SHE LIES", enough = "WE ARE HUNGRY",
     search = "RUN", sleep = "STAY AWAKE", equipment = "CUT THE WIRES",
+    moving = "STAND YOUR GROUND", volunteer = "NEVER", reading = "READ EVERYTHING",
 }
 DEFACED.dream = "WAKE UP"
 ENT.Defaced = DEFACED
@@ -116,6 +121,7 @@ end
 ENT.NoticeOrder = { "administrator", "neighbour", "unseen", "loyalty", "informants", "work", "housing", "recruit", "contraband", "radio", "illness", "infestation", "vortigaunt",
     "benefactors", "rumours", "enough",
     "search", "sleep", "equipment",
+    "moving", "volunteer", "reading",
     "curfew", "law", "dispenser", "commissary", "intake", "water" }
 
 function ENT:Initialize()

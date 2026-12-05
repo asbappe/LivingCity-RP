@@ -149,7 +149,9 @@ LC.CivPosterTips = {
     vortigaunt = {}, recruit = {}, administrator = {}, unseen = {},
     benefactors = {}, rumours = {}, enough = {},
     search = {}, sleep = {}, equipment = {},
+    moving = {}, volunteer = {}, reading = {},
     rebel_leash = {}, rebel_water = {}, rebel_home = {}, rebel_watch = {}, rebel_name = {},
+    rebel_way = {},
     rebel_fear = {},
 }
 
