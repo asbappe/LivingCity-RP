@@ -402,6 +402,33 @@ return function(T)
             if not hurt then return "nobody in the robot's city is wounded, so there is nobody to heal" end
             stand(p, hurt:GetPos(), Vector(40, 0, 0))
             aimAt(p, hurt, function() w:PrimaryAttack() end)
+        elseif k == "count" and st.event == "screen_retaken" then
+            -- the hijacked city screen (sv_livingcity_resistanceops.lua): in front of it, looking at it, E
+            if now < (mem.useAt or 0) then return end
+            mem.useAt = now + 1.5
+            local screen = LC.LastHijack and LC.LastHijack.screen
+            if not IsValid(screen) then return "no hijacked screen in the robot's city to cut" end
+            stand(p, screen:GetPos(), Vector(-50, 0, 0))
+            p.lookingAt = screen
+            hook.Run("KeyPress", p, USE)
+        elseif k == "count" and st.event == "vort_freed" then
+            -- one of the kin, collared, sweeping the street: up close, looking at it, the unshackle action (F2), then
+            -- ten seconds keeping still while the collar is cut. Never with a unit watching: the robot crouches on a
+            -- side of it no unit is facing (the game's stealth), and tries again while one still looks its way.
+            if LC.Busy and LC.Busy(p) then return end
+            if now < (mem.useAt or 0) then return end
+            mem.useAt = now + 2
+            local v = q.data.target
+            if not IsValid(v) then return "the collared vortigaunt is gone" end
+            p.crouch = true
+            for _, off in ipairs({ Vector(60, 0, 0), Vector(-60, 0, 0), Vector(0, 60, 0), Vector(0, -60, 0) }) do
+                stand(p, v:GetPos(), off)
+                if not LC.SeenBySecurity(p, 900) then break end
+            end
+            p.lookingAt = v
+            local okU, why = LC.StartUnshackle(p)
+            mem.tries = (mem.tries or 0) + 1
+            if okU == false and mem.tries > 30 then return "the collar would not come off: " .. tostring(why) end
         elseif k == "count" and st.event == "loyalty_prisoner" then
             mem.waiting = true -- (carry on, and wait to be called to the cells: stories.lua, the loyalty test)
         elseif k == "count" and (st.event == "loyalty_hit" or st.event == "loyalty_kill") then
@@ -479,6 +506,7 @@ return function(T)
     local function fresh(f, t)
         local special, xp = nil, 900
         if t.id == "res_ministry" then f, special, xp = "resistance", "chaplain", 200 end
+        if t.id == "res_vort_sense" or t.id == "res_vort_kin" then special = "vortigaunt" end -- (a free vortigaunt's own jobs)
         R.n = (R.n or 0) + 1
         return T.newPlayer("Robot" .. R.n, f, special, xp)
     end
@@ -575,6 +603,17 @@ return function(T)
         return function() cv.v = was end
     end
 
+    -- Overwatch soldiers coming down by dropship (sv_livingcity_resistanceops.lua), at a landing zone of the robot's own.
+    local function drop()
+        if LC.OverwatchDrop then LC.EndOverwatchDrop() end
+        local okD, d = LC.StartOverwatchDrop(Vector(-60000, 60000, 0))
+        if not okD then error("the dropship would not come: " .. tostring(d)) end
+        return function()
+            if LC.OverwatchDrop == d then LC.EndOverwatchDrop() end
+            for _, s in ipairs(d.soldiers) do if IsValid(s) then LC.NPCs[s] = nil s:Remove() end end
+        end
+    end
+
     -- A job offered only while something is on in the city that is not one of its events: the robot's city
     -- is given it while the job is played. id -> function() -> what puts the city back. A story's part is
     -- given its own the same way, under "chain/part".
@@ -585,6 +624,25 @@ return function(T)
         -- the loyalty test waits (lc_loyalty_wait: 15 minutes) for a Resistance player to be caught and put in a
         -- cell before it uses an NPC: a minute of it here
         ["molehunt/hunt"] = function() return setting("lc_loyalty_wait", 1) end,
+        -- the dropship on its way with Overwatch soldiers: the units hold the landing zone, the Resistance ambushes it
+        cp_securelz = function() return drop() end,
+        res_ambushlz = function() return drop() end,
+        -- ours shot against a wall, and the Resistance's answer up for the taking (sv_livingcity_rebelanswer.lua)
+        res_revenge = function()
+            local AM = LC.RebelAftermath
+            local was = AM.revengeUntil
+            if LC.RebelAftermathFor("reprisal") ~= "revenge" then error("the reprisal set no answer going") end
+            return function() AM.revengeUntil = was end
+        end,
+        -- a city screen the Resistance has just wired into (LC.HijackStart): a minute to get there and cut it
+        cp_retakescreen = function()
+            local screen = ents.Create("lc_screen") screen:SetPos(Vector(-60000, 50000, 0)) screen:Spawn()
+            if not LC.HijackStart(screen, nil) then screen:Remove() error("the screen would not be hijacked") end
+            return function()
+                if IsValid(screen) then screen:SetNW2Float("lc_hijacked_until", 0) screen:Remove() end
+                LC.LastHijack = nil
+            end
+        end,
         -- the city fallen to the swarm, two copies of the thumper module left stopped and broken (sv_livingcity_swarm.lua)
         res_thumpers = function()
             local W, A = LC.Swarm, LC.Antlions
