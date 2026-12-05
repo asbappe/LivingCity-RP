@@ -108,8 +108,52 @@ The owner asked for more propaganda and more posters (5 December). Each batch is
 - `benefactors`: **OUR BENEFACTORS PROVIDE**. The Citadel against a red sun, the city looking up at it. Painted over: NO MASTERS. NO BENEFACTORS.
 - `rumours`: **RUMOURS ARE LIES**. Two neighbours with their heads together under the city's loudspeaker. Painted over: SHE LIES.
 - `enough`: **YOUR RATION IS ENOUGH**. One ration packet on a clean plate, a knife and fork set for a feast. Painted over: WE ARE HUNGRY.
+- `search`: **STOP WHEN TOLD**. A unit points, a citizen has their hands up. Painted over: RUN.
+- `sleep`: **EARLY TO BED**. The city asleep, a scanner at the window. Painted over: STAY AWAKE.
+- `equipment`: **HANDS OFF CITY EQUIPMENT**. A hand reaching for the city's wiring. Painted over: CUT THE WIRES.
+- `papers`: **HAVE YOUR PAPERS READY**. A hand holds a card up to a unit. Painted over: BURN THEM.
+- `unit`: **YOUR UNIT IS YOUR FRIEND**. A unit with a hand on a citizen's shoulder. Painted over: NO FRIEND OF OURS.
+- `thanks`: **THANK YOUR ADMINISTRATOR**. Her portrait over a row of citizens. Painted over: FOR NOTHING.
+- `listen`: **WHEN SHE SPEAKS, LISTEN**. Her face on a screen, heads turned up to it. Painted over: STOP LISTENING.
+- `strangers`: **DON'T TALK TO STRANGERS**. A figure in a red-lit doorway, a citizen walking past. Painted over: TALK TO US.
+- `canals`: **STAY OUT OF THE CANALS**. A tunnel mouth behind a striped barrier. Painted over: THIS WAY OUT.
+- `inspect`: **INSPECTIONS ARE ROUTINE**. A gloved fist knocking at door 27. Painted over: BOLT THE DOOR.
+- `uniform`: **MAKE DO AND MEND**. A needle mending a blue jacket. Painted over: PRISON BLUES.
+- `credits`: **CREDITS ARE EARNED**. Tokens dropped into a worker's open hand. Painted over: STEAL IT BACK.
+- `moving`: **KEEP MOVING**. Citizens walking under an arrow, a unit watching. Painted over: STAND YOUR GROUND.
+- `volunteer`: **VOLUNTEER TODAY**. One worker steps out of the line with a hand up. Painted over: NEVER.
+- `reading`: **APPROVED READING ONLY**. Old books dropped into the city's bin. Painted over: READ EVERYTHING.
+- `past`: **DON'T LOOK BACK**. A citizen walking to the lit city. Painted over: REMEMBER.
+- `hoarding`: **HOARDING IS THEFT**. A torch on a stash under the floorboards. Painted over: THEY HOARD IT ALL.
+- `hands`: **NOW WASH YOUR HANDS**. Two hands under a tap. Painted over: THEIRS ARE BLOODY.
+- `plate`: **CLEAN YOUR PLATE**. An empty plate, a spoon, a ration packet. Painted over: IT ISN'T EVEN FOOD.
+- `smiling`: **KEEP SMILING**. Rows of smiling faces; the one that isn't is ringed. Painted over: NOTHING TO SMILE ABOUT.
+- `counted`: **STAND UP AND BE COUNTED**. Citizens in ranks under their numbers, a clipboard in front. Painted over: COUNT US OUT.
+- `worker`: **WORKER OF THE WEEK**. A worker's portrait with a rosette, an empty frame beside it. Painted over: SLAVE OF THE WEEK.
+- `weapon`: **FOUND A WEAPON?**. A pistol in a chalk ring, a hand pulled back. Painted over: KEEP IT. USE IT.
+- `walls`: **THE WALLS KEEP YOU SAFE**. The wall from inside, red eyes beyond it. Painted over: THEY KEEP YOU IN.
+- `citadel`: **OUR CITADEL, OUR PRIDE**. The Citadel over the roofs. Painted over: TEAR IT DOWN.
+- `relocation`: **RELOCATION IS A FRESH START**. A citizen boards a train, a unit at the door. Painted over: NOBODY COMES BACK.
+- `makeway`: **MAKE WAY FOR CIVIL PROTECTION**. Units down the middle of the street, citizens flat against the walls. Painted over: PUT THEM IN THE GROUND (the owner's, 5 December: TRIP THEM was "so dorky"; what is painted over a poster about units is a call for violence against them).
 
-And the Resistance's: `rebel_name`, **YOU HAVE A NAME** (a face with a barcode across it, struck out).
+And the Resistance's (ten): `rebel_name`, **YOU HAVE A NAME** (a face with a barcode across it, struck out); `rebel_fear`, **THEY FEAR YOU** (raised fists, one orange); `rebel_count`, **THEY COUNTED WRONG** (rows of tallies, the last orange); `rebel_vort`, **FREE THE VORTIGAUNTS** (a vortigaunt from the side, both arms up, the chain between its cuffs snapped); `rebel_dream`, **DON'T DREAM THEIR DREAMS** (a sleeper, the city's mark in their dream); `rebel_way`, **THERE IS A WAY OUT** (a tunnel and an arrow); `rebel_mask`, **TAKE OFF THE MASK** (half a mask, half a face); `rebel_slow`, **WORK SLOW** (a wrench in the gears); `rebel_seven`, **REMEMBER THE SEVEN HOURS** (a clock stopped at seven); `rebel_side`, **WHICH SIDE ARE YOU ON?** (a mask and a fist).
+
+**Written by the same rules, not drawn** (the owner stopped the run on 5 December: "let's stop on whatever batch you are on"); ready if more are wanted:
+
+- `fit`: KEEP FIT FOR YOUR SHIFT, "A strong body serves the city; exercise every morning." (FIT TO FIGHT)
+- `power`: SWITCH IT OFF, "The city's power is not yours to waste; lights off when you leave the room." (LIGHTS OUT FOR THEM)
+- `ask`: IF IN DOUBT, ASK A UNIT, "Civil Protection is here to help; unusual questions are noted." (DON'T ASK)
+- `model`: BE A MODEL CITIZEN, "Model citizens are waved through every checkpoint; good standing has its rewards." (BE A FREE ONE)
+- `sweep`: A CLEAN BLOCK IS A SAFE BLOCK, "Litter attracts vermin; put your rubbish in the bin." (SWEEP THEM OUT)
+- `journey`: IS YOUR JOURNEY NECESSARY?, "The checkpoints are busy enough; stay in your own district unless your shift requires it." (GO ANYWHERE)
+- The Resistance's: SAY NOTHING ("Whatever they ask, you saw nothing."), BREAK THEIR EYES ("A scanner is only a camera. A brick will do."), IT WILL FALL ("Everything they built can be broken."), THESE HANDS BUILT THE CITY ("They can stop it too."), YOU ARE NOT ALONE ("There are thousands of us. Look for the lambda."), SHE IS NOT YOUR MOTHER ("Stop asking her permission."), FEED A STRANGER ("They want us hungry and alone. Be neither."), ANYTHING IS A WEAPON ("A pipe. A brick. A bottle. You."), WE HAVE MEDICINE ("No papers. No questions.").
+
+**What the owner corrected in these (5 December):**
+
+- **A vortigaunt is drawn whole and from the side**, never as a round head seen from the front on a man's shoulders ("looks absolutely ridiculous ... his silhouette/face doesn't look like a vort at all"). The head low and forward of a humped back, one great eye and three small above it, the small arm on the chest, two-fingered claws, legs that bend backward; and lean ("just needs to be a bit skinnier in the torso"). `more4.js`, `rebel_vort`.
+- **What is painted over a poster about units is a call for violence, not a prank**: TRIP THEM on `makeway` was "so dorky"; it is PUT THEM IN THE GROUND, the owner's words.
+
+**Drawing a batch with helpers:** each helper writes only its own `more<N>.js` and pictures (`LC_MORE=N node _dev/posters/gen.js OUT names` renders that file alone); the words are given to it, letter for letter; the chat wires the kinds into `lc_civposter.lua` and `LC.CivPosterTips`, tests and pushes.
 
 ## How the owner words them (read before writing any poster's words)
 

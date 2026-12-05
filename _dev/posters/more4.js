@@ -97,21 +97,40 @@ Object.assign(res.DEFACE, {
 
 // their own: FREE THE VORTIGAUNTS
 res.REBEL.rebel_vort = { paper: NEWS, art: () => {
+  // (the owner, 5 December: the first one, a round head seen from the front on a man's shoulders, "doesn't
+  // look like a vort at all"; of this one: "isn't too bad ... just needs to be a bit skinnier in the torso".
+  // The whole creature from the side: the head carried low and forward of a humped back, the great eye and
+  // three small ones, the small arm on the chest, two-fingered claws, legs that bend backward at the hock.
+  // Both arms up, the chain between its cuffs snapped; the collar still on its neck.)
+  const st = (d, w, col) => `<path d="${d}" stroke="${col || BLACK}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const link = (x, y, a) => `<ellipse cx="${x}" cy="${y}" rx="15" ry="9" transform="rotate(${a} ${x} ${y})" fill="none" stroke="${ORANGE}" stroke-width="7"/>`;
+  const claws = (x, y, pts) => `<path d="${pts.map(([cx, cy, ex, ey]) => `M${x},${y} Q${cx},${cy} ${ex},${ey}`).join(' ')}" stroke="${BLACK}" stroke-width="13" fill="none" stroke-linecap="round"/>`;
   let s = `<g filter="url(#brush)">`;
-  // shoulders, neck, the head: broad above, narrow at the jaw
-  s += P('M110,726 C140,612 268,584 384,584 C500,584 628,612 658,726Z', BLACK) + P('M300,470 L468,470 L492,630 L276,630Z', BLACK);
-  s += P('M384,80 C520,80 610,172 598,292 C590,382 520,470 440,508 L328,508 C248,470 178,382 170,292 C158,172 248,80 384,80Z', BLACK);
-  // the great eye, and the three small ones above it
-  s += `<circle cx="384" cy="322" r="86" fill="${ORANGE}"/><circle cx="384" cy="322" r="40" fill="${BLACK}"/><circle cx="402" cy="304" r="11" fill="${NEWS}"/>`;
-  for (const [x, y] of [[306, 196], [384, 168], [462, 196]]) s += `<circle cx="${x}" cy="${y}" r="17" fill="${ORANGE}"/><circle cx="${x}" cy="${y}" r="6" fill="${BLACK}"/>`;
-  s += `<path d="M338,458 Q384,474 430,458" stroke="${NEWS}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
-  // the collar, snapped at the front
-  s += `<path d="M258,532 Q384,612 510,532" stroke="${ORANGE}" stroke-width="34" fill="none"/>`;
-  s += P('M366,548 L382,566 L370,584 L386,606 L404,604 L392,584 L406,566 L396,546Z', BLACK);
-  s += `<path d="M384,536 L384,508 M358,540 L342,518 M410,540 L426,518" stroke="${NEWS}" stroke-width="7" stroke-linecap="round"/>`;
-  // and its chain, the last link open
-  for (let i = 0; i < 3; i++) s += `<ellipse cx="${352 - i * 5}" cy="${626 + i * 34}" rx="13" ry="21" fill="none" stroke="${ORANGE}" stroke-width="9"/>`;
-  s += `<path d="M340,716 C316,720 314,750 332,756" stroke="${ORANGE}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  // the far arm and the far leg, behind the body
+  s += st('M422,274 L402,168', 30) + st('M402,168 L346,94', 24) + claws(346, 94, [[316, 84, 292, 58], [330, 62, 316, 34], [352, 70, 362, 50]]);
+  const leg = P('M440,462 L516,494 L428,604 L366,566Z', BLACK) + P('M374,568 L420,552 L488,638 L452,664Z', BLACK) + P('M448,642 L490,652 L450,724 L412,712Z', BLACK) + P('M444,700 L360,722 L448,728Z', BLACK);
+  s += G('translate(44,-6)', leg);
+  // the body, leaning forward: the hump of the back high behind the head, a lean chest, a narrow waist
+  s += P('M358,300 C350,348 364,398 398,438 L444,498 L512,494 C524,430 508,340 474,284 C450,250 406,232 370,254Z', BLACK);
+  // the thick neck, down and forward to the head: a domed skull, a blunt face, a short jaw
+  s += P('M372,246 L358,336 L292,356 L286,286Z', BLACK);
+  s += P('M332,266 C324,238 288,226 250,230 C210,234 176,254 160,284 C150,304 148,330 156,350 C162,366 176,376 196,378 L262,380 C286,378 302,364 308,346 L332,318Z', BLACK);
+  // the near leg: a heavy thigh, then it bends backward at the hock and stands on two toes
+  s += leg;
+  // the near arm, raised
+  s += st('M394,290 L340,182', 31) + st('M340,182 L264,106', 26) + claws(264, 106, [[232, 100, 204, 74], [244, 74, 226, 46], [268, 80, 276, 58]]);
+  // the small arm on its chest
+  s += st('M366,408 L318,432 L302,464', 14) + st('M302,464 L286,474 M302,464 L306,482', 7);
+  // its eyes: the great one, and three small above it
+  s += `<circle cx="190" cy="312" r="21" fill="${ORANGE}"/><circle cx="184" cy="314" r="9" fill="${BLACK}"/><circle cx="180" cy="310" r="3.5" fill="${NEWS}"/>`;
+  for (const [x, y, r] of [[212, 270, 6], [238, 260, 7], [264, 266, 6]]) s += `<circle cx="${x}" cy="${y}" r="${r}" fill="${ORANGE}"/>`;
+  s += st('M160,352 L170,360 L178,352 L188,363 L197,355 L207,366 L216,359', 4, NEWS);
+  // the collar still on its neck, a snapped length of chain hanging from it
+  s += st('M352,254 L340,340', 22, ORANGE) + link(336, 360, 80) + link(332, 382, 100) + `<path d="M326,398 C312,402 312,420 324,424" stroke="${ORANGE}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  // the cuffs, and what is left of the chain that held them together
+  s += st('M286,128 L272,114', 34, ORANGE) + st('M364,118 L352,102', 32, ORANGE);
+  s += link(262, 140, 85) + link(260, 164, 100) + `<path d="M258,180 C246,186 248,202 260,204" stroke="${ORANGE}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  s += link(352, 136, 80) + `<path d="M354,152 C366,158 366,174 354,176" stroke="${ORANGE}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   // (a black bar for the word that matters)
   s += R(40, 850, 688, 92, BLACK) + '</g>';
   s += stencil('FREE THE', 384, 826, 112, BLACK) + stencil('VORTIGAUNTS', 384, 930, 96, ORANGE);

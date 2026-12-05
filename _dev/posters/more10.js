@@ -85,7 +85,7 @@ const POSTERS = [
 Object.assign(res.DEFACE, {
   citadel: { strike: [1], words: [['TEAR IT', 384, 290, 132, -8, WHITE], ['DOWN', 384, 460, 180, -8, ORANGE]], lam: [120, 130, 0.9, -8] },
   relocation: { strike: [1], words: [['NOBODY', 384, 108, 94, -4, BLACK, { tm: 3, jit: 4, run: 0.3 }], ['COMES BACK', 384, 592, 104, -5, ORANGE]], lam: [112, 430, 0.9, -8] },
-  makeway: { strike: [1], words: [['TRIP', 384, 300, 176, -8, WHITE], ['THEM', 384, 480, 176, -8, ORANGE]], lam: [650, 110, 0.9, 8] },
+  makeway: { strike: [0, 1], words: [['PUT THEM', 384, 290, 128, -7, WHITE], ['IN THE GROUND', 384, 452, 86, -7, ORANGE]], lam: [650, 110, 0.9, 8] },
 });
 
 // their own: WHICH SIDE ARE YOU ON?

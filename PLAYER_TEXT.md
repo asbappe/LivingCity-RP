@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 8724485. Admin-only console messages and log lines are left out.
+Made from version d7d05c82. Admin-only console messages and log lines are left out.
 
-13733 lines, from 401 files.
+13769 lines, from 401 files.
 
 ## Contents
 
@@ -18,7 +18,7 @@ Made from version 8724485. Admin-only console messages and log lines are left ou
 - [lc_cardtable.lua](#lccardtablelua-lccardtablelua) (1)
 - [lc_cctv_screen.lua](#lccctvscreenlua-lccctvscreenlua) (1)
 - [lc_citybin.lua](#lccitybinlua-lccitybinlua) (1)
-- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (33)
+- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (69)
 - [lc_console.lua](#lcconsolelua-lcconsolelua) (1)
 - [lc_conveyor.lua](#lcconveyorlua-lcconveyorlua) (1)
 - [lc_cpsupply.lua](#lccpsupplylua-lccpsupplylua) (2)
@@ -499,31 +499,70 @@ Made from version 8724485. Admin-only console messages and log lines are left ou
 - "If you didn't hear it from the Administrator, it isn't true."  (text, line 76)
 - "It has everything a citizen needs; only traitors ask for more."  (text, line 77)
 
+> Note for you (not shown in game): (the owner's own slogan, 14 November: never reword it; it has no smaller words)
+
+- "Stand still and show your hands; only traitors resist a search."  (text, line 79)
+- "A good citizen sleeps when the city sleeps; only traitors stay awake."  (text, line 80)
+- "Tampering is sabotage, and sabotage is treason."  (text, line 81)
+- "Loitering is an offence; if you have nowhere to be, report to Labor Assignment."  (text, line 82)
+- "Extra shifts earn extra rations; your Administrator remembers those who give more."  (text, line 83)
+- "Old books are full of old lies; hand them in at any Civil Protection post."  (text, line 84)
+- "Open your door when a unit knocks; only traitors keep them waiting."  (text, line 85)
+- "Your uniform is city property; keep it clean and wear it with pride."  (text, line 86)
+- "An honest shift is the only way; thieves and traitors lose everything."  (text, line 87)
+- "A citizen without papers is a stranger; strangers are detained."  (text, line 88)
+- "Civil Protection keeps your block safe; thank a unit today."  (text, line 89)
+- "She gave you everything you have; a little gratitude isn't much to ask."  (text, line 90)
+- "Stop what you're doing and face the nearest screen; she only wants what's best for you."  (text, line 91)
+- "If you don't know them, Civil Protection should; report unfamiliar faces."  (text, line 92)
+- "The canals are unsafe and off limits; trespassers will be treated as traitors."  (text, line 93)
+- "Food is a gift from your Administrator; don't waste a crumb."  (text, line 94)
+- "Complaints lower everyone's output; grumblers will be reassigned."  (text, line 95)
+- "The census keeps your rations coming; only traitors hide from the count."  (text, line 96)
+- "The old world couldn't protect you; your Administrator can."  (text, line 97)
+- "Take only what you're given; what you hide, you've stolen from your neighbour."  (text, line 98)
+- "Filth breeds disease, and disease keeps you from your shift."  (text, line 99)
+- "Work hard and it could be you; your Administrator is watching."  (text, line 100)
+- "Leave it where it is and tell a unit; only traitors carry arms."  (text, line 101)
+- "There's nothing outside but monsters and traitors; stay where She can protect you."  (text, line 102)
+- "It's the tallest building ever raised; your work helped build it."  (text, line 103)
+- "If your name is called, board the train; your Administrator knows where you're needed."  (text, line 104)
+- "Step aside when a unit passes; they're in a hurry to keep you safe."  (text, line 105)
+
 > Note for you (not shown in game): while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
 
-- "Reward: 250 credits and 250 Civil Standing."  (text, line 81)
+- "Reward: 250 credits and 250 Civil Standing."  (text, line 108)
 
 > Note for you (not shown in game): the Resistance's own paste-ups (only a Resistance member with a roll hangs these)
 
-- "They feed you so you will not bite."  (text, line 83)
-- "They put something in it to make you forget."  (text, line 84)
-- "Remember who you were."  (text, line 85)
-- "The Resistance is closer than you think."  (text, line 86)
-- "They gave you a number. Don't answer to it."  (text, line 87)
+- "They feed you so you will not bite."  (text, line 110)
+- "They put something in it to make you forget."  (text, line 111)
+- "Remember who you were."  (text, line 112)
+- "The Resistance is closer than you think."  (text, line 113)
+- "They gave you a number. Don't answer to it."  (text, line 114)
+- "Follow the lambda."  (text, line 115)
+- "Count them. Then count us."  (text, line 116)
+- "There are more of us than they think."  (text, line 117)
+- "They're in your sleep now. Wake up."  (text, line 118)
+- "Drop a wrench. Lose a part. Take your time."  (text, line 119)
+- "They are not our enemy. They never were."  (text, line 120)
+- "We lost in seven hours. We've had years to learn."  (text, line 121)
+- "You were one of us once. You still can be."  (text, line 122)
+- "Sooner or later, everyone chooses."  (text, line 123)
 
 > Note for you (not shown in game): what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 
-- "DON'T DRINK IT. It makes you forget"  (text, line 93)
+- "DON'T DRINK IT. It makes you forget"  (text, line 129)
 
 > Note for you (not shown in game): part of: use
 
-- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 164)
-- "[Paste-up] {n} {n}"  (chat message, line 167)
-- "[City] {n}.{or}"  (chat message, line 168)
+- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 218)
+- "[Paste-up] {n} {n}"  (chat message, line 221)
+- "[City] {n}.{or}"  (chat message, line 222)
 
 > Note for you (not shown in game): part of: draw
 
-- "Your cooperation is noted."  (drawn on screen, line 241)
+- "Your cooperation is noted."  (drawn on screen, line 295)
 
 ## lc_console.lua (lc_console.lua)
 
@@ -14384,31 +14423,31 @@ Made from version 8724485. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: hang poster
 
-- "There's no such poster on the roll."  (text, line 207)
-- "Only the Resistance pastes those up."  (text, line 209)
-- "Posters go on a wall."  (text, line 211)
+- "There's no such poster on the roll."  (text, line 225)
+- "Only the Resistance pastes those up."  (text, line 227)
+- "Posters go on a wall."  (text, line 229)
 
 > Note for you (not shown in game): a fresh sheet over one that's been painted on (a hand-hung one becomes the poster chosen)
 
-- "There's a poster here already."  (text, line 215)
-- "Not now. The walls are being watched."  (text, line 222)
+- "There's a poster here already."  (text, line 233)
+- "Not now. The walls are being watched."  (text, line 240)
 
 > Note for you (not shown in game): part of: hang poster
 
-- "There's one of ours close by already. Find another street."  (text, line 225)
-- "The city has enough posters up ({PosterHangMax}). Take one down first."  (text, line 230)
-- "It won't stick."  (text, line 233)
+- "There's one of ours close by already. Find another street."  (text, line 243)
+- "The city has enough posters up ({PosterHangMax}). Take one down first."  (text, line 248)
+- "It won't stick."  (text, line 251)
 
 > Note for you (not shown in game): The Resistance paints over a poster (a spray can: sv_livingcity_scavenge.lua). Their own paste-ups are left alone.
 
-- "Look at a poster."  (text, line 256)
-- "That one is ours."  (text, line 257)
-- "Someone has seen to this one already."  (text, line 258)
+- "Look at a poster."  (text, line 274)
+- "That one is ours."  (text, line 275)
+- "Someone has seen to this one already."  (text, line 276)
 
 > Note for you (not shown in game): part of: take down poster
 
-- "Look at a poster."  (text, line 266)
-- "Look at a poster."  (text, line 267)
+- "Look at a poster."  (text, line 284)
+- "Look at a poster."  (text, line 285)
 
 ## the state of the city, kept from day to day (the owner, (sv_livingcity_ledger.lua)
 

@@ -139,7 +139,7 @@ local DEFACED = {
     plate = "IT ISN'T EVEN FOOD", smiling = "NOTHING TO SMILE ABOUT", counted = "COUNT US OUT",
     past = "REMEMBER", hoarding = "THEY HOARD IT ALL", hands = "THEIRS ARE BLOODY",
     worker = "SLAVE OF THE WEEK", weapon = "KEEP IT. USE IT.", walls = "THEY KEEP YOU IN",
-    citadel = "TEAR IT DOWN", relocation = "NOBODY COMES BACK", makeway = "TRIP THEM",
+    citadel = "TEAR IT DOWN", relocation = "NOBODY COMES BACK", makeway = "PUT THEM IN THE GROUND",
 }
 DEFACED.dream = "WAKE UP"
 ENT.Defaced = DEFACED
