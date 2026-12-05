@@ -5816,11 +5816,14 @@ pressed:SetPos(ff:GetPos() + Vector(20, 0, 0))
 LC.FieldUnstick()
 ok(not LC.FieldPass(pressed), "pressed up against it isn't inside it: still stopped")
 _run(1)
--- (the pass lasts half a second and is given again on the next quarter-second look once it has run out, so there
--- can be up to a quarter of a second between the two: the test looks straight after a look, not at whatever
--- moment the clock stood at, which changed with the tests that ran before. The gap itself: TODO.md, 4 December)
-LC.FieldUnstick()
+-- (5 December: the pass is given again before it runs out, so there is no gap to look round any more)
 ok(not LC.FieldPass(pressed) and LC.FieldPass(stuck), "(and the one inside keeps the way out while they're in it)")
+local gaps = 0
+for i = 1, 60 do
+    _advance(0.05) _runtimers()
+    if not LC.FieldPass(stuck) or hook.Run("ShouldCollide", ff, stuck) ~= false then gaps = gaps + 1 end
+end
+ok(gaps == 0, "at no moment in three seconds is the field solid to someone standing in it (it was, for up to a quarter second in each half)", gaps)
 stuck:SetPos(ff:GetPos() + Vector(60, 0, 0))
 _run(1)
 ok(not LC.FieldPass(stuck), "until they step out")
@@ -47688,6 +47691,40 @@ for _, e in ipairs({ a, b, c }) do LC.NPCs[e] = nil e:Remove() end
 LC.Event = event0
 end
 Dec4_AftermathTests()
+function Dec5_GuardBoardTests()
+section("A prison guard's four jobs are on a guard's board, the Overwatch's (5 December)")
+local function T(id) for _, x in ipairs(LC.QuestTemplates) do if x.id == id then return x end end end
+local pg = newPlayer("GuardBoard", "ota")
+local cop = newPlayer("GuardBoardCop", "cp")
+ok(LC.IsPrisonGuard(pg) and LC.QuestFaction(pg) == "ota", "a prison guard's board is the Overwatch's")
+local n = 0
+for _, id in ipairs({ "pg_inspect", "pg_question", "pg_break", "pg_riot" }) do
+    local t = T(id)
+    if t and t.factions.ota and t.sees and t.sees(pg) and not t.sees(cop) then n = n + 1 end
+end
+ok(n == 4, "the four are posted there (they were posted for Civil Protection only, and never reached a guard), for guards only", n)
+local realPoints = LC.PointsOfKind
+LC.PointsOfKind = function(k, ...)
+    if k == "cell" then return { { pos = Vector(-91000, 91000, 0) }, { pos = Vector(-91400, 91000, 0) } } end
+    return realPoints(k, ...)
+end
+local t = T("pg_inspect")
+local first0, postings0 = t.first, LC.Postings.ota
+t.first = true
+LC.Postings.ota = {}
+local posting
+for _, p in ipairs(LC.RefreshBoard(pg) or {}) do if p.tmpl == t then posting = p end end
+ok(posting ~= nil, "a guard who opens the board is offered one")
+local soldier = newPlayer("GuardBoardSoldier", "ota")
+for i = 1, 4 do LC.PrisonGuardJobDone(soldier) end
+ok(not LC.IsPrisonGuard(soldier) and LC.QuestFaction(soldier) == "ota", "(a Combine Soldier shares that board)")
+ok(posting and LC.AcceptPosting(soldier, posting.id) == false and LC.QuestOf[soldier] == nil, "a soldier who is no guard cannot take it: it is not on their board")
+ok(posting and LC.AcceptPosting(pg, posting.id) ~= false and LC.QuestOf[pg] ~= nil and LC.QuestOf[pg].tmpl == t, "the guard takes it, and it starts")
+if LC.QuestOf[pg] then LC.AbandonQuest(pg) end
+t.first, LC.Postings.ota, LC.PointsOfKind = first0, postings0, realPoints
+for _, p in ipairs({ pg, cop, soldier }) do p:SetPos(Vector(74000, -52000, 0)) end
+end
+Dec5_GuardBoardTests()
 section("Stop")
 LC.Stop(admin)
 _run(1)

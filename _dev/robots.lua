@@ -25,13 +25,9 @@ return function(T)
     -- Jobs that do not finish in the robot's city for a reason that is written down and waits on the owner
     -- (TODO.md, "What the robot players found"). They are shown as KNOWN, and do not fail the run. Take one
     -- out of here when it is settled.
-    -- (the prison guard's four: a guard is an Overwatch rank, so his board is the Overwatch's ("ota"), and these are
-    -- posted for Civil Protection ("cp") only. Made a guard and handed the job, the robot is told it is no longer
-    -- available: on a server it never reaches a guard's board at all)
-    local GUARD = "a Combine Prison Guard's board is the Overwatch's, and this job is posted for Civil Protection only: it never reaches a guard"
-    local KNOWN = {
-        pg_inspect = GUARD, pg_question = GUARD, pg_break = GUARD, pg_riot = GUARD,
-    }
+    -- (the prison guard's four were here until 5 December: posted for Civil Protection only, they never reached a
+    -- guard, whose board is the Overwatch's. The owner had them posted there too.)
+    local KNOWN = {}
     local function say(fmt, ...) R.lines[#R.lines + 1] = string.format(fmt, ...) end
     local USE = IN_USE or 32
 
@@ -899,7 +895,8 @@ return function(T)
     ------------------------------------------------------------------
     for _, t in ipairs(LC.QuestTemplates) do if wanted(t.id) then for _, MODE in ipairs(MODES) do
         local sides = {}
-        for f in pairs(t.factions) do sides[#sides + 1] = f end
+        -- (a prison guard's board is the Overwatch's whatever else the job is posted for: played there only)
+        for f in pairs(t.factions) do if not (t.prisonGuard and f ~= "ota") then sides[#sides + 1] = f end end
         table.sort(sides)
         for _, f in ipairs(sides) do
             local row = playAndTidy(t, f, MODE)

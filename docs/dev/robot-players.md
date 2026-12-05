@@ -38,7 +38,7 @@ Taught on 5 December: healing and preaching with The Blessing (wounded citizens 
 
 Not yet: about 37 jobs that need a situation in the city (a data heist and its breach, a smuggler on the move, a sweep or a raid under way, the Resistance's headquarters found, night, a broken lab, the special roles of Smuggler and Hacker), dreams, endings, and the job games themselves (a game inside a job is ended the way an admin's test ends it; the games have their own tests). A wound is patched with the game's own medkit, which the fake game does not have: the robot gives its effect to whoever it stands over.
 
-**KNOWN (waits on the owner):** the prison guard's four jobs (`pg_inspect`, `pg_question`, `pg_break`, `pg_riot`). A Combine Prison Guard is an Overwatch rank, so the board he is shown is the Overwatch's (`LC.QuestFaction` gives "ota"), and these four are posted for Civil Protection ("cp") only: they never reach a guard's board. Made a guard and handed one, the robot is told "That job is no longer available".
+**KNOWN (waits on the owner):** nothing at present. The prison guard's four jobs were here until 5 December: posted for Civil Protection only, they never reached a guard, whose board is the Overwatch's; the owner had them posted there too. The robot now plays them on that board: `pg_inspect` and `pg_break` to the end, while `pg_question` (the questioning) and `pg_riot` are "robot can't" yet. Playing them showed a gap in the fake game (its entities had no `IsWeapon`, which a cell search asks of whatever lies near): filled in `gmod_stub.lua`.
 
 `ROBOT_DEBUG=1 python3 _dev/robots.py --only NAME` also prints every chat line each robot was sent (`grep DBGCHAT /tmp/livingcity_sections/RobotTests.out.txt`).
 
