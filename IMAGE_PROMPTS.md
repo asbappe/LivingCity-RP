@@ -33,6 +33,7 @@ The owner makes these on Copilot (DALL-E), up to five a day, and sends them as a
 - [x] Red tartan (drawn by code, 4 December)
 - [x] Green melon rind (It's Raining Melons) (drawn by code, 4 December)
 - [x] Soap bubble film, rainbow swirls (Bubbles) (drawn by code, 4 December)
+- [x] More, drawn by code on 5 December at the owner's asking (`_dev/posters/tiles2.py`): cow hide, pink icing with sprinkles, fried eggs, a bulging black and white checker, a painted sky of clouds, a jigsaw, spaghetti
 
 ## 3. Propaganda banners for the dreams (the code is in since 4 December: `LC.DreamBanners`, `LC.DreamBackdrops`)
 
