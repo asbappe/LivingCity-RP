@@ -88,6 +88,9 @@ local NOTICES = {
     papers = { "HAVE YOUR PAPERS READY", "A citizen without papers is a stranger; strangers are detained." },
     unit = { "YOUR UNIT IS YOUR FRIEND", "Civil Protection keeps your block safe; thank a unit today." },
     thanks = { "THANK YOUR ADMINISTRATOR", "She gave you everything you have; a little gratitude isn't much to ask." },
+    listen = { "WHEN SHE SPEAKS, LISTEN", "Stop what you're doing and face the nearest screen; she only wants what's best for you." },
+    strangers = { "DON'T TALK TO STRANGERS", "If you don't know them, Civil Protection should; report unfamiliar faces." },
+    canals = { "STAY OUT OF THE CANALS", "The canals are unsafe and off limits; trespassers will be treated as traitors." },
     neighbour = { "LOVE YOUR NEIGHBOUR, HATE THE TRAITOR", "" },
     -- while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
     assassin = { "REPORT THE TRAITOR ASSASSIN TO A CIVIL PROTECTION UNIT TODAY!", "Reward: 250 credits and 250 Civil Standing." },
@@ -101,9 +104,10 @@ local NOTICES = {
     rebel_fear = { "THEY FEAR YOU", "Count them. Then count us." },
     rebel_count = { "THEY COUNTED WRONG", "There are more of us than they think." },
     rebel_dream = { "DON'T DREAM THEIR DREAMS", "They're in your sleep now. Wake up." },
+    rebel_vort = { "FREE THE VORTIGAUNTS", "They are not our enemy. They never were." },
 }
 ENT.Notices = NOTICES
-ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count" }
+ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count", "rebel_vort" }
 -- what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 local DEFACED = {
     dispenser = "CHAINS", commissary = "THE COMBINE", intake = "LIKE CATTLE", water = "DON'T DRINK IT. It makes you forget",
@@ -115,6 +119,7 @@ local DEFACED = {
     moving = "STAND YOUR GROUND", volunteer = "NEVER", reading = "READ EVERYTHING",
     inspect = "BOLT THE DOOR", uniform = "PRISON BLUES", credits = "STEAL IT BACK",
     papers = "BURN THEM", unit = "NO FRIEND OF OURS", thanks = "FOR NOTHING",
+    listen = "STOP LISTENING", strangers = "TALK TO US", canals = "THIS WAY OUT",
 }
 DEFACED.dream = "WAKE UP"
 ENT.Defaced = DEFACED
@@ -134,6 +139,7 @@ ENT.NoticeOrder = { "administrator", "neighbour", "unseen", "loyalty", "informan
     "moving", "volunteer", "reading",
     "inspect", "uniform", "credits",
     "papers", "unit", "thanks",
+    "listen", "strangers", "canals",
     "curfew", "law", "dispenser", "commissary", "intake", "water" }
 
 function ENT:Initialize()
