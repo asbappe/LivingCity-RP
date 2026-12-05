@@ -103,6 +103,8 @@ local NOTICES = {
     citadel = { "OUR CITADEL, OUR PRIDE", "It's the tallest building ever raised; your work helped build it." },
     relocation = { "RELOCATION IS A FRESH START", "If your name is called, board the train; your Administrator knows where you're needed." },
     makeway = { "MAKE WAY FOR CIVIL PROTECTION", "Step aside when a unit passes; they're in a hurry to keep you safe." },
+    journey = { "IS YOUR JOURNEY NECESSARY?", "The checkpoints are busy enough; stay in your own district unless your shift requires it." },
+    model = { "BE A MODEL CITIZEN", "Model citizens are waved through every checkpoint; good standing has its rewards." },
     neighbour = { "LOVE YOUR NEIGHBOUR, HATE THE TRAITOR", "" },
     -- while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
     assassin = { "REPORT THE TRAITOR ASSASSIN TO A CIVIL PROTECTION UNIT TODAY!", "Reward: 250 credits and 250 Civil Standing." },
@@ -120,10 +122,12 @@ local NOTICES = {
     rebel_vort = { "FREE THE VORTIGAUNTS", "They are not our enemy. They never were." },
     rebel_seven = { "REMEMBER THE SEVEN HOURS", "We lost in seven hours. We've had years to learn." },
     rebel_mask = { "TAKE OFF THE MASK", "You were one of us once. You still can be." },
+    rebel_mother = { "SHE IS NOT YOUR MOTHER", "Stop asking her permission." },
+    rebel_alone = { "YOU ARE NOT ALONE", "Follow the lambdas." },
     rebel_side = { "WHICH SIDE ARE YOU ON?", "Sooner or later, everyone chooses." },
 }
 ENT.Notices = NOTICES
-ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count", "rebel_vort", "rebel_slow", "rebel_mask", "rebel_seven", "rebel_side" }
+ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count", "rebel_vort", "rebel_slow", "rebel_mask", "rebel_seven", "rebel_side", "rebel_mother", "rebel_alone" }
 -- what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 local DEFACED = {
     dispenser = "CHAINS", commissary = "THE COMBINE", intake = "LIKE CATTLE", water = "DON'T DRINK IT. It makes you forget",
@@ -140,6 +144,7 @@ local DEFACED = {
     past = "REMEMBER", hoarding = "THEY HOARD IT ALL", hands = "THEIRS ARE BLOODY",
     worker = "SLAVE OF THE WEEK", weapon = "KEEP IT. USE IT.", walls = "THEY KEEP YOU IN",
     citadel = "TEAR IT DOWN", relocation = "NOBODY COMES BACK", makeway = "PUT THEM IN THE GROUND",
+    journey = "ESCAPE THE CITY", model = "BE FREE",
 }
 DEFACED.dream = "WAKE UP"
 ENT.Defaced = DEFACED
@@ -164,6 +169,7 @@ ENT.NoticeOrder = { "administrator", "neighbour", "unseen", "loyalty", "informan
     "past", "hoarding", "hands",
     "worker", "weapon", "walls",
     "citadel", "relocation", "makeway",
+    "journey", "model",
     "curfew", "law", "dispenser", "commissary", "intake", "water" }
 
 function ENT:Initialize()
