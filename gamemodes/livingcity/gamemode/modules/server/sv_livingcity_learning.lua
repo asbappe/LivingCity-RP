@@ -159,6 +159,7 @@ LC.CivPosterTips = {
     citadel = {}, relocation = {}, makeway = {},
     journey = {}, model = {},
     rebel_leash = {}, rebel_water = {}, rebel_home = {}, rebel_watch = {}, rebel_name = {},
+    rebel_feed = {},
     rebel_mother = {}, rebel_alone = {},
     rebel_side = {},
     rebel_seven = {},

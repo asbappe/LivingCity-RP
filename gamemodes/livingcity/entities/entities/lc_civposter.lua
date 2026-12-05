@@ -124,10 +124,11 @@ local NOTICES = {
     rebel_mask = { "TAKE OFF THE MASK", "You were one of us once. You still can be." },
     rebel_mother = { "SHE IS NOT YOUR MOTHER", "Stop asking her permission." },
     rebel_alone = { "YOU ARE NOT ALONE", "Follow the lambdas." },
+    rebel_feed = { "FEED A STRANGER", "They want us hungry and alone; be neither." },
     rebel_side = { "WHICH SIDE ARE YOU ON?", "Sooner or later, everyone chooses." },
 }
 ENT.Notices = NOTICES
-ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count", "rebel_vort", "rebel_slow", "rebel_mask", "rebel_seven", "rebel_side", "rebel_mother", "rebel_alone" }
+ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count", "rebel_vort", "rebel_slow", "rebel_mask", "rebel_seven", "rebel_side", "rebel_mother", "rebel_alone", "rebel_feed" }
 -- what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 local DEFACED = {
     dispenser = "CHAINS", commissary = "THE COMBINE", intake = "LIKE CATTLE", water = "DON'T DRINK IT. It makes you forget",

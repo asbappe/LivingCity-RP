@@ -97,4 +97,23 @@ res.REBEL.rebel_alone = { paper: NEWS, art: () => {
   s += typed('Follow the lambdas.', 384, 984, 28);
   return s; }, lam: [0, 0, 0, 0] };
 
+// their own: FEED A STRANGER (its small words as the owner joined them, with a semicolon). One of us hands
+// a hot bowl to someone they do not know
+res.REBEL.rebel_feed = { paper: NEWS, art: () => {
+  const arm = d => `<path d="${d}" stroke="${BLACK}" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let s = `<g filter="url(#brush)">`;
+  // the one who gives, standing
+  s += `<circle cx="236" cy="226" r="50" fill="${BLACK}"/>` + P('M176,292 L296,292 L318,610 L154,610Z', BLACK) + R(170, 606, 54, 94, BLACK) + R(248, 606, 54, 94, BLACK);
+  s += arm('M282,330 L336,420 L392,436');
+  // the stranger, smaller, a blanket round the shoulders
+  s += `<circle cx="556" cy="318" r="44" fill="${BLACK}"/>` + P('M520,370 L592,370 L640,640 L470,640Z', BLACK) + R(494, 636, 48, 64, BLACK) + R(562, 636, 48, 64, BLACK);
+  s += arm('M520,424 L480,452 L448,446');
+  // the bowl between their hands, and its steam
+  s += P('M352,404 L488,404 C484,452 456,478 420,478 C384,478 356,452 352,404Z', ORANGE) + R(344, 394, 152, 16, ORANGE);
+  for (const x of [388, 420, 452]) s += `<path d="M${x},372 C${x - 16},352 ${x + 16},336 ${x},314 C${x - 14},296 ${x + 12},284 ${x},266" stroke="${ORANGE}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  s += R(40, 850, 688, 92, BLACK) + '</g>';
+  s += stencil('FEED A', 384, 826, 120, BLACK) + stencil('STRANGER', 384, 930, 108, ORANGE);
+  s += typed('They want us hungry and alone;', 384, 968, 24) + typed('be neither.', 384, 996, 24);
+  return s; }, lam: [660, 130, 0.8, 8] };
+
 module.exports = { ART, POSTERS };

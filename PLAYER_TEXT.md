@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 920216b5. Admin-only console messages and log lines are left out.
+Made from version 4bc3bbe8. Admin-only console messages and log lines are left out.
 
-13773 lines, from 401 files.
+13774 lines, from 401 files.
 
 ## Contents
 
@@ -18,7 +18,7 @@ Made from version 920216b5. Admin-only console messages and log lines are left o
 - [lc_cardtable.lua](#lccardtablelua-lccardtablelua) (1)
 - [lc_cctv_screen.lua](#lccctvscreenlua-lccctvscreenlua) (1)
 - [lc_citybin.lua](#lccitybinlua-lccitybinlua) (1)
-- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (73)
+- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (74)
 - [lc_console.lua](#lcconsolelua-lcconsolelua) (1)
 - [lc_conveyor.lua](#lcconveyorlua-lcconveyorlua) (1)
 - [lc_cpsupply.lua](#lccpsupplylua-lccpsupplylua) (2)
@@ -552,21 +552,22 @@ Made from version 920216b5. Admin-only console messages and log lines are left o
 - "You were one of us once. You still can be."  (text, line 124)
 - "Stop asking her permission."  (text, line 125)
 - "Follow the lambdas."  (text, line 126)
-- "Sooner or later, everyone chooses."  (text, line 127)
+- "They want us hungry and alone; be neither."  (text, line 127)
+- "Sooner or later, everyone chooses."  (text, line 128)
 
 > Note for you (not shown in game): what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 
-- "DON'T DRINK IT. It makes you forget"  (text, line 133)
+- "DON'T DRINK IT. It makes you forget"  (text, line 134)
 
 > Note for you (not shown in game): part of: use
 
-- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 224)
-- "[Paste-up] {n} {n}"  (chat message, line 227)
-- "[City] {n}.{or}"  (chat message, line 228)
+- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 225)
+- "[Paste-up] {n} {n}"  (chat message, line 228)
+- "[City] {n}.{or}"  (chat message, line 229)
 
 > Note for you (not shown in game): part of: draw
 
-- "Your cooperation is noted."  (drawn on screen, line 301)
+- "Your cooperation is noted."  (drawn on screen, line 302)
 
 ## lc_console.lua (lc_console.lua)
 
@@ -14427,31 +14428,31 @@ Made from version 920216b5. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): part of: hang poster
 
-- "There's no such poster on the roll."  (text, line 227)
-- "Only the Resistance pastes those up."  (text, line 229)
-- "Posters go on a wall."  (text, line 231)
+- "There's no such poster on the roll."  (text, line 228)
+- "Only the Resistance pastes those up."  (text, line 230)
+- "Posters go on a wall."  (text, line 232)
 
 > Note for you (not shown in game): a fresh sheet over one that's been painted on (a hand-hung one becomes the poster chosen)
 
-- "There's a poster here already."  (text, line 235)
-- "Not now. The walls are being watched."  (text, line 242)
+- "There's a poster here already."  (text, line 236)
+- "Not now. The walls are being watched."  (text, line 243)
 
 > Note for you (not shown in game): part of: hang poster
 
-- "There's one of ours close by already. Find another street."  (text, line 245)
-- "The city has enough posters up ({PosterHangMax}). Take one down first."  (text, line 250)
-- "It won't stick."  (text, line 253)
+- "There's one of ours close by already. Find another street."  (text, line 246)
+- "The city has enough posters up ({PosterHangMax}). Take one down first."  (text, line 251)
+- "It won't stick."  (text, line 254)
 
 > Note for you (not shown in game): The Resistance paints over a poster (a spray can: sv_livingcity_scavenge.lua). Their own paste-ups are left alone.
 
-- "Look at a poster."  (text, line 276)
-- "That one is ours."  (text, line 277)
-- "Someone has seen to this one already."  (text, line 278)
+- "Look at a poster."  (text, line 277)
+- "That one is ours."  (text, line 278)
+- "Someone has seen to this one already."  (text, line 279)
 
 > Note for you (not shown in game): part of: take down poster
 
-- "Look at a poster."  (text, line 286)
 - "Look at a poster."  (text, line 287)
+- "Look at a poster."  (text, line 288)
 
 ## the state of the city, kept from day to day (the owner, (sv_livingcity_ledger.lua)
 
