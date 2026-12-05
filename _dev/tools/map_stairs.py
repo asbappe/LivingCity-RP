@@ -70,10 +70,9 @@ def boxes_of(text):
     return out
 
 
-def disp_cells(view, solid_text):
-    """A displaced brush's skin as a box for each cell of its grid, where the skin really is (Valve's cave rock is
-    raised well over its flat base brush: a stair landing on it would seem to end in the air). None if it cannot be
-    worked out (no corners)."""
+def disp_sides(view, solid_text):
+    """A displaced brush's skin, face by face: (the quads of the face's grid, row after row, each four corners where the
+    skin really is; the flat face's outward normal). None if it cannot be worked out (no corners)."""
     root = view.parse(solid_text.split("\n"))
     sol = next((k for k in root.kids if k.name == "solid"), None)
     if sol is None:
@@ -96,9 +95,26 @@ def disp_cells(view, solid_text):
             verts = list(reversed(worked[n]))      # (as map_view draws it: worked-out corners go round the other way)
         if len(verts) != 4:
             return None
-        for quad, _c, _s in view.displaced(verts, disp[0], (0, 0, 0)):
-            out.append(tuple(min(p[k] for p in quad) for k in range(3)) + tuple(max(p[k] for p in quad) for k in range(3)))
+        p = view.nums(side.kv.get("plane", ""))
+        nrm = None
+        if len(p) >= 9:      # (a face looks out along (third point - first) x (second - first))
+            u, w = [p[6 + k] - p[k] for k in range(3)], [p[3 + k] - p[k] for k in range(3)]
+            nrm = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+            ln = sum(c * c for c in nrm) ** 0.5
+            nrm = tuple(c / ln for c in nrm) if ln > 1e-9 else None
+        out.append(([quad for quad, _c, _s in view.displaced(verts, disp[0], (0, 0, 0), nrm)], nrm))
     return out or None
+
+
+def disp_cells(view, solid_text):
+    """A displaced brush's skin as a box for each cell of its grid, where the skin really is (Valve's cave rock is
+    raised well over its flat base brush: a stair landing on it would seem to end in the air). None if it cannot be
+    worked out (no corners)."""
+    sides = disp_sides(view, solid_text)
+    if not sides:
+        return None
+    return [tuple(min(p[k] for p in quad) for k in range(3)) + tuple(max(p[k] for p in quad) for k in range(3))
+            for quads, _n in sides for quad in quads]
 
 
 def mud_boxes(text):

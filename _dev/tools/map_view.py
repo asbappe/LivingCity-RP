@@ -306,19 +306,27 @@ def box_faces(b):
             [(x1, y1, z1), (x1, y1, z2), (x1, y2, z2), (x1, y2, z1)], [(x2, y1, z1), (x2, y2, z1), (x2, y2, z2), (x2, y1, z2)]]
 
 
-def displaced(verts, disp, col):
+def displaced(verts, disp, col, normal=None):
+    """A displaced face's grid of quads, each point where the game puts it: its place on the flat face, moved along its
+    own "normals" row by its "distances", plus its "offsets" (Hammer's subdivide and some of Valve's files use them; our
+    own are zero) and, with the face's outward `normal` given, the whole face's "elevation" along it."""
     power = int(disp.kv.get("power", "2"))
     n = 2 ** power
     start = nums(disp.kv.get("startposition", "0 0 0"))
     k0 = min(range(len(verts)), key=lambda k: sum((verts[k][a] - start[a]) ** 2 for a in range(3)))
     p0, p1, p3 = verts[k0], verts[(k0 + 1) % 4], verts[(k0 + 3) % 4]
     rows = {b.name: [nums(v) for _, v in b.rows] for b in disp.kids}
+    offs = rows.get("offsets") or []
+    elev = (nums(disp.kv.get("elevation", "0")) or [0.0])[0] if normal else 0.0
     pts = {}
     for i in range(n + 1):
         for j in range(n + 1):
             base = [p0[a] + (p1[a] - p0[a]) * i / n + (p3[a] - p0[a]) * j / n for a in range(3)]
             nr, d = rows["normals"][i][3 * j:3 * j + 3], rows["distances"][i][j]
-            pts[(i, j)] = tuple(base[a] + nr[a] * d for a in range(3))
+            off = offs[i][3 * j:3 * j + 3] if i < len(offs) else ()
+            if len(off) != 3:
+                off = (0.0, 0.0, 0.0)
+            pts[(i, j)] = tuple(base[a] + nr[a] * d + off[a] + (normal[a] * elev if elev else 0.0) for a in range(3))
     out = []
     for i in range(n):
         for j in range(n):

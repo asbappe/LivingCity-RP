@@ -3,7 +3,10 @@ a table on a gallery with no way past, a shack with no room before its door, sta
 
 Reads a VMF and lays every floor a player could stand on on a grid of 16: the top of every box brush of the world or of
 a func_detail or func_brush, where a player's body (32 across, 72 high, or 36 crouched) fits over it among the brushes
-and the solid props (each prop's real size, from map_assets, turned with it). Then it walks from the largest stretch of
+and the solid props (each prop's real size, from map_assets, turned with it); the top of every sloped brush where it is
+no steeper than a player can stand on; and displaced ground (a forest's floor, the canal's mud, a cave's rock) where its
+skin really is, standing only where the skin's normal has a z of 0.7 or more (Source's limit), the steeper skin a wall.
+Then it walks from the largest stretch of
 floor the way a player can: a step of 18, a jump of 44, any drop, along ladders (func_useableladder) and on lifts (a
 func_door platform that rides up or down: its foot's floor and the floor where it stops are joined). What it reports:
 
@@ -78,7 +81,8 @@ def prop_boxes(text):
 
 
 class Floors:
-    def __init__(self, boxes, props, mud=(), slopes=()):
+    def __init__(self, boxes, props, mud=(), slopes=(), skins=None):
+        self.skins = skins or {}     # (i, j) -> [(lowest z, highest z)] of the displaced skin over that square
         self.boxes = boxes
         self.props = [p[0] for p in props]
         self.solid = boxes + self.props
@@ -121,6 +125,12 @@ class Floors:
                 if b[2] <= z + 1:
                     return None      # (something standing here, taller than a step)
                 low = min(low, b[2] - z)
+        for lo, hi in self.skins.get(c, ()):
+            if hi <= z + STEP or lo >= z + HIGH:
+                continue
+            if lo <= z + STEP:
+                return None      # (displaced ground rising here, taller than a step: a bank, a rock face, or this floor is under it)
+            low = min(low, lo - z)
         return "stand" if low >= HIGH else "crouch" if low >= CROUCH else None
 
     def moves(self, c, z):
@@ -204,20 +214,95 @@ def nearest(fl, p, reach=40, up=24, down=96):
     return out
 
 
-def mud_tops(text):
-    """The mud's displaced skins (world brushes with a dispinfo): floor to walk on, never a wall (the canal's floor
-    under the mud is lower where it is dished: without these the walk could not climb out of the dish)."""
-    out = []
+STAND_Z = 0.70      # (Source: a surface whose normal's z is under this cannot be stood on; a player slides off it)
+
+
+def _tri_ground(t, out_n, floors, skins):
+    """One triangle of a displaced skin: where it can be stood on, the floor under each 16 square's middle; where it is
+    too steep (or a wall, or a roof), the heights it spans over every square it crosses."""
+    a, b, c = t
+    u, w = (b[0] - a[0], b[1] - a[1], b[2] - a[2]), (c[0] - a[0], c[1] - a[1], c[2] - a[2])
+    n = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+    ln = (n[0] ** 2 + n[1] ** 2 + n[2] ** 2) ** 0.5
+    if ln < 1e-9:
+        return
+    if out_n is not None:      # (the way the flat face looks is the skin's outside)
+        if n[0] * out_n[0] + n[1] * out_n[1] + n[2] * out_n[2] < 0:
+            n = (-n[0], -n[1], -n[2])
+    elif n[2] < 0:
+        n = (-n[0], -n[1], -n[2])
+    if n[2] / ln >= STAND_Z:
+        x1, x2 = min(a[0], b[0], c[0]), max(a[0], b[0], c[0])
+        y1, y2 = min(a[1], b[1], c[1]), max(a[1], b[1], c[1])
+        den = u[0] * w[1] - u[1] * w[0]
+        for i in range(int(math.floor(x1 / CELL)), int(math.ceil(x2 / CELL))):
+            for j in range(int(math.floor(y1 / CELL)), int(math.ceil(y2 / CELL))):
+                px, py = (i + 0.5) * CELL - a[0], (j + 0.5) * CELL - a[1]
+                s = (px * w[1] - py * w[0]) / den
+                r = (u[0] * py - u[1] * px) / den
+                if s < -1e-6 or r < -1e-6 or s + r > 1 + 1e-6:
+                    continue
+                z = round(a[2] + u[2] * s + w[2] * r, 1)
+                floors.append(((i, j), z))
+                skins.setdefault((i, j), []).append((z, z))
+        return
+    m = max(1, int(math.ceil(max(max(abs(v) for v in u), max(abs(v) for v in w), max(abs(u[k] - w[k]) for k in range(3))) / 8.0)))
+    seen = {}
+    for i in range(m + 1):
+        for j in range(m + 1 - i):
+            x, y, z = (a[k] + u[k] * i / m + w[k] * j / m for k in range(3))
+            cell = (int(math.floor(x / CELL)), int(math.floor(y / CELL)))
+            lo, hi = seen.get(cell, (z, z))
+            seen[cell] = (min(lo, z), max(hi, z))
+    for cell, span in seen.items():
+        skins.setdefault(cell, []).append(span)
+
+
+def disp_ground(text):
+    """The displaced ground (world brushes with a dispinfo: the canal's mud, a forest's floor, a cave's rock), where its
+    skin really is (map_stairs.disp_sides, which needs map_view and so numpy): (floors, skins, boxes). floors:
+    [(cell, z)] where the skin can be stood on. skins: cell -> [(lowest, highest)] of all the skin over that square, a
+    wall to a body where it rises past a step. boxes: the base brush's box for a skin that could not be worked out,
+    as the walk took every displaced brush before 5 December (its top a floor, never a wall)."""
+    floors, skins, boxes = [], {}, []
     w0 = text.find("\nworld\n")
+    if w0 < 0:
+        return floors, skins, boxes
+    try:
+        import map_view as view
+    except ImportError:
+        view = None
     w1 = text.find("\nentity\n", w0)
     for m in map_stairs.SOLID.finditer(text[w0:w1 if w1 > 0 else len(text)]):
         body = m.group(3)
         if "dispinfo" not in body:
             continue
-        pts = [tuple(float(c) for c in g.split()) for pm in map_stairs.PLANE.finditer(body) for g in pm.groups()]
-        if pts:
-            out.append(tuple(min(p[k] for p in pts) for k in range(3)) + tuple(max(p[k] for p in pts) for k in range(3)))
-    return out
+        sides = map_stairs.disp_sides(view, m.group(0)) if view else None
+        if not sides:
+            pts = [tuple(float(c) for c in g.split()) for pm in map_stairs.PLANE.finditer(body) for g in pm.groups()]
+            if pts:
+                boxes.append(tuple(min(p[k] for p in pts) for k in range(3)) + tuple(max(p[k] for p in pts) for k in range(3)))
+            continue
+        for quads, out_n in sides:
+            n = max(1, int(round(len(quads) ** 0.5)))
+            for k, q in enumerate(quads):
+                # (the game cuts each square of the grid in two along a diagonal that turns from one square to the next)
+                if (k // n + k % n) % 2 == 0:
+                    tris = ((q[0], q[1], q[2]), (q[0], q[2], q[3]))
+                else:
+                    tris = ((q[0], q[1], q[3]), (q[1], q[2], q[3]))
+                for t in tris:
+                    _tri_ground(t, out_n, floors, skins)
+    for cell, spans in skins.items():      # (one span where they meet or lie within a step of each other)
+        spans.sort()
+        merged = [spans[0]]
+        for lo, hi in spans[1:]:
+            if lo <= merged[-1][1] + STEP:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], hi))
+            else:
+                merged.append((lo, hi))
+        skins[cell] = merged
+    return floors, skins, boxes
 
 
 def slope_floors(text):
@@ -316,7 +401,8 @@ def ladder_feet(text, ents):
 def check_text(text, limit=12, where=None, start=None, also=()):
     boxes = map_stairs.boxes_of(text)
     props = prop_boxes(text)
-    fl = Floors(boxes, props, mud_tops(text), slope_floors(text))
+    ground, skins, mud = disp_ground(text)
+    fl = Floors(boxes, props, mud, slope_floors(text) + ground, skins)
     if not fl.room:
         return []
     ents = list(ents_of(text))
@@ -453,12 +539,114 @@ def check_text(text, limit=12, where=None, start=None, also=()):
     return problems
 
 
+def _check_map(brushes, spawn=(8, 8, 8)):
+    """A made-up VMF for the check: box brushes (x1 y1 z1 x2 y2 z2), each with nothing more or with its top face
+    displaced: (power, the height added at grid point i j, each point's offset up, the face's elevation)."""
+    out = ['versioninfo\n{\n}\nworld\n{\n\t"id" "1"\n\t"classname" "worldspawn"']
+    for k, (box, disp) in enumerate(brushes):
+        x1, y1, z1, x2, y2, z2 = box
+        planes = ["(%d %d %d) (%d %d %d) (%d %d %d)" % v for v in (
+            (x1, y2, z2, x2, y2, z2, x2, y1, z2), (x1, y1, z1, x2, y1, z1, x2, y2, z1), (x1, y2, z2, x1, y1, z2, x1, y1, z1),
+            (x2, y2, z1, x2, y1, z1, x2, y1, z2), (x2, y2, z2, x1, y2, z2, x1, y2, z1), (x2, y1, z1, x1, y1, z1, x1, y1, z2))]
+        out.append('\tsolid\n\t{\n\t\t"id" "%d"' % (k + 2))
+        for n, pl in enumerate(planes):
+            out.append('\t\tside\n\t\t{\n\t\t\t"id" "%d"\n\t\t\t"plane" "%s"\n\t\t\t"material" "DEV/DEV_MEASUREGENERIC01"' % (k * 6 + n + 1, pl))
+            if n == 0 and disp:
+                power, high, off, elev = disp
+                g = 2 ** power + 1
+                out.append('\t\t\tdispinfo\n\t\t\t{\n\t\t\t\t"power" "%d"\n\t\t\t\t"startposition" "[%d %d %d]"\n\t\t\t\t"elevation" "%g"' % (power, x1, y1, z2, elev))
+                for name, cell in (("normals", lambda i, j: "0 0 1"), ("distances", lambda i, j: "%g" % high(i, j)), ("offsets", lambda i, j: "0 0 %g" % off)):
+                    out.append("\t\t\t\t%s\n\t\t\t\t{" % name)
+                    out += ['\t\t\t\t\t"row%d" "%s"' % (i, " ".join(cell(i, j) for j in range(g))) for i in range(g)]
+                    out.append("\t\t\t\t}")
+                out.append("\t\t\t}")
+            out.append("\t\t}")
+        out.append("\t}")
+    out.append('}\nentity\n{\n\t"id" "900"\n\t"classname" "info_player_start"\n\t"origin" "%d %d %d"\n}\n' % spawn)
+    return "\n".join(out)
+
+
+def self_check():
+    """Proves the walk on made-up floors of known shape (no map needed): a flat brush as ever, displaced ground stood on
+    where its skin really is, a displaced bank too steep to stand on a wall. Gives the list of what failed."""
+    bad = []
+
+    def ok(cond, what, got=None):
+        if not cond:
+            bad.append(what + ("" if got is None else " (got %s)" % (got,)))
+
+    def floors(text):
+        ground, skins, mud = disp_ground(text)
+        return Floors(map_stairs.boxes_of(text), prop_boxes(text), mud, slope_floors(text) + ground, skins), ground, skins, mud
+
+    def reach(fl, p):
+        return walk(fl, nearest(fl, p, reach=24, up=8, down=24), [])
+
+    def at(fl, x, y):
+        return fl.room.get((int(math.floor(x / CELL)), int(math.floor(y / CELL))), [])
+
+    flat = ((0, 0, -16, 256, 256, 0), None)
+    # 1. a flat brush with no dispinfo: as ever
+    fl, ground, skins, mud = floors(_check_map([flat]))
+    ok(not ground and not skins and not mud, "a map with no displacement has no displaced ground", (len(ground), len(skins), len(mud)))
+    ok(at(fl, 120, 120) == [(0, "stand")] and len(fl.room) == 256, "a flat brush is a floor at its top, every 16 square of it", (at(fl, 120, 120), len(fl.room)))
+    ok(len(reach(fl, (8, 8, 8))) == 256, "and all of it is walked", len(reach(fl, (8, 8, 8))))
+    # 2. beside it, ground displaced into a gentle ramp across its diagonal: 1 up for every 4 along x and along y
+    ramp = ((256, 0, -16, 512, 256, 0), (3, lambda i, j: 8.0 * (i + j), 0, 0))
+    fl, ground, skins, mud = floors(_check_map([flat, ramp]))
+    want = lambda x, y: 0.25 * ((x - 256) + y)
+    off = max([abs(z - want((c[0] + 0.5) * CELL, (c[1] + 0.5) * CELL)) for c, z in ground] or [99])
+    ok(len(set(c for c, _ in ground)) == 256 and off <= 0.06, "displaced ground is a floor where its skin really is, on every square under it", (len(ground), off))
+    ok(not mud, "(and its base brush's box is no longer taken for the floor)", len(mud))
+    got = at(fl, 392, 136)
+    ok(len(got) == 1 and abs(got[0][0] - 68.0) <= 0.06 and got[0][1] == "stand", "a player stands on the skin (68 up, not on the flat face under it)", got)
+    seen = reach(fl, (8, 8, 8))
+    top = [z for c, z in seen if c == (31, 15)]
+    ok(len(top) == 1 and abs(top[0] - 124.0) <= 0.06, "and walks up it from the flat floor to its top corner, 124 up", top)
+    ok(at(fl, 120, 120) == [(0, "stand")], "(the flat brush beside it is as it was)", at(fl, 120, 120))
+    # 3. offsets and elevation move the skin too
+    lifted = ((256, 0, -16, 512, 256, 0), (2, lambda i, j: 0.0, 5, 7))
+    fl, ground, skins, mud = floors(_check_map([flat, lifted]))
+    ok(ground and set(z for _, z in ground) == {12.0}, "a skin's offsets (5) and its face's elevation (7) are added: 12 up", sorted(set(z for _, z in ground))[:4])
+    # 4. a displaced ridge between two flat floors, too steep to stand on (3 up for every 2 along): a wall
+    west, east = ((-256, 0, -16, 0, 128, 0), None), ((128, 0, -16, 384, 128, 0), None)
+    ridge = lambda k: ((0, 0, -16, 128, 128, 0), (2, lambda i, j: k * 32.0 * (4 - abs(i + j - 4)), 0, 0))
+    fl, ground, skins, mud = floors(_check_map([west, east, ridge(1.5)], spawn=(-128, 64, 8)))
+    over = [c for c in fl.room if 0 <= c[0] < 8 and 0 <= c[1] < 8]
+    ok(not ground and not over and skins, "a skin steeper than Source lets a player stand on (normal z under 0.7) is no floor", (len(ground), len(over)))
+    seen = reach(fl, (-128, 64, 8))
+    ok(seen and not any(c[0] >= 8 for c, _ in seen), "and the floor beyond it is not reached", len(seen))
+    fl, ground, skins, mud = floors(_check_map([west, east, ridge(0.25)], spawn=(-128, 64, 8)))
+    seen = reach(fl, (-128, 64, 8))
+    ok(any(c[0] >= 8 for c, _ in seen), "(the same ridge at a slope a player can walk is crossed)", len(seen))
+    # 5. steep skin over a floor: a wall to a body where it rises past a step, a roof where it hangs over
+    fl = Floors([(0, 0, -16, 64, 64, 0)], [], skins={(0, 0): [(0, 60)], (1, 0): [(0, 10)], (2, 0): [(40, 90)], (3, 0): [(80, 120)]})
+    got = [fl.fits((i, 0), 0) for i in range(4)]
+    ok(got == [None, "stand", "crouch", "stand"], "skin rising past a step is a wall, a lip is stepped over, a low overhang is crouched under", got)
+    # 6. a skin that cannot be worked out: its base brush's box, as before
+    keep = map_stairs.disp_sides
+    map_stairs.disp_sides = lambda view, text: None
+    try:
+        fl, ground, skins, mud = floors(_check_map([flat, ramp]))
+    finally:
+        map_stairs.disp_sides = keep
+    ok(not ground and len(mud) == 1 and at(fl, 392, 136) == [(-3, "stand")], "a skin that cannot be read is taken as its base brush's top, as before", (len(mud), at(fl, 392, 136)))
+    return bad
+
+
 def main():
     """map_walk.py FILE.vmf ... [--also X Y Z]...: each --also is one more place the walk starts from (beside the spawn):
-    for a part of the map that can only be reached over ground this walk cannot read (a forest's ground is displaced:
-    the walk knows flat and sloped brushes), or from the inside (a door that only opens from within)."""
+    for a part of the map that can only be reached from the inside (a door that only opens from within) or over ground
+    this walk cannot read. Displaced ground it reads since 5 December (a forest's floor, the canal's mud).
+    map_walk.py --check: proves the walk on made-up floors (flat, displaced, displaced too steep)."""
     bad = 0
     args, also = sys.argv[1:], []
+    if "--check" in args:
+        failed = self_check()
+        for f in failed:
+            print("  FAIL: " + f)
+        print("map_walk check: " + ("%d failed" % len(failed) if failed else "passed"))
+        sys.exit(1 if failed else 0)
     while "--also" in args:
         i = args.index("--also")
         also.append(tuple(float(v) for v in args[i + 1:i + 4]))
