@@ -317,16 +317,25 @@ local function InsideField(f, p)
 end
 LC.InsideField = InsideField
 
+-- (who passes by right, not for a moment: sh_livingcity_power.lua, LC.FieldPass)
+local function ByRight(p) return p:GetNW2Bool("lc_unit", false) or p:GetNW2Bool("lc_build", false) end
+local RENEW = 0.3 -- (a little over the quarter second between two looks)
+
 function LC.FieldUnstick()
     local fields = LC.EntsOf("lc_forcefield")
     if #fields == 0 then return end
     local plys = player.GetAll()
+    local now = CurTime()
     for _, f in ipairs(fields) do
         if f.FieldUp and f:FieldUp() then
             local c = f:GetPos()
             for _, p in ipairs(plys) do
-                if p:Alive() and p:GetPos():DistToSqr(c) < 260 * 260 and not LC.FieldPass(p) and InsideField(f, p) then
-                    p:SetNW2Float("lc_ffpass_until", CurTime() + 0.5)
+                -- (5 December, the owner: no gap. The moment is given again BEFORE it runs out while they still
+                -- stand in it, and so is a keycard's: it was given again only on the look after it had run out, so
+                -- for up to a quarter second in every half second the field was solid to someone standing in it.)
+                if p:Alive() and p:GetPos():DistToSqr(c) < 260 * 260 and not ByRight(p) and InsideField(f, p)
+                    and p:GetNW2Float("lc_ffpass_until", 0) - now < RENEW then
+                    p:SetNW2Float("lc_ffpass_until", now + 0.5)
                     LC.FieldRulesChanged(p)
                     timer.Simple(0.55, function() LC.FieldRulesChanged(p) end)
                 end

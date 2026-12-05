@@ -497,6 +497,7 @@ function EMT:SelectWeightedSequence(a) return (self.acts and self.acts[a]) or -1
 function EMT:LookupSequence(n) return (self.seqs and self.seqs[n]) or -1 end
 function EMT:GetSequenceName() return "" end
 function EMT:IsNPC() return self.cls:sub(1, 4) == "npc_" end
+function EMT:IsWeapon() return self.cls:sub(1, 7) == "weapon_" end -- (every entity has it in the game: a cell search asks it of whatever lies near)
 function EMT:IsPlayer() return false end
 function EMT:MapCreationID() return self.mapid or -1 end
 function EMT:GetInternalVariable(k)

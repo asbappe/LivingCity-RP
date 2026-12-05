@@ -309,11 +309,14 @@ end)
 function LC.PrisonGuardTemplates()
     local Q = LC.QB
     local function Avail(ply) return LC.IsPrisonGuard(ply) and #Cells() > 0 end
+    -- (5 December, the owner: a guard is an Overwatch rank, so his board is the Overwatch's: the four are posted
+    -- there too. They were posted for Civil Protection only and never reached a guard. Only a guard sees them.)
+    local function Sees(ply) return LC.IsPrisonGuard(ply) end
     local SPOON = { "Taped under it: a sharpened spoon, filed to a point. Confiscated.", "Inside, wrapped in a sock: a spoon ground down to a blade. Confiscated.",
         "Pushed deep into it: a spoon sharpened on the floor. Confiscated." }
     return {
         {
-            id = "pg_inspect", factions = { cp = true }, prisonGuard = true, available = Avail,
+            id = "pg_inspect", factions = { cp = true, ota = true }, sees = Sees, prisonGuard = true, available = Avail,
             build = function(ply)
                 local cells = Cells()
                 for i = #cells, 2, -1 do local j = math.random(i) cells[i], cells[j] = cells[j], cells[i] end
@@ -337,7 +340,7 @@ function LC.PrisonGuardTemplates()
             end,
         },
         {
-            id = "pg_question", factions = { cp = true }, prisonGuard = true, available = Avail,
+            id = "pg_question", factions = { cp = true, ota = true }, sees = Sees, prisonGuard = true, available = Avail,
             build = function(ply)
                 local cells = Cells()
                 return { title = "Question a prisoner", reward = 25, limit = 420,
@@ -361,7 +364,7 @@ function LC.PrisonGuardTemplates()
             end,
         },
         {
-            id = "pg_break", factions = { cp = true }, prisonGuard = true, available = Avail,
+            id = "pg_break", factions = { cp = true, ota = true }, sees = Sees, prisonGuard = true, available = Avail,
             build = function(ply)
                 local block = CellBlock()
                 if not block then return nil end
@@ -384,7 +387,7 @@ function LC.PrisonGuardTemplates()
             end,
         },
         {
-            id = "pg_riot", factions = { cp = true }, prisonGuard = true, available = Avail,
+            id = "pg_riot", factions = { cp = true, ota = true }, sees = Sees, prisonGuard = true, available = Avail,
             build = function(ply)
                 local cells = Cells()
                 local block = CellBlock()
