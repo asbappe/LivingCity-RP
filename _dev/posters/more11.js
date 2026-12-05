@@ -7,6 +7,7 @@ const { WHITE, ORANGE, BLACK, NEWS, stencil, typed, lambda } = res;
 
 const ART = {};
 const PALE = '#cfc6ad';
+const RED = '#b3261c';
 
 // a checkpoint's bar: striped, w long, from 0,0 along x
 const bar = w => { let s = R(0, -15, w, 30, C.paper);
@@ -69,10 +70,18 @@ res.REBEL.rebel_mother = { paper: NEWS, art: () => {
     P('M4,214 L22,166 L66,148 L104,148 L148,166 L166,214Z', BLACK),
     P('M66,120 L64,152 L85,164 L106,152 L104,120Z', NEWS), P('M92,122 L104,120 L106,152 L92,160Z', BLACK),
     P('M56,72 L62,50 L85,42 L108,50 L114,72 L112,100 L100,122 L85,130 L70,122 L58,100Z', NEWS),
-    P('M102,58 L108,50 L114,72 L112,100 L100,122 L85,130 L96,112 L104,92Z', BLACK),
+    // (the owner, 5 December: "one half is red and evil looking while the other half of her face is as it
+    // is now ... neutral/kind": her left half as the city paints her, her right half as she is)
+    P('M85,42 L108,50 L114,72 L112,100 L100,122 L85,130Z', RED),
     P('M98,36 L60,42 L50,70 L53,92 L60,76 L74,62 L98,52Z', BLACK), P('M98,36 L110,44 L120,70 L117,92 L111,76 L105,60 L98,52Z', BLACK),
-    P('M63,73 L80,70 L80,73 L63,77Z', BLACK), P('M66,80 L80,80 L78,87 L68,87Z', BLACK),
-    P('M85,84 L90,103 L81,103Z', BLACK), P('M75,110 L85,108 L95,110 L85,117Z', BLACK),
+    // the kind half: a level brow, a soft eye, a closed mouth
+    P('M63,73 L80,70 L80,73 L63,77Z', BLACK), P('M66,80 L80,80 L78,87 L68,87Z', BLACK), P('M71,82 L74,82 L74,84 L71,84Z', NEWS),
+    P('M73,111 L85,109 L85,114 L76,114Z', BLACK),
+    // the other half: the brow drawn down, the eye a slit, the mouth pulled up over a tooth, a line under the eye
+    P('M88,78 L108,65 L110,70 L90,84Z', BLACK), P('M91,86 L107,77 L106,83 L94,90Z', BLACK), P('M97,84 L102,81 L102,84 L98,86Z', NEWS),
+    P('M85,108 L103,100 L105,104 L96,113 L85,117Z', BLACK), P('M91,108 L97,105 L95,114Z', NEWS),
+    P('M93,94 L107,87 L107,89 L94,96Z', BLACK),
+    P('M85,84 L90,103 L81,103Z', BLACK),
     P('M64,150 L85,164 L106,152 L108,160 L85,174 L62,158Z', NEWS),
   ].join(''));
   s += R(40, 850, 688, 92, BLACK) + '</g>';
