@@ -148,7 +148,9 @@ LC.CivPosterTips = {
     work = {}, loyalty = {}, informants = {}, contraband = {}, radio = {}, illness = {}, infestation = {}, housing = {},
     vortigaunt = {}, recruit = {}, administrator = {}, unseen = {},
     benefactors = {}, rumours = {}, enough = {},
+    search = {}, sleep = {}, equipment = {},
     rebel_leash = {}, rebel_water = {}, rebel_home = {}, rebel_watch = {}, rebel_name = {},
+    rebel_fear = {},
 }
 
 function LC.CivPosterNotice(pos)
