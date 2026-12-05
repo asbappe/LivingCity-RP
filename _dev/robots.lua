@@ -25,7 +25,12 @@ return function(T)
     -- Jobs that do not finish in the robot's city for a reason that is written down and waits on the owner
     -- (TODO.md, "What the robot players found"). They are shown as KNOWN, and do not fail the run. Take one
     -- out of here when it is settled.
+    -- (the prison guard's four: a guard is an Overwatch rank, so his board is the Overwatch's ("ota"), and these are
+    -- posted for Civil Protection ("cp") only. Made a guard and handed the job, the robot is told it is no longer
+    -- available: on a server it never reaches a guard's board at all)
+    local GUARD = "a Combine Prison Guard's board is the Overwatch's, and this job is posted for Civil Protection only: it never reaches a guard"
     local KNOWN = {
+        pg_inspect = GUARD, pg_question = GUARD, pg_break = GUARD, pg_riot = GUARD,
     }
     local function say(fmt, ...) R.lines[#R.lines + 1] = string.format(fmt, ...) end
     local USE = IN_USE or 32
@@ -614,6 +619,16 @@ return function(T)
         end
     end
 
+    -- A Combine Prison Guard's board (sv_livingcity_prisonguard.lua): the robot is one while the job is played.
+    local function prisonGuard(p)
+        local f = LCF and LCF.ById and LCF.ById.cp
+        local rank
+        for i, r in ipairs(f and f.ranks or {}) do if r.name == "Combine Prison Guard" then rank = i end end
+        if not rank then error("no Combine Prison Guard rank in this build") end
+        if IsValid(p) then p:SetNW2Int("lcf_rank", rank) end
+        return function() end
+    end
+
     -- A job offered only while something is on in the city that is not one of its events: the robot's city
     -- is given it while the job is played. id -> function() -> what puts the city back. A story's part is
     -- given its own the same way, under "chain/part".
@@ -627,6 +642,7 @@ return function(T)
         -- the dropship on its way with Overwatch soldiers: the units hold the landing zone, the Resistance ambushes it
         cp_securelz = function() return drop() end,
         res_ambushlz = function() return drop() end,
+        pg_inspect = prisonGuard, pg_question = prisonGuard, pg_break = prisonGuard, pg_riot = prisonGuard,
         -- ours shot against a wall, and the Resistance's answer up for the taking (sv_livingcity_rebelanswer.lua)
         res_revenge = function()
             local AM = LC.RebelAftermath
