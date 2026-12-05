@@ -150,7 +150,9 @@ LC.CivPosterTips = {
     benefactors = {}, rumours = {}, enough = {},
     search = {}, sleep = {}, equipment = {},
     moving = {}, volunteer = {}, reading = {},
+    inspect = {}, uniform = {}, credits = {},
     rebel_leash = {}, rebel_water = {}, rebel_home = {}, rebel_watch = {}, rebel_name = {},
+    rebel_dream = {},
     rebel_way = {},
     rebel_fear = {},
 }
