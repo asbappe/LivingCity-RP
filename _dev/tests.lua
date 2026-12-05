@@ -47726,6 +47726,35 @@ t.first, LC.Postings.ota, LC.PointsOfKind = first0, postings0, realPoints
 for _, p in ipairs({ pg, cop, soldier }) do p:SetPos(Vector(74000, -52000, 0)) end
 end
 Dec5_GuardBoardTests()
+function Dec5_SpeechOutOfChatTests()
+section("Someone speaking to you is a subtitle and never a chat line as well (5 December)")
+local p = newPlayer("SpokenTo", "citizen")
+local gate0 = GetConVar("lc_text_gate"):GetString()
+_setcvar("lc_text_gate", 0)
+local chat = {}
+local function Base(_, m) chat[#chat + 1] = m end
+local function Said(words) for _, s in ipairs(p.lcSubs or {}) do if string.find(s.text, words, 1, true) then return s.who end end end
+for _, line in ipairs({
+    { "Quartermaster", "[Quartermaster] 'Every bit helps.' (You give: scrap.)", "Every bit helps" },
+    { "Scientist", "[Scientist] \"Splendid! Everything's back on. The lab's open again.\"", "Splendid" },
+    { "Interrogation", "[Interrogation] Wait for an answer.", "Wait for an answer" },
+    { "Father Grigori", "[Father Grigori] \"Ah, a shepherd of the Combine!\"", "shepherd of the Combine" },
+    { "Rebel", "[Rebel] Hey! Those are our supplies. Quit it.", "our supplies" },
+}) do
+    chat, p.lcSubs = {}, {}
+    LC.ChatLine(p, line[2], Base)
+    ok(#chat == 0 and Said(line[3]) == line[1], line[1] .. ": a subtitle under their name, and not in chat", tostring(chat[1]) .. " / " .. tostring(Said(line[3])))
+end
+chat, p.lcSubs = {}, {}
+LC.ChatLine(p, "[Civil Protection] Halt.", Base)
+ok(#chat == 1 and #p.lcSubs == 0, "a unit's warning is as it was: the chat line (and its card)", #chat)
+LC.ChatLine(p, "[Miscount] Something routine.", Base)
+LC.ChatLine(p, "No tag at all", Base)
+ok(#chat == 3 and #p.lcSubs == 0, "and so is everything else")
+_setcvar("lc_text_gate", gate0)
+p:SetPos(Vector(74000, -52000, 0))
+end
+Dec5_SpeechOutOfChatTests()
 section("Stop")
 LC.Stop(admin)
 _run(1)

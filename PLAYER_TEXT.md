@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 829461b. Admin-only console messages and log lines are left out.
+Made from version 8756dea. Admin-only console messages and log lines are left out.
 
-13727 lines, from 401 files.
+13729 lines, from 401 files.
 
 ## Contents
 
@@ -238,7 +238,7 @@ Made from version 829461b. Admin-only console messages and log lines are left ou
 - [the Combine's dropship](#the-combines-dropship-svlivingcitydropshiplua) (8)
 - [economy and social credit](#economy-and-social-credit-svlivingcityeconomylua) (38)
 - [a business of your own (the owner, 10 November: "real](#a-business-of-your-own-the-owner-10-november-real-svlivingcityemploymentlua) (23)
-- [secret endings](#secret-endings-svlivingcityendingslua) (84)
+- [secret endings](#secret-endings-svlivingcityendingslua) (85)
 - [escorts through Combine doors](#escorts-through-combine-doors-svlivingcityescortlua) (74)
 - [city events](#city-events-svlivingcityeventslua) (82)
 - [burning the confiscated contraband (the owner, 7 November)](#burning-the-confiscated-contraband-the-owner-7-november-svlivingcityevidencelua) (67)
@@ -297,7 +297,7 @@ Made from version 829461b. Admin-only console messages and log lines are left ou
 - [hauling the dead](#hauling-the-dead-svlivingcitymortuarylua) (20)
 - [routes over the map's own nodegraph](#routes-over-the-maps-own-nodegraph-svlivingcitynavgraphlua) (1)
 - [what now?](#what-now-svlivingcitynextsteplua) (43)
-- [on the screen, not just in chat](#on-the-screen-not-just-in-chat-svlivingcitynoticeslua) (22)
+- [on the screen, not just in chat](#on-the-screen-not-just-in-chat-svlivingcitynoticeslua) (23)
 - [citizens and the weapons lying about, and no weapon in custody](#citizens-and-the-weapons-lying-about-and-no-weapon-in-custody-svlivingcitynpcweaponslua) (5)
 - [the city does its own work](#the-city-does-its-own-work-svlivingcitynpcworklua) (49)
 - [the old-timer](#the-old-timer-svlivingcityoldtimerlua) (50)
@@ -4107,52 +4107,52 @@ Made from version 829461b. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): A sound the server asked for that this computer can't play: said once per file, on screen and in the console, with why. Announcements and songs play on each player's own computer, so the sound addon has to be on it too.
 
-- "it isn't on this computer"  (text, line 109)
+- "it isn't on this computer"  (text, line 118)
 
 > Note for you (not shown in game): part of: sound trouble
 
-- "Sound missing"  (on-screen notice, line 113)
-- "Can't play {path}: {why}. Type lc_sound_check in the console to see why."  (on-screen notice, line 113)
+- "Sound missing"  (on-screen notice, line 122)
+- "Can't play {path}: {why}. Type lc_sound_check in the console to see why."  (on-screen notice, line 122)
 
 > Note for you (not shown in game): the console command lc_sound_check
 
-- "Game volume: {or}, lc_breencast_volume (the Administrator): {or}"  (chat message, line 149)
-- "This computer has none of the city's sounds, so you hear none of them. The server sends them through FastDL: after a sound is added there, press FastDL sync, change the map, and reconnect. (For a game of your own, put them in garrysmod/sound/livingcity/ here.)"  (chat message, line 152)
+- "Game volume: {or}, lc_breencast_volume (the Administrator): {or}"  (chat message, line 158)
+- "This computer has none of the city's sounds, so you hear none of them. The server sends them through FastDL: after a sound is added there, press FastDL sync, change the map, and reconnect. (For a game of your own, put them in garrysmod/sound/livingcity/ here.)"  (chat message, line 161)
 
 > Note for you (not shown in game): the ending songs: every one on this computer, opened (not played) to see the game can play it
 
-- "Ending songs on this computer (checking each one opens):"  (chat message, line 162)
+- "Ending songs on this computer (checking each one opens):"  (chat message, line 171)
 
 > Note for you (not shown in game): play file
 
-- "%s (%d KB): the game can't open it (%s)%s"  (message, line 171)
-- ": it's empty, a download that didn't finish (delete it here and reconnect)"  (message, line 172)
-- ": re-encode it as a 44100 Hz MP3"  (message, line 172)
+- "%s (%d KB): the game can't open it (%s)%s"  (message, line 180)
+- ": it's empty, a download that didn't finish (delete it here and reconnect)"  (message, line 181)
+- ": re-encode it as a 44100 Hz MP3"  (message, line 181)
 
 > Note for you (not shown in game): the console command lc_sound_check
 
-- "(A song added to the server only reaches players after the server changes map and they reconnect: FastDL sync, then a map change.)"  (chat message, line 176)
+- "(A song added to the server only reaches players after the server changes map and they reconnect: FastDL sync, then a map change.)"  (chat message, line 185)
 
 > Note for you (not shown in game): the stock Half-Life 2 Overwatch lines the city uses: which this install has
 
-- "Half-Life 2's own Overwatch lines the city uses (found here, or missing):"  (chat message, line 178)
+- "Half-Life 2's own Overwatch lines the city uses (found here, or missing):"  (chat message, line 187)
 
 > Note for you (not shown in game): the console command lc_sound_check
 
-- "Playing {first} now..."  (chat message, line 186)
+- "Playing {first} now..."  (chat message, line 195)
 
 > Note for you (not shown in game): play file
 
-- "It plays. If you heard nothing, check your game volume. If you heard it but not in the city, tell the server's admin to run lc_announce_clips."  (chat message, line 190)
-- "It's here but the game can't play it ({err}): the file isn't what its name says. Rename an MP3 to .mp3; a WAV must be 16-bit, 44100 Hz."  (chat message, line 192)
+- "It plays. If you heard nothing, check your game volume. If you heard it but not in the city, tell the server's admin to run lc_announce_clips."  (chat message, line 199)
+- "It's here but the game can't play it ({err}): the file isn't what its name says. Rename an MP3 to .mp3; a WAV must be 16-bit, 44100 Hz."  (chat message, line 201)
 
 > Note for you (not shown in game): part of: draw cards
 
-- "+{cards} more"  (drawn on screen, line 243)
+- "+{cards} more"  (drawn on screen, line 252)
 
 > Note for you (not shown in game): part of: draw waypoint
 
-- "You're here: {label}."  (on-screen notice, line 325)
+- "You're here: {label}."  (on-screen notice, line 334)
 
 ## cl_livingcity_outfits.lua (cl_livingcity_outfits.lua)
 
@@ -10854,7 +10854,8 @@ Made from version 829461b. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: harpies
 
-- "[Civil Protection] "All Civil Protection units, open fire! Take them down!""  (chat message, line 1277)
+- "Civil Protection"  (text, line 1277)
+- "All Civil Protection units, open fire! Take them down!"  (text, line 1277)
 
 > Note for you (not shown in game): (carried off by the nearest with its hands free, where there is one: else cut down where they stand)
 
@@ -16182,58 +16183,59 @@ Made from version 829461b. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): [tag] = how it shows
 
-- "Civil Protection"  (text, line 35)
-- "Civil Intake"  (text, line 37)
-- "Housing Allocation"  (text, line 37)
-- "Labor Assignment"  (text, line 37)
+- "Father Grigori"  (text, line 36)
+- "Civil Protection"  (text, line 37)
+- "Civil Intake"  (text, line 39)
+- "Housing Allocation"  (text, line 39)
+- "Labor Assignment"  (text, line 39)
 
 > Note for you (not shown in game): Where each kind of place is, for this person: pos, label (or nil and why not).
 
-- "Civil Protection Commissary"  (text, line 249)
-- "Commissary (Civil Protection units are issued supplies here)"  (text, line 251)
-- "There's no Civil Protection Commissary in this city yet. Your grenades are topped up when you go on duty. (Staff: Miscount Editor > Fixture: Civil Protection Commissary.)"  (text, line 252)
+- "Civil Protection Commissary"  (text, line 256)
+- "Commissary (Civil Protection units are issued supplies here)"  (text, line 258)
+- "There's no Civil Protection Commissary in this city yet. Your grenades are topped up when you go on duty. (Staff: Miscount Editor > Fixture: Civil Protection Commissary.)"  (text, line 259)
 
 > Note for you (not shown in game): part of: intake
 
-- "Civil Intake"  (text, line 256)
-- "This city has no Civil Intake desk."  (text, line 257)
+- "Civil Intake"  (text, line 263)
+- "This city has no Civil Intake desk."  (text, line 264)
 
 > Note for you (not shown in game): part of: housing
 
-- "Housing Allocation"  (text, line 261)
-- "This city has no Housing Allocation desk."  (text, line 262)
+- "Housing Allocation"  (text, line 268)
+- "This city has no Housing Allocation desk."  (text, line 269)
 
 > Note for you (not shown in game): part of: labor
 
-- "Labor Assignment"  (text, line 266)
-- "This city has no Labor Assignment terminal: ask for work on your board (F4)."  (text, line 267)
+- "Labor Assignment"  (text, line 273)
+- "This city has no Labor Assignment terminal: ask for work on your board (F4)."  (text, line 274)
 
 > Note for you (not shown in game): part of: home
 
-- "Your block isn't on the map."  (text, line 273)
-- "You have no room yet."  (text, line 273)
+- "Your block isn't on the map."  (text, line 280)
+- "You have no room yet."  (text, line 280)
 
 > Note for you (not shown in game): part of: speech
 
-- "The Administrator's address"  (text, line 277)
-- "There's no address right now."  (text, line 278)
+- "The Administrator's address"  (text, line 284)
+- "There's no address right now."  (text, line 285)
 
 > Note for you (not shown in game): part of: lab
 
-- "The lab"  (text, line 282)
-- "No cell has a lab yet. (Staff: Miscount Editor > Fixture: Resistance lab.)"  (text, line 283)
+- "The lab"  (text, line 289)
+- "No cell has a lab yet. (Staff: Miscount Editor > Fixture: Resistance lab.)"  (text, line 290)
 
 > Note for you (not shown in game): Point them at a place by kind. True, or false and why not.
 
-- "[Miscount] {label}"  (chat message, line 295)
+- "[Miscount] {label}"  (chat message, line 302)
 
 > Note for you (not shown in game): a block's middle can be in mid air or between wings: being inside the block is arriving
 
-- ": it's marked on your screen."  (on-screen notice, line 301)
+- ": it's marked on your screen."  (on-screen notice, line 308)
 
 > Note for you (not shown in game): a timer (regularly)
 
-- "You're here: {or}."  (on-screen notice, line 315)
+- "You're here: {or}."  (on-screen notice, line 322)
 
 ## citizens and the weapons lying about, and no weapon in custody (sv_livingcity_npcweapons.lua)
 
@@ -17026,15 +17028,15 @@ Made from version 829461b. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): Emergency crews, eventually.
 
-- "[City] Emergency crews have restored power {GetPos}."  (chat message, line 348)
+- "[City] Emergency crews have restored power {GetPos}."  (chat message, line 357)
 
 > Note for you (not shown in game): The city's own maintenance crews see to it too (after the players have had their chance).
 
-- "restoring power"  (label, line 355)
+- "restoring power"  (label, line 364)
 
 > Note for you (not shown in game): part of: find
 
-- "restoring power"  (what someone is doing, line 370)
+- "restoring power"  (what someone is doing, line 379)
 
 ## prison (sv_livingcity_prison.lua)
 
@@ -17258,61 +17260,61 @@ Made from version 829461b. Admin-only console messages and log lines are left ou
 - "[Prison] "Sit down. Now." {npc} sits down."  (text, line 279)
 - "[Prison] {npc} laughs in your face and rattles the door harder. (The baton won't be argued with.)"  (chat message, line 282)
 
-> Note for you (not shown in game): part of: prison guard templates
+> Note for you (not shown in game): (5 December, the owner: a guard is an Overwatch rank, so his board is the Overwatch's: the four are posted there too. They were posted for Civil Protection only and never reached a guard. Only a guard sees them.)
 
-- "Taped under it: a sharpened spoon, filed to a point. Confiscated."  (text, line 312)
-- "Inside, wrapped in a sock: a spoon ground down to a blade. Confiscated."  (text, line 312)
-- "Pushed deep into it: a spoon sharpened on the floor. Confiscated."  (text, line 313)
+- "Taped under it: a sharpened spoon, filed to a point. Confiscated."  (text, line 315)
+- "Inside, wrapped in a sock: a spoon ground down to a blade. Confiscated."  (text, line 315)
+- "Pushed deep into it: a spoon sharpened on the floor. Confiscated."  (text, line 316)
 
 > Note for you (not shown in game): part of: build
 
-- "Search cell {i} (marked): hold E on everything in it, the bunk, the toilet, the lot"  (text, line 326)
+- "Search cell {i} (marked): hold E on everything in it, the bunk, the toilet, the lot"  (text, line 329)
 
 > Note for you (not shown in game): part of: found
 
-- "you found the shiv"  (text, line 330)
+- "you found the shiv"  (text, line 333)
 
 > Note for you (not shown in game): part of: build
 
-- "Cell inspection"  (title, line 335)
-- "Word is someone in the cells has made a weapon. Search the cells by hand, everything in them, until you find it."  (description, line 336)
-- "Question a prisoner"  (title, line 343)
-- "Someone in the cells knows more than they've said. Question them: they'll lie, and they'll clam up. Use the baton, catch them lying, and get the truth."  (description, line 344)
-- "Go to the prisoner (marked)"  (text, line 346)
-- "Question them (it opens by itself; E on them to start again): ask, use the baton, call out a lie, until they tell the truth"  (text, line 354)
+- "Cell inspection"  (title, line 338)
+- "Word is someone in the cells has made a weapon. Search the cells by hand, everything in them, until you find it."  (description, line 339)
+- "Question a prisoner"  (title, line 346)
+- "Someone in the cells knows more than they've said. Question them: they'll lie, and they'll clam up. Use the baton, catch them lying, and get the truth."  (description, line 347)
+- "Go to the prisoner (marked)"  (text, line 349)
+- "Question them (it opens by itself; E on them to start again): ask, use the baton, call out a lie, until they tell the truth"  (text, line 357)
 
 > Note for you (not shown in game): part of: poll
 
-- "the prisoner is gone"  (text, line 357)
+- "the prisoner is gone"  (text, line 360)
 
 > Note for you (not shown in game): part of: build
 
-- "A break for it"  (title, line 368)
-- "A prisoner has slipped out of a cell. Catch them before they're out of the building."  (description, line 369)
-- "Get to the cell block (marked)"  (quest step, line 371)
-- "Catch the escaping prisoner and arrest them with the Arrest Baton (right click)"  (text, line 372)
+- "A break for it"  (title, line 371)
+- "A prisoner has slipped out of a cell. Catch them before they're out of the building."  (description, line 372)
+- "Get to the cell block (marked)"  (quest step, line 374)
+- "Catch the escaping prisoner and arrest them with the Arrest Baton (right click)"  (text, line 375)
 
 > Note for you (not shown in game): part of: on enter
 
-- "Escaped prisoner"  (text, line 379)
+- "Escaped prisoner"  (text, line 382)
 
 > Note for you (not shown in game): part of: build
 
-- "There! In the prison greys, running for the door."  (text, line 382)
-- "Unrest in the cells"  (title, line 392)
-- "The cells are kicking off: prisoners rattling their doors, louder by the minute. Quiet every one of them before a door gives."  (description, line 393)
-- "Get to the cell block (marked)"  (quest step, line 395)
-- "Quiet them all: E to order one down (they may not listen), or the baton (left click). Don't let a door give"  (text, line 397)
-- "Metal on metal, all down the block. Someone's shouting to be let out."  (text, line 415)
+- "There! In the prison greys, running for the door."  (text, line 385)
+- "Unrest in the cells"  (title, line 395)
+- "The cells are kicking off: prisoners rattling their doors, louder by the minute. Quiet every one of them before a door gives."  (description, line 396)
+- "Get to the cell block (marked)"  (quest step, line 398)
+- "Quiet them all: E to order one down (they may not listen), or the baton (left click). Don't let a door give"  (text, line 400)
+- "Metal on metal, all down the block. Someone's shouting to be let out."  (text, line 418)
 
 > Note for you (not shown in game): One more done; the fourth makes them a soldier. True if promoted.
 
-- "Prison duty"  (on-screen notice, line 441)
-- "%d of %d prison jobs done: then you join the soldiers."  (message, line 441)
+- "Prison duty"  (on-screen notice, line 444)
+- "%d of %d prison jobs done: then you join the soldiers."  (message, line 444)
 
 > Note for you (not shown in game): part of: prison guard job done
 
-- "four prison jobs done"  (text, line 450)
+- "four prison jobs done"  (text, line 453)
 
 ## close calls, careers for life, and what passes on (sv_livingcity_progress.lua)
 
