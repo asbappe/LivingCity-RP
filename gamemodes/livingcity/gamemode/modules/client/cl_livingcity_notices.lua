@@ -13,7 +13,8 @@
                   is; at the edge of the screen when it's behind you. Gone
                   when you get there.
 
-    lc_notices 0 turns the cards and subtitles off (they're always in chat).
+    lc_notices 0 turns the cards and subtitles off (cards are always in chat too;
+    a subtitle is put in chat only then: the server no longer sends it there).
     The server side is sv_livingcity_notices.lua.
 ]]
 
@@ -54,9 +55,17 @@ local function Wrap(text, font, width)
 end
 
 function LC_CL.AddNotice(kind, title, text, secs)
-    if not cvShow:GetBool() then return end
     text = tostring(text or "")
     if text == "" then return end
+    if not cvShow:GetBool() then
+        -- (5 December: a spoken line is a subtitle only on the server's side, never a chat line as well. With the
+        -- cards and subtitles turned off it goes in chat here, so nobody who chose that loses what was said.)
+        if kind == "speech" and chat and chat.AddText then
+            title = tostring(title or "")
+            chat.AddText(EDGE.speech, title ~= "" and (title .. ": ") or "", INK, text)
+        end
+        return
+    end
     local now = CurTime()
     local speech = kind == "speech"
     local list = speech and subs or cards

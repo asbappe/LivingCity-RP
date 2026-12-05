@@ -1274,7 +1274,7 @@ TICK.harpies = function(now)
         local a, b = Speaker(), Speaker()
         Chatter(a, "fire")
         if b ~= a then timer.Simple(0.9, function() if E then Chatter(b, "fire") end end) end
-        for _, p in ipairs(LC.EndingPlayers()) do p:ChatPrint("[Civil Protection] \"All Civil Protection units, open fire! Take them down!\"") end
+        LC.Subtitle(LC.EndingPlayers(), "Civil Protection", "All Civil Protection units, open fire! Take them down!")
         E.nextChatter = now + math.Rand(2.5, 3.5)
         for _, c in ipairs(E.folk or {}) do if math.random() < 0.5 then timer.Simple(math.Rand(0, 1.5), function() Scream(c) end) end end
     elseif mode == "rush" and was ~= "rush" then

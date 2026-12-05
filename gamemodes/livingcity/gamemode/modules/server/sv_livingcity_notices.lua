@@ -2,7 +2,8 @@
     Living City: on the screen, not just in chat
 
     Chat is busy, and the lines that matter get lost in it. These go on the
-    screen as well (chat still keeps a copy, to scroll back through):
+    screen as well (chat still keeps a copy, to scroll back through; speech
+    is the exception since 5 December: a subtitle only, never a chat line):
 
       Speech      someone talking to you: a rebel guarding the supplies, the
                   quartermaster, the scientist, an interrogator. A subtitle,
@@ -32,6 +33,7 @@ util.AddNetworkString("lc_waypoint")
 -- [tag] = how it shows
 local TAGS = {
     ["Rebel"] = "speech", ["Quartermaster"] = "speech", ["Interrogation"] = "speech", ["Scientist"] = "speech",
+    ["Father Grigori"] = "speech",
     ["Civil Protection"] = "warn", ["Overwatch"] = "warn", ["Conduct"] = "warn", ["Custody"] = "warn",
     ["Dispatch"] = "warn", ["Disguise"] = "warn", ["Search"] = "warn",
     ["Civil Intake"] = "info", ["Housing Allocation"] = "info", ["Labor Assignment"] = "info", ["Papers"] = "info", ["Rations"] = "info",
@@ -186,17 +188,22 @@ function LC.TextGateFlush()
 end
 timer.Create("LivingCityTextGate", 0.5, 0, function() LC.Try(LC.TextGateFlush) end)
 
--- Every tagged chat line to a player goes on the screen too.
+-- Every tagged chat line to a player goes on the screen too. What one line becomes (base: the game's own ChatPrint):
+-- held back or dropped by the text gate, a subtitle and nothing else when it is someone speaking (5 December, the
+-- owner: "yes to all three"; these were a subtitle AND a chat line, and with cards turned off the client puts
+-- them in chat instead), otherwise the chat line, and a card as well when it carries one of the tags.
+function LC.ChatLine(ply, msg, base)
+    if not ply.lcGatePass and LC.TextGate(ply, msg) ~= "show" then return end
+    local kind, title, text = LC.NoticeForChat(msg)
+    if kind == "speech" then return LC.Subtitle(ply, title, text) end
+    base(ply, msg)
+    if kind then LC.Notice(ply, kind, title, text) end
+end
 local meta = FindMetaTable and FindMetaTable("Player")
 if meta and meta.ChatPrint and not meta.lcNoticeBase then
     local base = meta.ChatPrint
     meta.lcNoticeBase = base
-    meta.ChatPrint = function(self, msg)
-        if not self.lcGatePass and LC.TextGate(self, msg) ~= "show" then return end -- (a minor line held back or dropped)
-        base(self, msg)
-        local kind, title, text = LC.NoticeForChat(msg)
-        if kind then LC.Notice(self, kind, title, text) end
-    end
+    meta.ChatPrint = function(self, msg) return LC.ChatLine(self, msg, base) end
 end
 
 ------------------------------------------------------------------------
