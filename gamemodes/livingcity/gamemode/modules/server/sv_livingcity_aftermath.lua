@@ -46,13 +46,14 @@ local function Walking(st) return st.state == "idle" or st.state == "moving" end
 
 local function FreeCitizen(st)
     return st.role == "citizen" and Walking(st) and not st.fear and not st.test and not st.questLock and not st.leaving
-        and not st.subject and not st.snitchReport and not st.mindErrand and not st.npcWork and not st.looking
+        and not st.subject and not st.snitchReport and not st.mindErrand and not st.npcWork and not st.unmanaged
+        and not st.looking
 end
 
 local function FreeUnit(st)
     return st.role == "cop" and Walking(st) and not st.test and not st.questLock and not st.marching and not st.arrestDuty
         and not st.raid and not st.escortee and not st.subject and not st.workEscort and not st.holdPos and not st.npcWork
-        and not st.skirmish and not st.looking
+        and not st.skirmish and not st.guardZone and not st.exUnit and not st.unmanaged and not st.looking
 end
 
 -- Is it over? Nobody fighting near the body, nobody still frightened beside it.
