@@ -119,17 +119,38 @@ local function Report(npc, st)
 end
 LC.SnitchReport = Report
 
+-- The crowd damper (4 December, docs/dev/npc-ai-lessons.md, "Crowd dampers"): from one place (CAP_AREA units) at most
+-- lc_snitch_cap informants set off to report within a minute, so a busy corner never empties towards the units.
+local cvCap = CreateConVar("lc_snitch_cap", "2", FLAGS, "At most this many informants set off to report from one place (800 units) within a minute (0: no cap, as before)")
+local CAP_AREA, CAP_GAP = 800, 60
+local setOff = {}
+local function Capped(pos, now)
+    local cap, n = cvCap:GetInt(), 0
+    for i = #setOff, 1, -1 do
+        local s = setOff[i]
+        if now - s.at > CAP_GAP or now < s.at then
+            table.remove(setOff, i)
+        elseif s.pos:DistToSqr(pos) < CAP_AREA * CAP_AREA then
+            n = n + 1
+        end
+    end
+    return cap > 0 and n >= cap
+end
+function LC.SnitchCapReset() setOff = {} end
+
 -- Someone did something illegal: does a snitch see it? True if one goes to tell.
 function LC.IllegalAct(ply, what)
     if not cvSnitch:GetBool() or not IsValid(ply) or not ply:IsPlayer() or LC.PlayerIsCP(ply) then return false end
     ply.lcActSeen = ply.lcActSeen or {}
     if (ply.lcActSeen[what] or 0) > CurTime() then return false end
+    if Capped(ply:GetPos(), CurTime()) then return false end
     for npc, st in pairs(LC.NPCs or {}) do
         if Up(npc) and LC.IsSnitch(npc) and not st.snitchReport and not st.test and st.state ~= "hostile" and st.state ~= "abed"
             and not st.questLock and Sees(npc, ply) then
             ply.lcActSeen[what] = CurTime() + ACT_GAP
             local now = CurTime()
             st.snitchReport = { ply = ply, what = what, at = now, pos = ply:GetPos(), tries = 0 }
+            setOff[#setOff + 1] = { pos = ply:GetPos(), at = now }
             LC.SetState(npc, st, "event")
             st.eventUntil, st.questLock = now + GIVE_UP + 30, true
             local unit = NearestUnit(npc:GetPos())

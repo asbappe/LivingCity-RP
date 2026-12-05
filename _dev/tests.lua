@@ -13214,6 +13214,7 @@ section("Secret informants among the citizens, and the Resistance burning one")
 local function Later(secs) _advance(secs) _runtimers() end
 _setcvar("lc_snitches", 1)
 _setcvar("lc_burn", 1)
+_setcvar("lc_snitch_cap", 0) -- (several reports from one spot here: the cap has its own tests, 4 December)
 local S0 = Vector(-99000, 99000, 0)
 local cit, cst = LC.SpawnCitizen(S0)
 cst.untilT = 1e9
@@ -13313,6 +13314,7 @@ ok(rat:Health() < 100 and has(rat.chat, "Rat"), "in rebel territory, the rebels 
 for _, n in ipairs({ cit, rebNPC }) do if IsValid(n) then LC.NPCs[n] = nil n:Remove() end end
 for _, x in ipairs({ p, unit, reb, innocent, rat, bystander }) do x:SetPos(S0 + Vector(30000, 0, 0)) x:SetNW2Float("lc_burned_until", 0) end
 _setcvar("lc_snitches", 0)
+_setcvar("lc_snitch_cap", 2)
 end
 SnitchTests()
 function OpPlanTests()
@@ -47465,6 +47467,227 @@ p:Remove()
 end
 Dec4_SpokenSubtitleTests()
 
+function Dec4_AftermathTests()
+section("After an incident: lookers, the unit and the dampers; the informants' cap; talk paced by the line (4 December)")
+local function Clear() for i = #LC.Aftermaths, 1, -1 do table.remove(LC.Aftermaths, i) end end
+local function Tick(secs) _advance(secs or 0) LC.AftermathTick(CurTime()) end
+local event0 = LC.Event
+LC.Event = nil
+_setcvar("lc_aftermath", 1)
+Clear()
+local A0 = Vector(88000, -88000, 0)
+local cits = {}
+for i = 1, 6 do
+    local c, st = LC.SpawnCitizen(A0 + Vector(300 + i * 80, (i % 2) * 120, 0))
+    st.untilT, st.state, st.nextChat = 1e9, "idle", 1e9
+    cits[i] = { c, st }
+end
+local scared, sst = LC.SpawnCitizen(A0 + Vector(-320, 0, 0))
+sst.untilT, sst.nextChat, sst.fear = 1e9, 1e9, { untilT = 1e9 }
+local queued, qst = LC.SpawnCitizen(A0 + Vector(0, 330, 0))
+qst.untilT, qst.nextChat, qst.state = 1e9, 1e9, "inline"
+local cop, kst = LC.SpawnCop(A0 + Vector(1500, 0, 0))
+kst.untilT, kst.state = 1e9, "idle"
+local fighter, fst = LC.SpawnCop(A0 + Vector(0, -600, 0))
+fst.untilT, fst.state = 1e9, "hostile"
+local victim, vst = LC.SpawnCitizen(A0)
+local OnKilled = hook.GetTable().OnNPCKilled.LivingCityAftermath
+ok(type(OnKilled) == "function" and type(hook.GetTable().PlayerDeath.LivingCityAftermath) == "function", "a death in the street is noted: an NPC's, a player's")
+vst.test = true
+OnKilled(victim)
+ok(#LC.Aftermaths == 0, "(a test's own NPC is nobody's business)")
+vst.test = nil
+OnKilled(victim)
+local inc = LC.Aftermaths[1]
+ok(inc and inc.pos == A0 and not inc.started, "one of the city's people dies: noted, and nobody moves yet")
+LC.NPCs[victim] = nil victim:Remove()
+Tick(1)
+ok(not inc.started and LC.AftermathCount(inc) == 0, "nobody comes at once")
+Tick(6)
+ok(not inc.started, "nor while a unit is still fighting beside the body")
+fst.state = "idle"
+fst.holdPos = true -- (at a post: it stays there)
+sst.fear = { untilT = 1e9 }
+Tick(1)
+ok(not inc.started, "nor while somebody beside it is still frightened")
+scared:SetPos(A0 + Vector(-700, 0, 0))
+ok(LC.AftermathAt(A0 + Vector(200, 0, 0), CurTime()) == inc and #LC.Aftermaths == 1 and not inc.started, "a second death at the same place is the same incident (and puts the gathering off)")
+Tick(3)
+ok(not inc.started, "(put off: it has only just happened again)")
+Tick(3)
+local n, unit = LC.AftermathCount(inc)
+ok(inc.started and n == 4, "once it is quiet, the calm citizens nearby come to look: four of them, never more", n)
+ok(unit == cop and kst.looking == inc and kst.state == "moving", "and one free unit walks over (not the one at its post)", tostring(unit))
+ok(not inc.lookers[scared] and not sst.looking, "the frightened don't come")
+ok(not inc.lookers[queued] and qst.state == "inline", "nor does anyone leave the ration line for it")
+local nearest = true
+for i = 1, 4 do if not inc.lookers[cits[i][1]] then nearest = false end end
+ok(nearest and not inc.lookers[cits[5][1]] and not inc.lookers[cits[6][1]], "the four nearest; the rest go on with their day")
+local free = true
+for npc in pairs(inc.lookers) do
+    local st = LC.NPCs[npc]
+    if st.questLock or st.state ~= "moving" or st.looking ~= inc then free = false end
+end
+ok(free, "nobody is held to it: they walk there as on any errand of their own (a shot still frightens them)")
+ok(LC.AftermathAt(A0 + Vector(-250, 100, 0), CurTime()) == inc and #LC.Aftermaths == 1 and LC.AftermathCount(inc) == 4, "another death there within the minute draws nobody new: one knot of people to a place")
+local far = LC.AftermathAt(A0 + Vector(0, 5000, 0), CurTime())
+ok(far and far ~= inc and #LC.Aftermaths == 2, "a death elsewhere is its own incident")
+-- arriving
+local c1, s1 = cits[1][1], cits[1][2]
+local c2, s2 = cits[2][1], cits[2][2]
+local c3, s3 = cits[3][1], cits[3][2]
+local snd0 = #_sounds
+c1:SetPos(inc.lookers[c1].spot)
+Tick(0.5)
+ok(s1.state == "idle" and s1.untilT >= CurTime() + 11.5 and s1.untilT <= CurTime() + 25, "arrived, they stand and look for 12 to 25 seconds", s1.untilT - CurTime())
+ok(#_sounds == snd0 + 1 and string.find(_sounds[#_sounds], "vo/npc/", 1, true) ~= nil, "the first to arrive says a word", _sounds[#_sounds])
+c2:SetPos(inc.lookers[c2].spot)
+Tick(0.5)
+ok(s2.state == "idle" and #_sounds == snd0 + 1, "the next only looks (one voice, not a chorus)")
+s3.fear = { untilT = 1e9 }
+Tick(0.5)
+ok(not inc.lookers[c3] and s3.looking == nil, "a looker who takes fright is let go")
+s3.fear = nil
+local c4, s4 = cits[4][1], cits[4][2]
+s4.questLock = true
+Tick(0.5)
+ok(not inc.lookers[c4] and s4.looking == nil, "and so is one the city has taken for something else")
+s4.questLock = nil
+cop:SetPos(inc.unit.spot)
+Tick(0.5)
+ok(kst.state == "idle" and kst.untilT > CurTime() + 5 and kst.untilT <= CurTime() + 6, "the unit stands over the body a few seconds", kst.untilT - CurTime())
+Tick(7)
+ok(inc.unit == nil and kst.looking == nil, "and goes back to its round")
+ok(LC.AftermathCount(inc) == 2, "(the two still looking are left to it)")
+Tick(26)
+ok(LC.AftermathCount(inc) == 0 and s1.looking == nil and s2.looking == nil and s1.untilT <= CurTime(), "the lookers have seen enough and go on")
+Tick(40)
+local gone = true
+for _, i in ipairs(LC.Aftermaths) do if i == inc then gone = false end end
+ok(gone, "a minute on, the place is like any other again")
+-- never during curfew; forgotten if it never gets quiet
+Clear()
+for i = 1, 6 do cits[i][2].state, cits[i][2].untilT, cits[i][2].looking = "idle", 1e9, nil cits[i][1]:SetPos(A0 + Vector(300 + i * 80, 0, 0)) end
+LC.Event = "curfew"
+local inc2 = LC.AftermathAt(A0, CurTime())
+Tick(10)
+ok(inc2 and not inc2.started, "nobody gathers during curfew")
+local forgot0 = LC.AftermathStats.forgotten
+Tick(35)
+ok(#LC.Aftermaths == 0 and LC.AftermathStats.forgotten == forgot0 + 1, "a death the street never got quiet for is forgotten")
+LC.Event = nil
+_setcvar("lc_aftermath", 0)
+ok(LC.AftermathAt(A0, CurTime()) == nil and #LC.Aftermaths == 0, "lc_aftermath 0: nobody comes")
+_setcvar("lc_aftermath", 1)
+-- already beside it: they only turn to look
+Clear()
+cits[1][1]:SetPos(A0 + Vector(120, 0, 0))
+local inc3 = LC.AftermathAt(A0, CurTime())
+Tick(6)
+ok(inc3.started and inc3.lookers[cits[1][1]] and cits[1][2].state == "idle", "someone already beside the body only turns to look")
+Clear()
+for i = 1, 6 do cits[i][2].looking = nil end
+kst.looking, sst.fear = nil, nil
+
+-- the informants' cap
+_setcvar("lc_snitches", 1)
+_setcvar("lc_snitch_cap", 2)
+LC.SnitchCapReset()
+local B0 = A0 + Vector(0, -9000, 0)
+local p = newPlayer("CapWatched", "citizen")
+p:SetPos(B0)
+local inf = {}
+for i = 1, 4 do
+    local c, st = LC.SpawnCitizen(B0 + Vector(150 + i * 30, 0, 0))
+    st.untilT, st.nextChat, st.snitch = 1e9, 1e9, true
+    inf[i] = st
+end
+local function Going() local n = 0 for i = 1, 4 do if inf[i].snitchReport then n = n + 1 end end return n end
+ok(LC.IllegalAct(p, "carrying a gun") and LC.IllegalAct(p, "using moonshine") and Going() == 2, "two informants set off to report from one place")
+ok(not LC.IllegalAct(p, "painting a wall") and Going() == 2, "a third does not, within the minute: the corner doesn't empty towards the units")
+p:SetPos(B0 + Vector(900, 0, 0))
+_advance(61)
+p:SetPos(B0)
+ok(LC.IllegalAct(p, "painting a wall") and Going() == 3, "a minute on, the next thing is reported again")
+_setcvar("lc_snitch_cap", 0)
+ok(LC.IllegalAct(p, "breaking a camera") and Going() == 4, "lc_snitch_cap 0: no cap, as it was")
+_setcvar("lc_snitch_cap", 2)
+LC.SnitchCapReset()
+for i = 1, 4 do inf[i].snitchReport, inf[i].questLock, inf[i].snitch, inf[i].state = nil, nil, false, "idle" end
+p:SetPos(Vector(74000, -52000, 0))
+
+-- talk paced by the line (the units and the others go first: a unit's stop and question has an answer of its own)
+for _, e in ipairs({ scared, queued, cop, fighter }) do LC.NPCs[e] = nil e:Remove() end
+for i = 1, 6 do LC.NPCs[cits[i][1]] = nil cits[i][1]:Remove() end
+for npc, st in pairs(LC.NPCs) do if st.role == "cop" then st.nextInspect = 1e9 end end
+local C0 = A0 + Vector(0, 9000, 0)
+local a, ast = LC.SpawnCitizen(C0)
+local b, bst = LC.SpawnCitizen(C0 + Vector(80, 0, 0))
+ast.untilT, bst.untilT, ast.state, bst.state = 0, 0, "idle", "idle"
+local realDur, realWav, realQuiet = SoundDuration, LC.WavDuration, LC.CrowdQuiet
+SoundDuration, LC.WavDuration, LC.CrowdQuiet = function() return 5 end, nil, nil
+_setcvar("lc_talk_paced", 1)
+-- (only what is asked here: the city's own chatter between them is put off)
+local c, cst = LC.SpawnCitizen(C0 + Vector(40, 60, 0))
+cst.untilT, cst.state = 0, "busy"
+local function Quiet() ast.nextChat, bst.nextChat, cst.nextChat = 1e9, 1e9, 1e9 end
+Quiet()
+-- (the two side by side with nothing on, the third out of earshot)
+local function Again()
+    a:SetPos(C0) b:SetPos(C0 + Vector(80, 0, 0)) c:SetPos(C0 + Vector(3000, 0, 0))
+    ast.state, bst.state, ast.untilT, bst.untilT, ast.talkUntil, bst.talkUntil = "idle", "idle", 0, 0, nil, nil
+    Quiet()
+end
+local t0 = CurTime()
+local s0 = 0
+-- (what these three say, and nobody else: the rest of the city chatters on in the same list of sounds)
+local said = {}
+for _, e in ipairs({ a, b, c }) do e.EmitSound = function(_, snd) said[#said + 1] = snd end end
+local function Heard(word) local n = 0 for i = s0 + 1, #said do if string.find(said[i], word, 1, true) then n = n + 1 end end return n end
+LC.TryChat(a, ast, t0)
+Quiet()
+ok(Heard("question") == 1 and Heard("answer") == 0, "one asks", said[#said])
+ok(math.abs((ast.talkUntil or 0) - (t0 + 7.8)) < 0.01 and bst.talkUntil == ast.talkUntil and ast.untilT >= t0 + 7.8 and bst.untilT >= t0 + 7.8,
+    "both stay where they are until the answer is out (a 5 second question: the answer at 5.3)", (ast.talkUntil or 0) - t0)
+cst.state = "idle"
+LC.TryChat(c, cst, CurTime())
+Quiet()
+ok(Heard("question") == 1 and cst.talkUntil == nil, "nobody asks either of them a second thing meanwhile")
+_advance(4) _runtimers()
+ok(Heard("answer") == 0, "four seconds in, the question is still being asked: no answer yet")
+_advance(1.4) _runtimers()
+ok(Heard("answer") == 1, "the answer comes when the question has ended", Heard("answer"))
+local t1 = CurTime()
+ok(math.abs(bst.talkUntil - (t1 + 5.5)) < 0.2 and math.abs(ast.talkUntil - bst.talkUntil) < 0.001 and bst.untilT >= bst.talkUntil and ast.nextChat >= ast.talkUntil,
+    "and both stay until it has been said", bst.talkUntil - t1)
+-- a length unknown: the old wait
+SoundDuration = function() return 0 end
+_advance(60) _runtimers()
+Again()
+t0, s0 = CurTime(), #said
+LC.TryChat(a, ast, t0)
+Quiet()
+local wait = (ast.talkUntil or 0) - t0 - 2.5
+ok(Heard("question") == 1 and Heard("answer") == 0 and wait >= 2.5 and wait <= 4, "a line whose length isn't known: the answer after 2.5 to 4 seconds, as before", wait)
+_advance(4.1) _runtimers()
+ok(Heard("answer") == 1, "(and it comes)", Heard("answer"))
+-- off: as it was
+_setcvar("lc_talk_paced", 0)
+_advance(60) _runtimers()
+Again()
+SoundDuration = function() return 5 end
+t0, s0 = CurTime(), #said
+LC.TryChat(a, ast, t0)
+Quiet()
+ok(ast.talkUntil == nil and bst.talkUntil == nil and ast.untilT == 0, "lc_talk_paced 0: nobody is kept")
+_advance(4.1) _runtimers()
+ok(Heard("answer") == 1, "and the answer comes after 2.5 to 4 seconds whatever the question's length", Heard("answer"))
+_setcvar("lc_talk_paced", 1)
+SoundDuration, LC.WavDuration, LC.CrowdQuiet = realDur, realWav, realQuiet
+for _, e in ipairs({ a, b, c }) do LC.NPCs[e] = nil e:Remove() end
+LC.Event = event0
+end
+Dec4_AftermathTests()
 section("Stop")
 LC.Stop(admin)
 _run(1)
