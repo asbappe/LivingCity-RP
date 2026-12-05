@@ -4,7 +4,7 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 01de67e. Admin-only console messages and log lines are left out.
+Made from version f92b086. Admin-only console messages and log lines are left out.
 
 13720 lines, from 401 files.
 
@@ -3257,7 +3257,7 @@ Made from version 01de67e. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): on screen
 
-- "Shown to you by the person in front of you"  (drawn on screen, line 413)
+- "Shown to you by the person in front of you"  (drawn on screen, line 454)
 
 ## cl_livingcity_intaketutor.lua (cl_livingcity_intaketutor.lua)
 

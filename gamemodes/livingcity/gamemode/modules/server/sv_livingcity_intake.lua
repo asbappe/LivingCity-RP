@@ -901,7 +901,7 @@ function LC.PapersInfo(ply)
         name = LC.CharacterName and LC.CharacterName(ply) or ply:Nick(), cid = ply:GetNW2String("lc_cid", ""),
         block = n and LC.BlockName(n) or (LC.AwaitingHousing(ply) and "None yet (ask Housing Allocation)" or "None on file"),
         desc = ply:GetNW2String("lc_desc", ""), cards = LC.RationCards(ply),
-        model = ply:GetModel(),
+        mdl = ply:GetModel(), skin = ply:GetSkin(), -- (their photograph on the card: the owner, 5 December, "use the NPC/player's real model in it")
         stalker = (LC.PlayerIsStalker and LC.PlayerIsStalker(ply)) or nil, -- (stamped across: Combine property)
         model = (LC.ModelCitizen and LC.ModelCitizen(ply)) or nil, -- (stamped: MODEL CITIZEN, sv_livingcity_loyalty.lua)
     }

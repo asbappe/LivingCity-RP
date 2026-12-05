@@ -1136,7 +1136,8 @@ do
             steps = { "Earn 288 more XP to make Division Leader.", "Nothing you fail locks you out." }, canReassess = false, reassessIn = 1200 })
         LC_CL.OpenCareer({ none = true })
         for id, fn in pairs(hook.t.Think or {}) do if id == "LivingCityLabSmoke" then fn() end end
-        LC_CL.ShowPapersCard({ name = "Erika Hollis", cid = "#63-501", block = "Habitation Block 02", desc = "tall, grey coat", cards = 3, from = true, stalker = true })
+        LC_CL.ShowPapersCard({ name = "Erika Hollis", cid = "#63-501", block = "Habitation Block 02", desc = "tall, grey coat", cards = 3, from = true, stalker = true, mdl = "models/Humans/Group01/female_02.mdl", skin = 0 })
+        if not LC_CL.PapersCardPhoto() then error("the papers card has no photograph of its holder") end
         LC_CL.AddNotice("warn", "Civil Protection", "Papers. None? Carry them at all times.", 0)
         LC_CL.AddNotice("warn", "Civil Protection", "Papers. None? Carry them at all times.", 0)
         LC_CL.AddNotice("speech", "Rebel", "Hey! Those are our supplies. Quit it.", 0)
@@ -1149,6 +1150,7 @@ do
         if LC_CL.PapersCardBack("idcard") == nil then error("the papers card never looked for its picture") end
         LC_CL.ShowPapersCard({ none = true })
         for id, fn in pairs(hook.t.HUDPaint or {}) do if id == "LivingCityPapers" then fn() end end
+        if LC_CL.PapersCardPhoto() then error("the NO RECORD card has a photograph") end
         LC_CL.ShowPapersCard(nil)
         -- (the evidence photograph: the person's own model, or nothing)
         if LC_CL.ShowEvidence("", 0) then error("an evidence photograph of nobody") end
