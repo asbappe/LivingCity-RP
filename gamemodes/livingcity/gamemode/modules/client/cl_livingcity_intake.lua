@@ -360,11 +360,49 @@ function LC_CL.PapersStamp(x, y, word, a)
     return true
 end
 
+-- Their photograph on the card (the owner, 5 December: "use the NPC/player's real model in it"): the holder's own
+-- model as they look right now, face on, in the box at the card's right (mdl and skin in what the card is sent).
+-- A forged card has their real face too. The red NO RECORD card has none.
+local cardPhoto
+local PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H = 270, 42, 76, 94
+local function CardPhoto(t)
+    if IsValid(cardPhoto) then cardPhoto:Remove() end
+    cardPhoto = nil
+    if not (t and t.mdl and t.mdl ~= "" and not t.none) then return end
+    local photo = vgui.Create("DModelPanel")
+    photo:SetSize(PHOTO_W, PHOTO_H)
+    photo:SetModel(t.mdl)
+    photo.LayoutEntity = function() end
+    local ent = photo.Entity
+    if IsValid(ent) then
+        if ent.SetSkin then ent:SetSkin(t.skin or 0) end
+        local head = ent.LookupBone and ent:LookupBone("ValveBiped.Bip01_Head1")
+        local hp = head and ent:GetBonePosition(head) or Vector(0, 0, 64)
+        photo:SetLookAt(hp)
+        photo:SetCamPos(hp + Vector(24, 0, 0))
+        photo:SetFOV(40)
+    end
+    local base = photo.Paint
+    photo.Paint = function(self, w, h)
+        surface.SetDrawColor(169, 167, 156, 255) surface.DrawRect(0, 0, w, h)
+        if base then base(self, w, h) end
+    end
+    photo.PaintOver = function(_, w, h) surface.SetDrawColor(42, 42, 42, 255) surface.DrawOutlinedRect(0, 0, w, h) end
+    if photo.ParentToHUD then photo:ParentToHUD() end
+    if photo.SetMouseInputEnabled then photo:SetMouseInputEnabled(false) end
+    photo:SetPos(ScrW() - 360 - 30 + PHOTO_X, ScrH() * 0.3 + PHOTO_Y)
+    cardPhoto = photo
+end
+function LC_CL.PapersCardPhoto() return IsValid(cardPhoto) and cardPhoto or nil end
+
+function LC_CL.ShowPapersCard(t)
+    card = t and { info = t, untilT = CurTime() + 9 } or nil
+    CardPhoto(t)
+end
 net.Receive("lc_papers_card", function()
     local t = ReadCompressed()
-    if t then card = { info = t, untilT = CurTime() + 9 } end
+    if t then LC_CL.ShowPapersCard(t) end
 end)
-function LC_CL.ShowPapersCard(t) card = t and { info = t, untilT = CurTime() + 9 } or nil end
 
 -- The card's own picture (4 December, drawn by _dev/posters/cards.js: a worn laminated card, a photograph's box at
 -- the right; idcard_none.jpg is its red twin, NO RECORD): materials/livingcity/ui/idcard.jpg. Without it, the
@@ -380,11 +418,14 @@ function LC_CL.PapersCardBack(name)
 end
 
 hook.Add("HUDPaint", "LivingCityPapers", function()
-    if not card or CurTime() > card.untilT then card = nil return end
+    if not card or CurTime() > card.untilT then card = nil CardPhoto(nil) return end
     local t = card.info
     local W, H = 360, 190
     local x, y = ScrW() - W - 30, ScrH() * 0.3
     local a = math.Clamp((card.untilT - CurTime()) / 0.5, 0, 1)
+    if IsValid(cardPhoto) then
+        if a < 1 then CardPhoto(nil) else cardPhoto:SetPos(x + PHOTO_X, y + PHOTO_Y) end -- (a model can't fade: it goes as the card starts to)
+    end
     local back = LC_CL.PapersCardBack(t.none and "idcard_none" or "idcard")
     back = back and not back:IsError() and back or nil
     if back then
@@ -404,7 +445,7 @@ hook.Add("HUDPaint", "LivingCityPapers", function()
     draw.SimpleText("CID " .. (t.cid or "?"), "LCPapers", x + 14, y + 78, ink, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     draw.SimpleText("HOUSING  " .. string.upper(t.block or "?"), "LCPapers", x + 14, y + 100, ink, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     local desc = t.desc or ""
-    local fit = back and 38 or 44 -- (the picture has a photograph's box at the right)
+    local fit = (back or IsValid(cardPhoto)) and 38 or 44 -- (the photograph's box is at the right)
     if #desc > fit then desc = string.sub(desc, 1, fit - 2) .. "..." end
     draw.SimpleText(desc, "DefaultSmall", x + 14, y + 122, Color(70, 64, 56, 255 * a), TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
     draw.SimpleText((t.cards or 0) > 0 and string.format("RATION CARDS: %d", t.cards) or "NO RATION CARD", "DefaultSmall", x + 14, y + 142, ink, TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)

@@ -14153,6 +14153,7 @@ friend.chat = {}
 ok(LC.ShowPapers(old), "show them to whoever you're looking at")
 local card = Payload("lc_papers_card")
 ok(card and card.from and card.name == LC.CharacterName(old) and card.cid == old:GetNW2String("lc_cid", ""), "they see your papers", card and card.name)
+ok(card and card.mdl == old:GetModel() and card.mdl ~= "" and card.model ~= old:GetModel(), "with your photograph on them: your own model (5 December)", card and tostring(card.mdl))
 ok(has(friend.chat, "show you their papers") and LC.Recognizes(friend, old), "and now know your name")
 old.lookingAt = nil
 net.sent = {}
