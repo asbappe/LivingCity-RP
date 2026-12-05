@@ -97,6 +97,9 @@ local NOTICES = {
     past = { "DON'T LOOK BACK", "The old world couldn't protect you; your Administrator can." },
     hoarding = { "HOARDING IS THEFT", "Take only what you're given; what you hide, you've stolen from your neighbour." },
     hands = { "NOW WASH YOUR HANDS", "Filth breeds disease, and disease keeps you from your shift." },
+    worker = { "WORKER OF THE WEEK", "Work hard and it could be you; your Administrator is watching." },
+    weapon = { "FOUND A WEAPON?", "Leave it where it is and tell a unit; only traitors carry arms." },
+    walls = { "THE WALLS KEEP YOU SAFE", "There's nothing outside but monsters and traitors; stay where She can protect you." },
     neighbour = { "LOVE YOUR NEIGHBOUR, HATE THE TRAITOR", "" },
     -- while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
     assassin = { "REPORT THE TRAITOR ASSASSIN TO A CIVIL PROTECTION UNIT TODAY!", "Reward: 250 credits and 250 Civil Standing." },
@@ -112,10 +115,11 @@ local NOTICES = {
     rebel_dream = { "DON'T DREAM THEIR DREAMS", "They're in your sleep now. Wake up." },
     rebel_slow = { "WORK SLOW", "Drop a wrench. Lose a part. Take your time." },
     rebel_vort = { "FREE THE VORTIGAUNTS", "They are not our enemy. They never were." },
+    rebel_seven = { "REMEMBER THE SEVEN HOURS", "We lost in seven hours. We've had years to learn." },
     rebel_mask = { "TAKE OFF THE MASK", "You were one of us once. You still can be." },
 }
 ENT.Notices = NOTICES
-ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count", "rebel_vort", "rebel_slow", "rebel_mask" }
+ENT.RebelOrder = { "rebel_watch", "rebel_leash", "rebel_water", "rebel_home", "rebel_name", "rebel_fear", "rebel_way", "rebel_dream", "rebel_count", "rebel_vort", "rebel_slow", "rebel_mask", "rebel_seven" }
 -- what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 local DEFACED = {
     dispenser = "CHAINS", commissary = "THE COMBINE", intake = "LIKE CATTLE", water = "DON'T DRINK IT. It makes you forget",
@@ -130,6 +134,7 @@ local DEFACED = {
     listen = "STOP LISTENING", strangers = "TALK TO US", canals = "THIS WAY OUT",
     plate = "IT ISN'T EVEN FOOD", smiling = "NOTHING TO SMILE ABOUT", counted = "COUNT US OUT",
     past = "REMEMBER", hoarding = "THEY HOARD IT ALL", hands = "THEIRS ARE BLOODY",
+    worker = "SLAVE OF THE WEEK", weapon = "KEEP IT. USE IT.", walls = "THEY KEEP YOU IN",
 }
 DEFACED.dream = "WAKE UP"
 ENT.Defaced = DEFACED
@@ -152,6 +157,7 @@ ENT.NoticeOrder = { "administrator", "neighbour", "unseen", "loyalty", "informan
     "listen", "strangers", "canals",
     "plate", "smiling", "counted",
     "past", "hoarding", "hands",
+    "worker", "weapon", "walls",
     "curfew", "law", "dispenser", "commissary", "intake", "water" }
 
 function ENT:Initialize()
