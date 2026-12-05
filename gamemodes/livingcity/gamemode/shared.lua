@@ -255,6 +255,7 @@ LC_MODULES = {
         "sv_livingcity_cleanup", -- (the infestation's growths, Infestation Cleanup, the firebomb, barnacles, fouled filters)
         "sv_livingcity_cityadmin", -- (the City Administrator: the election, the office, the bodyguard; idle players)
         "sv_livingcity_streetlife", -- (brandishing a gun, obituaries, longer street detentions, players found by citizen number)
+        "sv_livingcity_aftermath", -- (after a death in the street: a few calm citizens come to look, a free unit walks over)
         "sv_livingcity_directives", -- (the sealed directives: how the secret endings start; the G-Man's hand)
         "sv_livingcity_collapse", -- (sociostability BLACK: the G-Man's offer, the Administrator's last stand, the heroes; after directives)
         "sv_livingcity_war",

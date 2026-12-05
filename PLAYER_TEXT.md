@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version f92b086. Admin-only console messages and log lines are left out.
+Made from version 829461b. Admin-only console messages and log lines are left out.
 
-13720 lines, from 401 files.
+13727 lines, from 401 files.
 
 ## Contents
 
@@ -167,7 +167,7 @@ Made from version f92b086. Admin-only console messages and log lines are left ou
 - [cl_livingcity_war.lua](#cllivingcitywarlua-cllivingcitywarlua) (14)
 - [cl_livingcity_ways.lua](#cllivingcitywayslua-cllivingcitywayslua) (2)
 - [cl_livingcity_writing.lua](#cllivingcitywritinglua-cllivingcitywritinglua) (20)
-- [sv_livingcity.lua](#svlivingcitylua-svlivingcitylua) (51)
+- [sv_livingcity.lua](#svlivingcitylua-svlivingcitylua) (57)
 - [the actions menu (server side)](#the-actions-menu-server-side-svlivingcityactionslua) (8)
 - [acts (server). See sh_livingcity_acts.lua for the list](#acts-server-see-shlivingcityactslua-for-the-list-svlivingcityactslua) (7)
 - [the hunt for whoever tried to kill the Administrator](#the-hunt-for-whoever-tried-to-kill-the-administrator-svlivingcityadminhuntlua) (4)
@@ -207,8 +207,8 @@ Made from version f92b086. Admin-only console messages and log lines are left ou
 - [the Combine's own ground](#the-combines-own-ground-svlivingcitycombinegroundlua) (2)
 - [Half-Life: Alyx-style Combine models](#half-life-alyx-style-combine-models-svlivingcitycombinemodelslua) (5)
 - [conduct (anti-RDM and anti-combat-logging)](#conduct-anti-rdm-and-anti-combat-logging-svlivingcityconductlua) (26)
-- [supply drops, radio jammers](#supply-drops-radio-jammers-svlivingcityconvoylua) (33)
-- [Civil Protection's toolset](#civil-protections-toolset-svlivingcitycplua) (108)
+- [supply drops, radio jammers](#supply-drops-radio-jammers-svlivingcityconvoylua) (35)
+- [Civil Protection's toolset](#civil-protections-toolset-svlivingcitycplua) (107)
 - [a Civil Protection shift, with a quota and a review](#a-civil-protection-shift-with-a-quota-and-a-review-svlivingcitycpdutylua) (60)
 - [the Civil Protection Commissary (units' supplies)](#the-civil-protection-commissary-units-supplies-svlivingcitycpsupplylua) (29)
 - [headcrab hunts for the Resistance's supply crate](#headcrab-hunts-for-the-resistances-supply-crate-svlivingcitycrabhuntlua) (15)
@@ -5834,93 +5834,99 @@ Made from version f92b086. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: choose citizen task
 
-- "curfew or lockdown: gone home"  (text, line 1932)
+- "curfew or lockdown: gone home"  (text, line 1961)
 
 > Note for you (not shown in game): more people out than the hour calls for: home (sv_livingcity_rhythm.lua)
 
-- "the time of day: fewer people out at this hour"  (text, line 1937)
+- "the time of day: fewer people out at this hour"  (text, line 1966)
 
 > Note for you (not shown in game): how they feel bends it all (sv_livingcity_mindsact.lua; nil for the unnamed, or with lc_minds_act 0)
 
-- "worn down: gone home"  (text, line 1948)
+- "worn down: gone home"  (text, line 1977)
 
 > Note for you (not shown in game): part of: cop provoked
 
-- "[Civil Protection] The Civil Protection unit shoves you back. Move along."  (chat message, line 2531)
-- "[Civil Protection] A crack across the ribs with the stick. Last warning."  (chat message, line 2532)
-- "[Civil Protection] You were warned. Obstructing Civil Protection."  (chat message, line 2536)
-- "Obstructing Civil Protection"  (text, line 2537)
+- "[Civil Protection] The Civil Protection unit shoves you back. Move along."  (chat message, line 2560)
+- "[Civil Protection] A crack across the ribs with the stick. Last warning."  (chat message, line 2561)
+- "[Civil Protection] You were warned. Obstructing Civil Protection."  (chat message, line 2565)
+- "Obstructing Civil Protection"  (text, line 2566)
 
 > Note for you (not shown in game): A city scanner that has a fugitive in sight (wanted, or a hunted rebel who isn't passing as a citizen) tells the units where they are: a flash, a report to every unit on duty, and the nearby units come after them.
 
-- "a wanted citizen"  (text, line 2695)
+- "a wanted citizen"  (text, line 2724)
 
 > Note for you (not shown in game): part of: scanner tip off
 
-- "A scanner's flash. You've been photographed, and Civil Protection has the picture."  (chat message, line 2700)
-- "[CP net] Scanner report: %s%s."  (message, line 2704)
+- "A scanner's flash. You've been photographed, and Civil Protection has the picture."  (chat message, line 2729)
+- "[CP net] Scanner report: %s%s."  (message, line 2733)
 
 > Note for you (not shown in game): part of: start
 
-- "This map has no AI nodes or navmesh and nothing placed yet. Lay some path nodes or points with the Miscount Editor, then start again."  (chat message, line 2945)
-- "Started. Map nav: %d spots (%s). Your layout: %d points, %d path nodes."  (message, line 2952)
+- "This map has no AI nodes or navmesh and nothing placed yet. Lay some path nodes or points with the Miscount Editor, then start again."  (chat message, line 2974)
+- "Started. Map nav: %d spots (%s). Your layout: %d points, %d path nodes."  (message, line 2981)
 
 > Note for you (not shown in game): part of: stop
 
-- "Stopped and removed all Miscount NPCs."  (chat message, line 2969)
+- "Stopped and removed all Miscount NPCs."  (chat message, line 2998)
 
 > Note for you (not shown in game): part of: spawn test walker
 
-- "your path network (%d hops)"  (message, line 2998)
-- "the map's own navigation"  (text, line 2998)
-- "Test walker heading out using {how}."  (chat message, line 2999)
+- "your path network (%d hops)"  (message, line 3027)
+- "the map's own navigation"  (text, line 3027)
+- "Test walker heading out using {how}."  (chat message, line 3028)
 
 > Note for you (not shown in game): part of: test arrived
 
-- "Test walker arrived in %.1f seconds. This route works."  (message, line 3004)
+- "Test walker arrived in %.1f seconds. This route works."  (message, line 3033)
 
 > Note for you (not shown in game): part of: test stuck
 
-- "Test walker stuck at %s on hop %d/%d"  (message, line 3011)
-- "Test walker got stuck after %.1f seconds, on hop %d of %d (marked red)."  (message, line 3012)
-- "Add a path node here and link it toward the destination, or check for a door it can't open."  (text, line 3015)
+- "Test walker stuck at %s on hop %d/%d"  (message, line 3040)
+- "Test walker got stuck after %.1f seconds, on hop %d of %d (marked red)."  (message, line 3041)
+- "Add a path node here and link it toward the destination, or check for a door it can't open."  (text, line 3044)
 
 > Note for you (not shown in game): guarding a supply drop (sv_livingcity_convoy.lua): he answers, without leaving his post
 
-- "[Civil Protection] "Supply point secure. Hold the perimeter until the load moves on.""  (chat message, line 3246)
+- "Overwatch soldier"  (text, line 3275)
+- "Civil Protection"  (text, line 3275)
+- "Supply point secure. Hold the perimeter until the load moves on."  (text, line 3275)
 
 > Note for you (not shown in game): pressing E on something
 
-- "[Civil Protection] "{Pick}""  (chat message, line 3250)
+- "Overwatch soldier"  (text, line 3279)
+- "Civil Protection"  (text, line 3279)
+- "Restricted supply point. Move along."  (text, line 3279)
+- "Step away from the supplies, citizen."  (text, line 3280)
+- "Nothing here for you. Keep moving."  (text, line 3280)
 
 > Note for you (not shown in game): a Civil Protection player stops a citizen: they freeze and apologise
 
-- "[Civil Protection] Stopped. With the Arrest Baton out: R to search them, right click to detain."  (chat message, line 3268)
+- "[Civil Protection] Stopped. With the Arrest Baton out: R to search them, right click to detain."  (chat message, line 3297)
 
 > Note for you (not shown in game): a crime, and every cop comes for you (a scanner is city property, not a person) (one report per few seconds for a scanner: every bullet of a burst isn't a new offence)
 
-- "Damaging city property"  (text, line 3326)
-- "Assaulting Civil Protection"  (text, line 3329)
-- "Assaulting a citizen"  (text, line 3329)
+- "Damaging city property"  (text, line 3355)
+- "Assaulting Civil Protection"  (text, line 3358)
+- "Assaulting a citizen"  (text, line 3358)
 
 > Note for you (not shown in game): Console commands
 
-- "Civil Protection has stood down."  (chat message, line 3365)
+- "Civil Protection has stood down."  (chat message, line 3394)
 
 > Note for you (not shown in game): the console command lc_addpoint
 
-- "Kinds: idle, sit, sitchair, lean, queue, patrol, checkpoint, spawn, cell, release"  (chat message, line 3372)
-- "Added %s point (%d total on this map)."  (message, line 3375)
+- "Kinds: idle, sit, sitchair, lean, queue, patrol, checkpoint, spawn, cell, release"  (chat message, line 3401)
+- "Added %s point (%d total on this map)."  (message, line 3404)
 
 > Note for you (not shown in game): the console command lc_removepoint
 
-- "Removed nearest {kind} point."  (text, line 3381)
-- "No point within 150 Civil Protection units."  (chat message, line 3381)
+- "Removed nearest {kind} point."  (text, line 3410)
+- "No point within 150 Civil Protection units."  (chat message, line 3410)
 
 > Note for you (not shown in game): the console command lc_status
 
-- "citizens %d/%d, cops %d/%d, soldiers %d/%d, scanners %d/%d, zombies %d/%d, rebels %d/%d"  (message, line 3392)
-- "map nav %d (%s) \| points %d \| path nodes %d, links %d, unlinked %d \| zones %d \| lines %d \| patrol beats %d"  (message, line 3396)
+- "citizens %d/%d, cops %d/%d, soldiers %d/%d, scanners %d/%d, zombies %d/%d, rebels %d/%d"  (message, line 3421)
+- "map nav %d (%s) \| points %d \| path nodes %d, links %d, unlinked %d \| zones %d \| lines %d \| patrol beats %d"  (message, line 3425)
 
 ## the actions menu (server side) (sv_livingcity_actions.lua)
 
@@ -8555,29 +8561,31 @@ Made from version f92b086. Admin-only console messages and log lines are left ou
 - "[Civil Protection] Caught with your hands in the crate."  (chat message, line 462)
 - "Looting Union supplies"  (text, line 463)
 
-> Note for you (not shown in game): part of: guard step
+> Note for you (not shown in game): (spoken: a subtitle, never chat. The owner, 30 November)
 
-- "[Overwatch soldier] "Restricted supply point. Step away from the crates.""  (chat message, line 473)
-- "[Overwatch soldier] "Final warning. Step away from the crates.""  (chat message, line 474)
-- "[Overwatch soldier] "Noncompliance at the supply point." You're wanted."  (chat message, line 476)
-- "Loitering at a Union supply drop"  (text, line 477)
+- "Overwatch soldier"  (text, line 474)
+- "Restricted supply point. Step away from the crates."  (text, line 474)
+- "Final warning. Step away from the crates."  (text, line 475)
+- "Overwatch soldier"  (text, line 477)
+- "Noncompliance at the supply point."  (text, line 477)
+- "Loitering at a Union supply drop"  (text, line 478)
 
 > Note for you (not shown in game): Set one down from your pockets.
 
-- "Civil Protection units don't jam their own radios."  (text, line 537)
-- "You don't have a jammer."  (text, line 538)
+- "Civil Protection units don't jam their own radios."  (text, line 538)
+- "You don't have a jammer."  (text, line 539)
 
 > Note for you (not shown in game): part of: place jammer
 
-- "[Jammer] It hisses into life. %d seconds of static for every Civil Protection unit radio within reach."  (message, line 550)
-- "Operating a jamming device"  (text, line 552)
-- "[Civil Protection] A Civil Protection unit saw you set it down."  (chat message, line 553)
+- "[Jammer] It hisses into life. %d seconds of static for every Civil Protection unit radio within reach."  (message, line 551)
+- "Operating a jamming device"  (text, line 553)
+- "[Civil Protection] A Civil Protection unit saw you set it down."  (chat message, line 554)
 
 > Note for you (not shown in game): A unit smashes it (E), or it runs out.
 
-- "It hisses. Better not to touch it."  (text, line 562)
-- "jammer destroyed"  (text, line 565)
-- "[CP net] Jammer destroyed. Radio's clear."  (chat message, line 566)
+- "It hisses. Better not to touch it."  (text, line 563)
+- "jammer destroyed"  (text, line 566)
+- "[CP net] Jammer destroyed. Radio's clear."  (chat message, line 567)
 
 ## Civil Protection's toolset (sv_livingcity_cp.lua)
 
@@ -8755,71 +8763,70 @@ Made from version f92b086. Admin-only console messages and log lines are left ou
 
 - "PA: overwatch says %s (%s)"  (message, line 861)
 
-> Note for you (not shown in game): part of: announce socio
+> Note for you (not shown in game): (a recording's words: a subtitle, never chat. The owner, 30 November)
 
-- "[Overwatch] "{subtitle}""  (chat message, line 870)
-- "[Overwatch] Sociostability: %s.%s"  (message, line 873)
+- "[Overwatch] Sociostability: %s.%s"  (message, line 874)
 
 > Note for you (not shown in game): part of: set socio
 
-- "Only the Administrator sets sociostability."  (text, line 918)
-- "Sociostability is back to what the city makes it."  (text, line 923)
-- "Pick green, yellow, red, or auto (the city decides)."  (text, line 925)
+- "Only the Administrator sets sociostability."  (text, line 919)
+- "Sociostability is back to what the city makes it."  (text, line 924)
+- "Pick green, yellow, red, or auto (the city decides)."  (text, line 926)
 
 > Note for you (not shown in game): (announced to the whole city each time: not more than once every half minute)
 
-- "You only just set it. Wait %d seconds."  (message, line 928)
-- "Sociostability set to %s for %d minutes."  (message, line 934)
+- "You only just set it. Wait %d seconds."  (message, line 929)
+- "Sociostability set to %s for %d minutes."  (message, line 935)
 
 > Note for you (not shown in game): Requests
 
-- "Requests are off on this server."  (text, line 948)
-- "You're a Civil Protection unit. Use the radio, or !backup."  (text, line 950)
-- "You need a Civil Protection call box (the Union Commissary sells them)."  (text, line 951)
-- "Say what's wrong: /request <what's wrong>"  (text, line 952)
+- "Requests are off on this server."  (text, line 949)
+- "You're a Civil Protection unit. Use the radio, or !backup."  (text, line 951)
+- "You need a Civil Protection call box (the Union Commissary sells them)."  (text, line 952)
+- "Say what's wrong: /request <what's wrong>"  (text, line 953)
 
 > Note for you (not shown in game): part of: cprequest
 
-- "The call box crackles. Nothing gets through: something nearby is jamming it."  (text, line 953)
-- "The device is still recharging (%ds)."  (message, line 956)
-- "[Request] Sent. Civil Protection has your location."  (chat message, line 988)
-- "[Request] Sent. A Civil Protection unit is on the way."  (text, line 989)
-- "[Request] Sent. Nobody answers."  (text, line 989)
-- "request from %s: %s"  (message, line 990)
+- "The call box crackles. Nothing gets through: something nearby is jamming it."  (text, line 954)
+- "The device is still recharging (%ds)."  (message, line 957)
+- "[Request] Sent. Civil Protection has your location."  (chat message, line 989)
+- "[Request] Sent. A Civil Protection unit is on the way."  (text, line 990)
+- "[Request] Sent. Nobody answers."  (text, line 990)
+- "request from %s: %s"  (message, line 991)
 
 > Note for you (not shown in game): Play a line and say it. word: the line's short word, its number, or its words.
 
-- "Only Civil Protection units have the mask's voice."  (text, line 1026)
-- "No such line. !vo opens the list."  (text, line 1029)
+- "Only Civil Protection units have the mask's voice."  (text, line 1027)
+- "No such line. !vo opens the list."  (text, line 1030)
 
 > Note for you (not shown in game): part of: vo
 
-- "Only Civil Protection units have the mask's voice."  (chat message, line 1082)
+- "Only Civil Protection units have the mask's voice."  (chat message, line 1083)
 
 > Note for you (not shown in game): part of: socio
 
-- "[Overwatch] Sociostability: %s%s"  (message, line 1094)
-- "(set by %s, %d min left)"  (message, line 1095)
+- "[Overwatch] Sociostability: %s%s"  (message, line 1095)
+- "(set by %s, %d min left)"  (message, line 1096)
 
 > Note for you (not shown in game): every 10 minutes, as before the dispenser was slowed (the owner, 7 November: only citizens feel the scarcity)
 
-- "a ration voucher"  (text, line 1160)
+- "a ration voucher"  (text, line 1161)
 
 > Note for you (not shown in game): (the coupons are paid quietly: the owner, 12 November, "please get rid of this '... credits in ration coupons' ... it's just more pointless noise". Only a voucher is worth a line.)
 
-- "[Civil Protection] Ration voucher issued. Take it to a Civil Protection Commissary or a ration dispenser for your ration packet."  (chat message, line 1166)
-- "Ration voucher"  (on-screen notice, line 1169)
-- "Your duty allocation comes as a ration voucher, not a packet: take it to a Civil Protection Commissary or a ration dispenser (E) for your ration."  (on-screen notice, line 1169)
+- "[Civil Protection] Ration voucher issued. Take it to a Civil Protection Commissary or a ration dispenser for your ration packet."  (chat message, line 1167)
+- "Ration voucher"  (on-screen notice, line 1170)
+- "Your duty allocation comes as a ration voucher, not a packet: take it to a Civil Protection Commissary or a ration dispenser (E) for your ration."  (on-screen notice, line 1170)
 
 > Note for you (not shown in game): F2 > Cuff them, on a citizen or rebel in front of a unit (the owner, 12 November: "I stopped someone and pressed F2 and I don't see a cuff option"). The same as the Arrest Baton's right click (sv_livingcity_arrest.lua): they may struggle, then they're walked to the cells. Greyed on F2 with why when the unit has no cuffs left.
 
-- "[CP net] Only Civil Protection units cuff people."  (text, line 1197)
-- "[CP net] Look at them, up close."  (text, line 1198)
-- "[CP net] Get closer."  (text, line 1199)
+- "[CP net] Only Civil Protection units cuff people."  (text, line 1198)
+- "[CP net] Look at them, up close."  (text, line 1199)
+- "[CP net] Get closer."  (text, line 1200)
 
 > Note for you (not shown in game): part of: cuffnpc
 
-- "[Miscount] {msg}"  (chat message, line 1203)
+- "[Miscount] {msg}"  (chat message, line 1204)
 
 ## a Civil Protection shift, with a quota and a review (sv_livingcity_cpduty.lua)
 
@@ -11279,82 +11286,82 @@ Made from version f92b086. Admin-only console messages and log lines are left ou
 
 - "PA: overwatch says %s (%s)"  (message, line 236)
 
-> Note for you (not shown in game): and in chat, what it said and what it means
+> Note for you (not shown in game): what it said and what it means. Words a voice spoke are a subtitle, never chat (the owner, 30 November: "voice line subtitles should NOT show in chat"); with no voice heard (lc_announce_stock 0 and no recording of the server's own) they stay in chat, as before.
 
-- "[{title}] "{says}""  (chat message, line 250)
+- "[{title}] "{says}""  (chat message, line 254)
 
 > Note for you (not shown in game): part of: end event
 
-- "[City] {was}"  (chat message, line 289)
+- "[City] {was}"  (chat message, line 293)
 
 > Note for you (not shown in game): A ration handout keeps to the day (the owner, 14 November: "Ration distribution needs to take place before bed time, never in the middle of the night"), and there is none while the stores are empty ("rations are empty, how are they being distributed?"). auto: the city's own timer, the NPC Administrator or the director asking, who keep to the hours (07:00 to 18:00, so it is over well before the good night at 21:00); a handout a player orders by hand may be at any hour, but not from empty stores either. True, or false and why not.
 
-- "the stores are empty"  (text, line 302)
-- "rations are handed out by day"  (text, line 305)
+- "the stores are empty"  (text, line 306)
+- "rations are handed out by day"  (text, line 309)
 
 > Note for you (not shown in game): pull idle citizens toward the lines right away
 
-- "curfew or lockdown: gone home"  (text, line 344)
+- "curfew or lockdown: gone home"  (text, line 348)
 
 > Note for you (not shown in game): part of: start event
 
-- "Event started: %s (%s min)"  (message, line 349)
+- "Event started: %s (%s min)"  (message, line 353)
 
 > Note for you (not shown in game): part of: block name
 
-- "Habitation Block %02d"  (text, line 394)
+- "Habitation Block %02d"  (text, line 398)
 
 > Note for you (not shown in game): the one this is all about: no warnings, he knows you
 
-- "[Civil Protection] "That's the one!" The Civil Protection unit knows you: this curfew is about you. You are wanted."  (chat message, line 461)
-- "Wanted in connection with the unrest"  (text, line 462)
+- "[Civil Protection] "That's the one!" The Civil Protection unit knows you: this curfew is about you. You are wanted."  (chat message, line 465)
+- "Wanted in connection with the unrest"  (text, line 466)
 
 > Note for you (not shown in game): and he comes over: walking at the first warning, running after that
 
-- "Civil Intake (you have no room yet)"  (text, line 475)
-- "your residence"  (text, line 475)
-- "[Civil Protection] Curfew is in effect. Return to %s. (Warning %d of %d)"  (message, line 479)
+- "Civil Intake (you have no room yet)"  (text, line 479)
+- "your residence"  (text, line 479)
+- "[Civil Protection] Curfew is in effect. Return to %s. (Warning %d of %d)"  (message, line 483)
 
 > Note for you (not shown in game): part of: enforce curfew
 
-- "[Civil Protection] Curfew violation. You are now wanted."  (chat message, line 483)
-- "Curfew violation"  (text, line 484)
+- "[Civil Protection] Curfew violation. You are now wanted."  (chat message, line 487)
+- "Curfew violation"  (text, line 488)
 
 > Note for you (not shown in game): part of: end can
 
-- "Did as Civil Protection said"  (text, line 554)
+- "Did as Civil Protection said"  (text, line 558)
 
 > Note for you (not shown in game): "now put it in the trash": a marker to the nearest bin, in case it isn't in plain sight
 
-- "The bin"  (text, line 612)
+- "The bin"  (text, line 616)
 
 > Note for you (not shown in game): part of: can think
 
-- "Refusing a lawful order"  (text, line 675)
+- "Refusing a lawful order"  (text, line 679)
 
 > Note for you (not shown in game): Commands
 
-- "[Miscount] Start the city first."  (chat message, line 755)
-- "[Miscount] Events: rations, sweep, curfew, lockdown, raid, supply, jog, drill, parade (those three need their points placed). Usage: lc_event curfew 5"  (chat message, line 757)
-- "[Miscount] Event started: {name}"  (chat message, line 759)
+- "[Miscount] Start the city first."  (chat message, line 759)
+- "[Miscount] Events: rations, sweep, curfew, lockdown, raid, supply, jog, drill, parade (those three need their points placed). Usage: lc_event curfew 5"  (chat message, line 761)
+- "[Miscount] Event started: {name}"  (chat message, line 763)
 
 > Note for you (not shown in game): a unit sets off after someone causing a disturbance
 
-- "Civil Protection is chasing someone {or}. Stay out of the way."  (chat message, line 791)
+- "Civil Protection is chasing someone {or}. Stay out of the way."  (chat message, line 795)
 
 > Note for you (not shown in game): wanted: for running, evasion; for killing or attacking, capital malcompliance
 
-- "citizen {GetNW2String}"  (text, line 798)
-- "is wanted: {or}."  (chat message, line 800)
-- "is wanted: {or}."  (chat message, line 802)
+- "citizen {GetNW2String}"  (text, line 802)
+- "is wanted: {or}."  (chat message, line 804)
+- "is wanted: {or}."  (chat message, line 806)
 
 > Note for you (not shown in game): a long sentence: citizenship revoked
 
-- "has been sentenced."  (chat message, line 808)
+- "has been sentenced."  (chat message, line 812)
 
 > Note for you (not shown in game): someone reports a crime: failing to report is conspiracy (said when people do report)
 
-- "A citizen has reported something to Civil Protection."  (chat message, line 813)
+- "A citizen has reported something to Civil Protection."  (chat message, line 817)
 
 ## burning the confiscated contraband (the owner, 7 November) (sv_livingcity_evidence.lua)
 
@@ -21833,49 +21840,49 @@ Made from version f92b086. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): What a snitch can see: a gun out in the open.
 
-- "carrying a gun"  (text, line 175)
+- "carrying a gun"  (text, line 196)
 
 > Note for you (not shown in game): part of: item use
 
-- "using {or}"  (text, line 191)
+- "using {or}"  (text, line 212)
 
 > Note for you (not shown in game): part of: burn
 
-- "Nobody burns anyone here."  (text, line 216)
-- "Only the Resistance burns informants."  (text, line 217)
-- "The cell doesn't take that from a Sympathizer. Rise to Member first."  (text, line 218)
-- "Look at the one you suspect, close up."  (text, line 219)
-- "Only a citizen can be burned as an informant."  (text, line 221)
-- "Get closer to them."  (text, line 222)
-- "They're burned already."  (text, line 223)
-- "You burned someone not long ago. (%s)"  (message, line 224)
-- "is burned: an informant. Don't deal with them."  (text, line 231)
-- "[Miscount] The Resistance has burned you as an informant. Their people will know you."  (chat message, line 232)
-- "burned an informant"  (text, line 234)
-- "[Resistance] You were right about them."  (chat message, line 235)
-- "burned an innocent citizen"  (text, line 237)
-- "[Miscount] Word spreads: the Resistance burned an innocent citizen as an informant."  (chat message, line 242)
-- "[Resistance] Word comes back: they were never an informant. The city won't forget it."  (chat message, line 245)
+- "Nobody burns anyone here."  (text, line 237)
+- "Only the Resistance burns informants."  (text, line 238)
+- "The cell doesn't take that from a Sympathizer. Rise to Member first."  (text, line 239)
+- "Look at the one you suspect, close up."  (text, line 240)
+- "Only a citizen can be burned as an informant."  (text, line 242)
+- "Get closer to them."  (text, line 243)
+- "They're burned already."  (text, line 244)
+- "You burned someone not long ago. (%s)"  (message, line 245)
+- "is burned: an informant. Don't deal with them."  (text, line 252)
+- "[Miscount] The Resistance has burned you as an informant. Their people will know you."  (chat message, line 253)
+- "burned an informant"  (text, line 255)
+- "[Resistance] You were right about them."  (chat message, line 256)
+- "burned an innocent citizen"  (text, line 258)
+- "[Miscount] Word spreads: the Resistance burned an innocent citizen as an informant."  (chat message, line 263)
+- "[Resistance] Word comes back: they were never an informant. The city won't forget it."  (chat message, line 266)
 
 > Note for you (not shown in game): part of: scar
 
-- "Only the Resistance marks their rats."  (text, line 252)
-- "Only someone burned as an informant."  (text, line 253)
-- "Get right up to them."  (text, line 254)
-- "They'd fight you off. Only when they're cuffed, down, or have their hands up."  (text, line 256)
-- "They carry the mark already."  (text, line 257)
-- "[Miscount] Someone grabs your face. A blade."  (chat message, line 259)
-- "Marking them..."  (progress bar, line 260)
-- "You let them go."  (text, line 260)
+- "Only the Resistance marks their rats."  (text, line 273)
+- "Only someone burned as an informant."  (text, line 274)
+- "Get right up to them."  (text, line 275)
+- "They'd fight you off. Only when they're cuffed, down, or have their hands up."  (text, line 277)
+- "They carry the mark already."  (text, line 278)
+- "[Miscount] Someone grabs your face. A blade."  (chat message, line 280)
+- "Marking them..."  (progress bar, line 281)
+- "You let them go."  (text, line 281)
 
 > Note for you (not shown in game): part of: done
 
-- "[Miscount] They've carved a crude rat into your cheek. Everyone who sees you will see it, and the Resistance will never take you in."  (chat message, line 276)
-- "[Resistance] Marked. Anyone who looks at them will know."  (chat message, line 277)
+- "[Miscount] They've carved a crude rat into your cheek. Everyone who sees you will see it, and the Resistance will never take you in."  (chat message, line 297)
+- "[Resistance] Marked. Anyone who looks at them will know."  (chat message, line 298)
 
 > Note for you (not shown in game): part of: beat tick
 
-- "[Miscount] A rebel slams you against the wall. "Rat. Get out of here.""  (chat message, line 293)
+- "[Miscount] A rebel slams you against the wall. "Rat. Get out of here.""  (chat message, line 314)
 
 ## utility boxes at the loudspeakers, and the Resistance's hackers on the PA (sv_livingcity_speakerhack.lua)
 

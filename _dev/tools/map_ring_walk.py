@@ -117,18 +117,28 @@ def main():
     print("  finished: " + map_budget.line(map_budget.count(os.path.join(HERE, args.out))))
     print("checking the finished file:")
     # (the walk starts at the spawn and also at three places in the bunker forest: inside the bunker before its door's
-    #  button, in the silo's secret room and in the leader's way out. The forest's ground is displaced, which the walk
-    #  cannot read; the bunker's door opens only from the inside and the other two lie behind secret doors. The forest's
-    #  own build walks its inside; what this walk proves there is the way from the canal down the tunnel to its gate)
+    #  button, in the silo's secret room and in the leader's way out. The bunker's door opens only from the inside and
+    #  the other two lie behind secret doors. Until 5 December the walk could not read the forest's displaced ground
+    #  and these starts stood in for it; it reads it now (map_walk.py, disp_ground), so from the spawn alone it also
+    #  proves the way from the canal down the tunnel, over the forest's floor, to the bunker's door)
     run([py, "map_walk.py", args.out, "--also", "14768", "4260", "410", "--also", "12688", "7024", "-142", "--also", "11748", "4770", "410"], show=("problems", "  "))
     run([py, "map_stairs.py", args.out], show=("flights", "  "))
     # (and every entity's point, as vbsp's leak test sees it once Hammer has saved the file: the owner's compile of 27
     #  November leaked at a test trigger whose middle was in the void over the buried inlet's roof)
     run([py, "map_leak_points.py", args.out], show=("OUTSIDE", "entities in air"))
     fin = map_budget.count(os.path.join(HERE, args.out))
-    for key in ("faces", "verts"):
-        if map_budget.over(fin, key):
-            print("  OVER vbsp's limit on %s: it will not compile" % key)
+    if map_budget.over(fin, "faces"):
+        print("  OVER vbsp's limit on faces: it will not compile")
+    # (the vertices are a range since 4 December: what the file holds, and what a compile may make of it. City 18 compiled
+    #  to 1.54 times its count; this map's own first compile came to its count)
+    most = map_budget.LIMITS["verts"]
+    if fin["verts_counted"] > most:
+        print("  OVER vbsp's limit on verts: it will not compile")
+    elif map_budget.over(fin, "verts"):
+        print("  vertices: %s counted, but a compile's vertex lump may come to about %s (an estimate): past %s stock vbsp stops, and "
+              "vbsp++ drops the ones no face uses (those used: up to about %s, which %s)" % (
+                  format(fin["verts_counted"], ","), format(fin["verts"], ","), format(most, ","), format(fin["verts_used"], ","),
+                  "is over too: cut geometry" if fin["verts_used"] > most else "fits"))
     print("written: %s (compile it alone: a spawn on the first canal's quay, the owner's sun)" % args.out)
 
 

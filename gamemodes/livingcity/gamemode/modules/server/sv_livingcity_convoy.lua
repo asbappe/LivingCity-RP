@@ -470,10 +470,11 @@ local function GuardStep(s, now)
                     if LC.Face then LC.Face(seenBy, p:GetPos()) end
                     if w.n <= 2 then
                         seenBy:EmitSound(GUARD_WARN[w.n], 80)
-                        p:ChatPrint(w.n == 1 and "[Overwatch soldier] \"Restricted supply point. Step away from the crates.\""
-                            or "[Overwatch soldier] \"Final warning. Step away from the crates.\"")
+                        -- (spoken: a subtitle, never chat. The owner, 30 November)
+                        LC.Subtitle(p, "Overwatch soldier", w.n == 1 and "Restricted supply point. Step away from the crates."
+                            or "Final warning. Step away from the crates.")
                     else
-                        p:ChatPrint("[Overwatch soldier] \"Noncompliance at the supply point.\" You're wanted.")
+                        LC.Subtitle(p, "Overwatch soldier", "Noncompliance at the supply point.")
                         LC.ReportCrime(p, "Loitering at a Union supply drop", 120)
                         if LC.MakeCopsHostile then LC.MakeCopsHostile(p, cpos, 1200) end
                         p.lcSupplyWarn = nil

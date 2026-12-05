@@ -1891,31 +1891,60 @@ end
 -- Citizens
 ------------------------------------------------------------------------
 
+-- Talk paced by the line (4 December, docs/dev/npc-ai-lessons.md): the answer waits for the question to
+-- end, the two stay where they are until the answer is out, and nobody is asked a second thing meanwhile.
+-- A line whose length isn't known keeps the old wait of 2.5 to 4 seconds. lc_talk_paced 0: as it was.
+local cvTalkPaced = CreateConVar("lc_talk_paced", "1", FLAGS, "Two citizens chatting: the answer waits for the question to end and both stay until it is said (0: a fixed 2.5 to 4 seconds, as before)")
+local function SaidSecs(npc, st, path, now)
+    if LC.OwnVoice and LC.OwnVoice(npc, st, path) then return math.max(0, npc:GetNW2Float("lc_talk_until", 0) - now) end
+    return LC.AnnounceKnownSecs and LC.AnnounceKnownSecs(path) or 0
+end
+local function StayTalking(st, till)
+    st.talkUntil = till
+    st.nextChat = math.max(st.nextChat or 0, till)
+    if st.state == "idle" then st.untilT = math.max(st.untilT or 0, till) end
+end
+
 local function TryChat(npc, st, now)
     st.nextChat = now + math.Rand(25, 60)
-    -- a quiet crowd where the Combine is watching: they look (at you, a unit, the screen), they don't chat
-    -- (Valve's station maps; the owner, 21 November: sv_livingcity_idlelife.lua)
     if LC.CrowdQuiet and LC.CrowdQuiet(npc, st, now) then return end
+    local paced = cvTalkPaced:GetBool()
+    if paced and (st.talkUntil or 0) > now then return end
     for other, ost in pairs(LC.NPCs) do
         if other ~= npc and IsValid(other) and ost.role == "citizen" and (ost.state == "idle" or ost.state == "inline")
+            and not (paced and (ost.talkUntil or 0) > now)
             and other:GetPos():DistToSqr(npc:GetPos()) < 160 * 160 then
             if st.state ~= "inline" then Face(npc, other:GetPos()) end
             if ost.state ~= "inline" then Face(other, npc:GetPos()) end
-            CitSay(npc, st, Vo(st.gender, string.format("question%02d", math.random(1, 20))), 70)
-            -- (a named citizen with the recorded voice says a real line instead: sv_livingcity_voicecues.lua)
+            local asked = Vo(st.gender, string.format("question%02d", math.random(1, 20)))
+            CitSay(npc, st, asked, 70)
             local said = LC.Cue and select(2, LC.Cue(npc, st, function(n, s) return LC.CueTopic(n, s, true) end))
             ost.nextChat = now + 30
-            timer.Simple(math.Rand(2.5, 4), function()
+            local wait = math.Rand(2.5, 4)
+            if paced then
+                local secs = SaidSecs(npc, st, asked, now)
+                if secs > 0 then wait = secs + 0.3 end
+                StayTalking(st, now + wait + 2.5)
+                StayTalking(ost, now + wait + 2.5)
+            end
+            timer.Simple(wait, function()
                 if IsValid(other) then
-                    CitSay(other, ost, Vo(ost.gender or "male", string.format("answer%02d", math.random(1, 20))), 70)
+                    local answer = Vo(ost.gender or "male", string.format("answer%02d", math.random(1, 20)))
+                    CitSay(other, ost, answer, 70)
                     if LC.Cue then LC.Cue(other, ost, function(n, s) return LC.CueAnswer(n, s, said) end) end
+                    if paced then
+                        local t = CurTime()
+                        local secs = SaidSecs(other, ost, answer, t)
+                        local done = t + (secs > 0 and secs or 2) + 0.5
+                        StayTalking(ost, done)
+                        if IsValid(npc) then StayTalking(st, done) end
+                    end
                 end
             end)
             return
         end
     end
 end
-
 LC.TryChat = TryChat
 
 local SITTABLE = { sit = true, sitchair = true, lean = true }
@@ -3243,12 +3272,12 @@ hook.Add("PlayerUse", "LivingCityUse", function(ply, ent)
         local soldier = st.role == "soldier"
         if LC.PlayerIsCP(ply) or (LC.DisguisedAsCP and LC.DisguisedAsCP(ply)) then
             ent:EmitSound(soldier and "npc/combine_soldier/vo/affirmative.wav" or "npc/metropolice/vo/affirmative.wav", 75)
-            ply:ChatPrint("[Civil Protection] \"Supply point secure. Hold the perimeter until the load moves on.\"")
+            LC.Subtitle(ply, soldier and "Overwatch soldier" or "Civil Protection", "Supply point secure. Hold the perimeter until the load moves on.")
         else
             ent:EmitSound(soldier and Pick({ "npc/combine_soldier/vo/contained.wav", "npc/combine_soldier/vo/affirmative2.wav" })
                 or Pick({ "npc/metropolice/vo/movealong.wav", "npc/metropolice/vo/movealong3.wav", "npc/metropolice/vo/keepmoving.wav" }), 75)
-            ply:ChatPrint("[Civil Protection] \"" .. Pick({ "Restricted supply point. Move along.", "Step away from the supplies, citizen.",
-                "Nothing here for you. Keep moving." }) .. "\"")
+            LC.Subtitle(ply, soldier and "Overwatch soldier" or "Civil Protection", Pick({ "Restricted supply point. Move along.",
+                "Step away from the supplies, citizen.", "Nothing here for you. Keep moving." }))
         end
         return
     end

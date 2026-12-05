@@ -867,7 +867,8 @@ local function AnnounceSocio(level, by, force)
         net.WriteFloat(LC.AnnounceKnownSecs and LC.AnnounceKnownSecs(said) or 0)
         net.Broadcast()
     end
-    if subtitle then for _, p in ipairs(player.GetAll()) do p:ChatPrint("[Overwatch] \"" .. subtitle .. "\"") end end
+    -- (a recording's words: a subtitle, never chat. The owner, 30 November)
+    if subtitle and LC.Subtitle then LC.Subtitle(player.GetAll(), "Overwatch", subtitle, custom and LC.AnnounceKnownSecs and LC.AnnounceKnownSecs(custom) or nil) end
     for _, p in ipairs(player.GetAll()) do
         local unit = LC.PlayerIsCP(p)
         p:ChatPrint(string.format("[Overwatch] Sociostability: %s.%s", info.name, by and (" (" .. by .. ")") or ""))

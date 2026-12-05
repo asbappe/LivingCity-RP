@@ -25,7 +25,12 @@ return function(T)
     -- Jobs that do not finish in the robot's city for a reason that is written down and waits on the owner
     -- (TODO.md, "What the robot players found"). They are shown as KNOWN, and do not fail the run. Take one
     -- out of here when it is settled.
+    -- (the prison guard's four: a guard is an Overwatch rank, so his board is the Overwatch's ("ota"), and these are
+    -- posted for Civil Protection ("cp") only. Made a guard and handed the job, the robot is told it is no longer
+    -- available: on a server it never reaches a guard's board at all)
+    local GUARD = "a Combine Prison Guard's board is the Overwatch's, and this job is posted for Civil Protection only: it never reaches a guard"
     local KNOWN = {
+        pg_inspect = GUARD, pg_question = GUARD, pg_break = GUARD, pg_riot = GUARD,
     }
     local function say(fmt, ...) R.lines[#R.lines + 1] = string.format(fmt, ...) end
     local USE = IN_USE or 32
@@ -109,6 +114,38 @@ return function(T)
         end
     end
 
+    -- A weapon of the gamemode's own in the robot's hands: its file loaded as the game loads it, so its keys can be
+    -- pressed (PrimaryAttack, Reload). One per robot.
+    local function weapon(p, class)
+        p.lcRobotWeps = p.lcRobotWeps or {}
+        if p.lcRobotWeps[class] then return p.lcRobotWeps[class] end
+        local was = SWEP
+        SWEP = {}
+        assert(loadstring(_WEAPONSRC["weapons/" .. class .. ".lua"], class))()
+        local t = SWEP
+        SWEP = was
+        local w = setmetatable({ GetOwner = function() return p end, SetNextPrimaryFire = function() end,
+            SetNextSecondaryFire = function() end, SetHoldType = function() end }, { __index = t })
+        p.lcRobotWeps[class] = w
+        return w
+    end
+    local function blessing(p) return weapon(p, "weapon_lc_blessing") end
+    -- While fn runs, what the robot looks at is what a line from its eyes hits (the fake game's lines hit only
+    -- walls: a weapon's own trace for who is in front of it finds nobody otherwise).
+    local function aimAt(p, e, fn)
+        local realTrace = util.TraceLine
+        util.TraceLine = function(t)
+            if t and t.filter == p and IsValid(e) and t.start:DistToSqr(e:GetPos() + Vector(0, 0, 40)) < 100 * 100 then
+                return { Hit = true, Entity = e, HitPos = e:GetPos(), HitNormal = Vector(0, 0, 1), Fraction = 0.5 }
+            end
+            return realTrace(t)
+        end
+        p.lookingAt = e
+        local okF, err = pcall(fn)
+        util.TraceLine = realTrace
+        if not okF then error(err, 0) end
+    end
+
     -- One thing done towards the step the job is on. -> nil (did or is doing it), or why the robot can't.
     local function act(p, q, st, now, mem)
         local k = st.kind
@@ -128,6 +165,8 @@ return function(T)
             end
         elseif k == "choice" then
             if now < (mem.choiceAt or 0) then return end
+            -- (the loyalty test: put in the cell first, in front of the prisoner, as a player is before he answers)
+            if q.data and q.data.cell and q.data.wait ~= nil and not q.data.setUp then return end
             mem.choiceAt = now + 1
             local pick
             for i, o in ipairs(st.options) do
@@ -328,7 +367,96 @@ return function(T)
             if not IsValid(st.button) then return "the robot can't find the core's button" end
             p.lcCorePressAt = 0
             use(p, st.button)
-        elseif k == "count" and st.poll and st.event ~= "served" then
+        elseif k == "count" and st.event == "supply_looted" then
+            -- the Union's supply drop (sv_livingcity_convoy.lua). It is a raid: the guards and the porters are put down
+            -- first (seen prying, the load is lost and the alarm raised), then E on the crate and eight seconds
+            -- keeping still for each load
+            local s = LC.Supply
+            local crate = s and s.crate
+            if not IsValid(crate) then mem.waiting = true return end -- (still on its way down; or over, and the job calls itself off)
+            if LC.Busy and LC.Busy(p) then return end -- (prying a load out: keep still)
+            if now < (mem.useAt or 0) then return end
+            mem.useAt = now + 1
+            for _, g in ipairs(s.guards or {}) do
+                if IsValid(g) and g:Health() > 0 then kill(p, g) return end
+            end
+            -- (E on it: the hook first, as in the game, then the crate's own Use (lc_supply.lua), which the fake game does not call)
+            if use(p, crate) ~= false then LC.LootSupply(p, crate) end
+        elseif k == "count" and (st.event == "healed" or st.event == "preached") then
+            -- The Blessing (weapon_lc_blessing.lua), its own code with the robot holding it: left click on someone
+            -- wounded within arm's reach, reload to preach
+            if now < (mem.useAt or 0) then return end
+            mem.useAt = now + 4.5 -- (it heals once in four seconds)
+            if not p:HasWeapon("weapon_lc_blessing") and not mem.kitted then
+                mem.kitted = true
+                hook.Run("PlayerLoadout", p) -- (the kit a spawn gives: the fake game's players are made, never spawned)
+            end
+            if not p:HasWeapon("weapon_lc_blessing") then return "the robot has no Blessing to do this with" end
+            local w = blessing(p)
+            if st.event == "preached" then
+                local crowd = people("citizen")
+                if crowd[1] then stand(p, crowd[1]:GetPos(), Vector(80, 0, 0)) end -- (where people can hear)
+                w.nextPreach = 0
+                w:Reload()
+                return
+            end
+            local hurt
+            for _, npc in ipairs(people("citizen")) do
+                if not (st.seen and st.seen[npc]) and npc:Health() < npc:GetMaxHealth() then hurt = npc break end
+            end
+            if not hurt then return "nobody in the robot's city is wounded, so there is nobody to heal" end
+            stand(p, hurt:GetPos(), Vector(40, 0, 0))
+            aimAt(p, hurt, function() w:PrimaryAttack() end)
+        elseif k == "count" and st.event == "screen_retaken" then
+            -- the hijacked city screen (sv_livingcity_resistanceops.lua): in front of it, looking at it, E
+            if now < (mem.useAt or 0) then return end
+            mem.useAt = now + 1.5
+            local screen = LC.LastHijack and LC.LastHijack.screen
+            if not IsValid(screen) then return "no hijacked screen in the robot's city to cut" end
+            stand(p, screen:GetPos(), Vector(-50, 0, 0))
+            p.lookingAt = screen
+            hook.Run("KeyPress", p, USE)
+        elseif k == "count" and st.event == "vort_freed" then
+            -- one of the kin, collared, sweeping the street: up close, looking at it, the unshackle action (F2), then
+            -- ten seconds keeping still while the collar is cut. Never with a unit watching: the robot crouches on a
+            -- side of it no unit is facing (the game's stealth), and tries again while one still looks its way.
+            if LC.Busy and LC.Busy(p) then return end
+            if now < (mem.useAt or 0) then return end
+            mem.useAt = now + 2
+            local v = q.data.target
+            if not IsValid(v) then return "the collared vortigaunt is gone" end
+            p.crouch = true
+            for _, off in ipairs({ Vector(60, 0, 0), Vector(-60, 0, 0), Vector(0, 60, 0), Vector(0, -60, 0) }) do
+                stand(p, v:GetPos(), off)
+                if not LC.SeenBySecurity(p, 900) then break end
+            end
+            p.lookingAt = v
+            local okU, why = LC.StartUnshackle(p)
+            mem.tries = (mem.tries or 0) + 1
+            if okU == false and mem.tries > 30 then return "the collar would not come off: " .. tostring(why) end
+        elseif k == "count" and st.event == "loyalty_prisoner" then
+            mem.waiting = true -- (carry on, and wait to be called to the cells: stories.lua, the loyalty test)
+        elseif k == "count" and (st.event == "loyalty_hit" or st.event == "loyalty_kill") then
+            -- the loyalty test's prisoner, in the cell the robot was put in (leaving it is refusing): punched six times,
+            -- then finished, as the fists would do it (the hit, then the death)
+            if now < (mem.useAt or 0) then return end
+            mem.useAt = now + 1
+            local who = q.data.target
+            if not IsValid(who) then return end
+            p.lookingAt = who
+            if st.event == "loyalty_hit" then
+                hook.Run("EntityTakeDamage", who, _dmg(p, 10))
+            elseif who:IsPlayer() then
+                -- (a real prisoner: the death as the game hears it; he is back on his feet a moment later, as after any death)
+                who.alive = false
+                hook.Run("PlayerDeath", who, p, p)
+                timer.Simple(5, function() if IsValid(who) and not who:Alive() then who.alive = true who:Spawn() end end)
+            else
+                who:SetHealth(0)
+                hook.Run("OnNPCKilled", who, p, p)
+                if who:IsValid() then who:Remove() end
+            end
+        elseif k == "count" and st.poll and st.event ~= "served" and st.event ~= "used_npc" then
             -- a step the job watches for itself (meat in the crate, a wound patched): each needs its own doing
             return "the robot can't do this step yet: count / " .. tostring(st.event)
         elseif k == "count" and st.event == "used_npc" then
@@ -383,6 +511,7 @@ return function(T)
     local function fresh(f, t)
         local special, xp = nil, 900
         if t.id == "res_ministry" then f, special, xp = "resistance", "chaplain", 200 end
+        if t.id == "res_vort_sense" or t.id == "res_vort_kin" then special = "vortigaunt" end -- (a free vortigaunt's own jobs)
         R.n = (R.n or 0) + 1
         return T.newPlayer("Robot" .. R.n, f, special, xp)
     end
@@ -454,9 +583,82 @@ return function(T)
         end
     end
 
+    -- Wounded people for someone with The Blessing to heal: n of the city's citizens, hurt.
+    local function wounded(n)
+        local hurt = {}
+        for _, npc in ipairs(people("citizen")) do
+            if #hurt >= n then break end
+            if npc:GetClass() == "npc_citizen" and npc:Health() >= npc:GetMaxHealth() then
+                hurt[#hurt + 1] = { npc = npc, hp = npc:Health() }
+                npc:SetHealth(math.max(1, math.floor(npc:GetMaxHealth() * 0.4)))
+            end
+        end
+        if #hurt < n then error("only " .. #hurt .. " citizens in the robot's city to be the wounded") end
+        return function()
+            for _, h in ipairs(hurt) do if IsValid(h.npc) and h.npc:Health() > 0 then h.npc:SetHealth(h.hp) end end
+        end
+    end
+
+    -- One of the server's settings at another value while a job is played.
+    local function setting(name, v)
+        local cv = GetConVar(name)
+        if not cv then error("no setting " .. name) end
+        local was = cv.v
+        cv.v = v
+        return function() cv.v = was end
+    end
+
+    -- Overwatch soldiers coming down by dropship (sv_livingcity_resistanceops.lua), at a landing zone of the robot's own.
+    local function drop()
+        if LC.OverwatchDrop then LC.EndOverwatchDrop() end
+        local okD, d = LC.StartOverwatchDrop(Vector(-60000, 60000, 0))
+        if not okD then error("the dropship would not come: " .. tostring(d)) end
+        return function()
+            if LC.OverwatchDrop == d then LC.EndOverwatchDrop() end
+            for _, s in ipairs(d.soldiers) do if IsValid(s) then LC.NPCs[s] = nil s:Remove() end end
+        end
+    end
+
+    -- A Combine Prison Guard's board (sv_livingcity_prisonguard.lua): the robot is one while the job is played.
+    local function prisonGuard(p)
+        local f = LCF and LCF.ById and LCF.ById.cp
+        local rank
+        for i, r in ipairs(f and f.ranks or {}) do if r.name == "Combine Prison Guard" then rank = i end end
+        if not rank then error("no Combine Prison Guard rank in this build") end
+        if IsValid(p) then p:SetNW2Int("lcf_rank", rank) end
+        return function() end
+    end
+
     -- A job offered only while something is on in the city that is not one of its events: the robot's city
-    -- is given it while the job is played. id -> function() -> what puts the city back.
+    -- is given it while the job is played. id -> function() -> what puts the city back. A story's part is
+    -- given its own the same way, under "chain/part".
     local STAGED = {
+        -- the chaplain's flock: wounded people to lay hands on
+        res_ministry = function() return wounded(4) end,
+        ["flock/lost"] = function() return wounded(3) end,
+        -- the loyalty test waits (lc_loyalty_wait: 15 minutes) for a Resistance player to be caught and put in a
+        -- cell before it uses an NPC: a minute of it here
+        ["molehunt/hunt"] = function() return setting("lc_loyalty_wait", 1) end,
+        -- the dropship on its way with Overwatch soldiers: the units hold the landing zone, the Resistance ambushes it
+        cp_securelz = function() return drop() end,
+        res_ambushlz = function() return drop() end,
+        pg_inspect = prisonGuard, pg_question = prisonGuard, pg_break = prisonGuard, pg_riot = prisonGuard,
+        -- ours shot against a wall, and the Resistance's answer up for the taking (sv_livingcity_rebelanswer.lua)
+        res_revenge = function()
+            local AM = LC.RebelAftermath
+            local was = AM.revengeUntil
+            if LC.RebelAftermathFor("reprisal") ~= "revenge" then error("the reprisal set no answer going") end
+            return function() AM.revengeUntil = was end
+        end,
+        -- a city screen the Resistance has just wired into (LC.HijackStart): a minute to get there and cut it
+        cp_retakescreen = function()
+            local screen = ents.Create("lc_screen") screen:SetPos(Vector(-60000, 50000, 0)) screen:Spawn()
+            if not LC.HijackStart(screen, nil) then screen:Remove() error("the screen would not be hijacked") end
+            return function()
+                if IsValid(screen) then screen:SetNW2Float("lc_hijacked_until", 0) screen:Remove() end
+                LC.LastHijack = nil
+            end
+        end,
         -- the city fallen to the swarm, two copies of the thumper module left stopped and broken (sv_livingcity_swarm.lua)
         res_thumpers = function()
             local W, A = LC.Swarm, LC.Antlions
@@ -630,6 +832,7 @@ return function(T)
         row.path = table.concat(path, " > ")
         row.chat, row.notices, row.xp = #(p.chat or {}) - chat0, notices, xpOf(p) - xp0
         row.skipped = mem.skipped
+        if os.getenv("ROBOT_DEBUG") then for i = chat0 + 1, #(p.chat or {}) do print("DBGCHAT " .. tostring(row.id) .. " " .. tostring(p.chat[i])) end end
         row.cr, row.fund = LC.Credits(p) - cr0, (LC.ResistanceFund and LC.ResistanceFund() or 0) - fund0
         if not row.result then
             if cant then row.result, row.why = "robot can't", cant
@@ -757,12 +960,24 @@ return function(T)
             rows[#rows + 1] = row
             if seen[part] then row.result, row.why = "done", "(comes round again: " .. tostring(part) .. ")" row.again = true break end
             seen[part] = true
+            local undo
+            if STAGED[row.id] then
+                local okS, u = pcall(STAGED[row.id], p)
+                if not okS then row.result, row.why = "ERROR", "setting the city up for it: " .. tostring(u) break end
+                undo = u
+                p.lcStoryPostings = nil -- (built again, in the city as it now is)
+            end
             local spec = posting(p, chain.id)
             if not spec then
                 row.result, row.why = "not built", "this part gave the robot's city nothing to build it from (or its gate is shut)"
+                if undo then pcall(undo) end
                 break
             end
             drive(p, row, spec, mode)
+            if undo then
+                local okU, errU = pcall(undo)
+                if not okU then row.errors = "putting the city back: " .. tostring(errU) end
+            end
             if row.result ~= "done" then break end
             cs = LC.ChainState(p, chain.id)
             cs.readyAt = 0 -- (the wait between parts is real hours: skipped)
