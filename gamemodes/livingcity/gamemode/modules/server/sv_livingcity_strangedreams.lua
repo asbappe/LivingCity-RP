@@ -949,7 +949,7 @@ LC.DreamMaterials = { "models/wireframe", "debug/env_cubemap_model", "models/sha
 -- used?"; drawn 4 December, _dev/posters/tiles.py): tiles in materials/livingcity/dreams/ that a strange
 -- dream may put on a thing as it does Garry's Mod's own. Each is optional: only those on the server are in
 -- the draw, and each is as likely as any one of the stock materials.
-LC.DreamNonsenseArt = { "leopard", "static", "tartan", "piano", "bluegrass", "beans", "breadwall", "fishsky", "meat", "teeth", "googly", "melonrind", "bubblefilm", "cowhide", "sprinkles", "eggs", "opart", "clouds", "jigsaw", "spaghetti", "honeycomb", "waffle", "pizza", "corn", "strawberry", "kiwi", "chocbar", "zebra", "giraffe", "tigerstripe", "peacock", "fishscales", "feathers", "snakeskin", "popcorn", "peas", "donuts", "candycane", "bacon", "swissroll", "gummies" }
+LC.DreamNonsenseArt = { "leopard", "static", "tartan", "piano", "bluegrass", "beans", "breadwall", "fishsky", "meat", "teeth", "googly", "melonrind", "bubblefilm", "cowhide", "sprinkles", "eggs", "opart", "clouds", "jigsaw", "spaghetti", "honeycomb", "waffle", "pizza", "corn", "strawberry", "kiwi", "chocbar", "zebra", "giraffe", "tigerstripe", "peacock", "fishscales", "feathers", "snakeskin", "popcorn", "peas", "donuts", "candycane", "bacon", "swissroll", "gummies", "ducks", "studs", "marbles", "dice", "suits", "dominoes", "scribble" }
 function LC.DreamMaterialPool()
     local pool = {}
     for _, m in ipairs(LC.DreamMaterials) do pool[#pool + 1] = m end
