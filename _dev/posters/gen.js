@@ -251,7 +251,9 @@ POSTERS.push(...more.POSTERS);
 // the posters that hint at dreams (dream_<codeword>; never painted over one by one: dream_x is for all)
 Object.assign(ART, dreams.ART);
 POSTERS.push(...dreams.POSTERS);
-for (const f of ['./dreams2.js', './dreams3.js', './dreams4.js', './dreams5.js', './dreams6.js', './dreams7.js', './slogan.js', './eye.js']) if (fs.existsSync(path.join(__dirname, f))) { const d = require(f); Object.assign(ART, d.ART); POSTERS.push(...d.POSTERS); }
+// (more1.js, more2.js ...: the posters added since 5 December, a batch a file)
+const MORE = fs.readdirSync(__dirname).filter(f => /^more\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4))).map(f => './' + f);
+for (const f of ['./dreams2.js', './dreams3.js', './dreams4.js', './dreams5.js', './dreams6.js', './dreams7.js', './slogan.js', './eye.js', ...MORE]) if (fs.existsSync(path.join(__dirname, f))) { const d = require(f); Object.assign(ART, d.ART); POSTERS.push(...d.POSTERS); }
 
 function page(p, defaced) {
   const dark = p.accent === 'cyan';
@@ -326,11 +328,11 @@ function rebelPage(id, n) {
 (async () => {
   const out = process.argv[2] || path.join(__dirname, 'out');
   fs.mkdirSync(out, { recursive: true });
-  const only = process.argv[3];
+  const only = process.argv[3] && process.argv[3].split(','); // (one name, or several with commas)
   const browser = await chromium.launch();
   const pg = await browser.newPage({ viewport: { width: 768, height: 1024 }, deviceScaleFactor: 1 });
   const shot = async (html, name) => {
-    if (only && only !== name) return;
+    if (only && !only.includes(name)) return;
     await pg.setContent(html);
     await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: path.join(out, name + '.png') });

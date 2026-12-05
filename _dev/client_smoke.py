@@ -5491,6 +5491,27 @@ for _, name in ipairs({ "combine", "rebel", "citizen", "custody", "office", "scr
     local okT, errT = pcall(LC_CL.PaintThemeBack, f, 520, 360)
     if not okT then return "theme " .. name .. ": " .. tostring(errT) end
 end
+-- (5 December: the backs move a little, lc_ui_motion; every look paints at several moments, and stands still when told)
+if not (LC_CL.ThemeSway and LC_CL.ThemeMoving) then return "theme: the backs' motion is missing" end
+local rt = RealTime
+for _, at in ipairs({ 0, 3.7, 13.9, 100.25 }) do
+    RealTime = function() return at end
+    if not LC_CL.ThemeMoving() then RealTime = rt return "theme: the backs don't move with lc_ui_motion 1" end
+    for _, name in ipairs({ "combine", "rebel", "citizen", "custody", "office", "scrap", "vort", "bound", "staff", "ooc" }) do
+        LC_CL.SetTheme(f, name)
+        local okT, errT = pcall(LC_CL.PaintThemeBack, f, 520, 360)
+        if not okT then RealTime = rt return "theme " .. name .. " moving: " .. tostring(errT) end
+        okT, errT = pcall(LC_CL.PaintThemeBack, f, 90, 40)
+        if not okT then RealTime = rt return "theme " .. name .. " moving, a small one: " .. tostring(errT) end
+    end
+    local v = LC_CL.ThemeSway(8)
+    if v < 0 or v > 1 then RealTime = rt return "theme: a sway out of range" end
+end
+GetConVar("lc_ui_motion").v = "0"
+local still = not LC_CL.ThemeMoving() and LC_CL.ThemeSway(8, 0, 1) == 1
+GetConVar("lc_ui_motion").v = "1"
+RealTime = rt
+if not still then return "theme: lc_ui_motion 0 doesn't stop the backs" end
 if not LC_CL.Themes[LC_CL.ThemeName()] then return "theme: no look for you" end
 local boxes, rb = {}, draw.RoundedBox
 draw.RoundedBox = function(r, x, y, w, h) boxes[#boxes + 1] = w .. "x" .. h end

@@ -4,9 +4,9 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 8756dea. Admin-only console messages and log lines are left out.
+Made from version 8724485. Admin-only console messages and log lines are left out.
 
-13729 lines, from 401 files.
+13733 lines, from 401 files.
 
 ## Contents
 
@@ -18,7 +18,7 @@ Made from version 8756dea. Admin-only console messages and log lines are left ou
 - [lc_cardtable.lua](#lccardtablelua-lccardtablelua) (1)
 - [lc_cctv_screen.lua](#lccctvscreenlua-lccctvscreenlua) (1)
 - [lc_citybin.lua](#lccitybinlua-lccitybinlua) (1)
-- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (29)
+- [lc_civposter.lua](#lccivposterlua-lccivposterlua) (33)
 - [lc_console.lua](#lcconsolelua-lcconsolelua) (1)
 - [lc_conveyor.lua](#lcconveyorlua-lcconveyorlua) (1)
 - [lc_cpsupply.lua](#lccpsupplylua-lccpsupplylua) (2)
@@ -493,30 +493,37 @@ Made from version 8756dea. Admin-only console messages and log lines are left ou
 
 - "Cameras and scanners keep your block safe. Only traitors cover their face."  (text, line 72)
 
+> Note for you (not shown in game): (more, 5 December: the owner asked for more propaganda. Worded as the owner words them: POSTER_BRIEF.md, "How the owner words them")
+
+- "Food, work and a roof over your head; what have the traitors ever given you?"  (text, line 75)
+- "If you didn't hear it from the Administrator, it isn't true."  (text, line 76)
+- "It has everything a citizen needs; only traitors ask for more."  (text, line 77)
+
 > Note for you (not shown in game): while the would-be assassin is free (the owner, 17 November; sv_livingcity_inform.lua)
 
-- "Reward: 250 credits and 250 Civil Standing."  (text, line 76)
+- "Reward: 250 credits and 250 Civil Standing."  (text, line 81)
 
 > Note for you (not shown in game): the Resistance's own paste-ups (only a Resistance member with a roll hangs these)
 
-- "They feed you so you will not bite."  (text, line 78)
-- "They put something in it to make you forget."  (text, line 79)
-- "Remember who you were."  (text, line 80)
-- "The Resistance is closer than you think."  (text, line 81)
+- "They feed you so you will not bite."  (text, line 83)
+- "They put something in it to make you forget."  (text, line 84)
+- "Remember who you were."  (text, line 85)
+- "The Resistance is closer than you think."  (text, line 86)
+- "They gave you a number. Don't answer to it."  (text, line 87)
 
 > Note for you (not shown in game): what the Resistance paints over each of the city's posters (the picture: <kind>_x)
 
-- "DON'T DRINK IT. It makes you forget"  (text, line 87)
+- "DON'T DRINK IT. It makes you forget"  (text, line 93)
 
 > Note for you (not shown in game): part of: use
 
-- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 156)
-- "[Paste-up] {n} {n}"  (chat message, line 159)
-- "[City] {n}.{or}"  (chat message, line 160)
+- "[City] {n}. Someone has painted over it: {or}."  (chat message, line 164)
+- "[Paste-up] {n} {n}"  (chat message, line 167)
+- "[City] {n}.{or}"  (chat message, line 168)
 
 > Note for you (not shown in game): part of: draw
 
-- "Your cooperation is noted."  (drawn on screen, line 233)
+- "Your cooperation is noted."  (drawn on screen, line 241)
 
 ## lc_console.lua (lc_console.lua)
 
@@ -1345,9 +1352,9 @@ Made from version 8756dea. Admin-only console messages and log lines are left ou
 - "The multitool (the Resistance's two Hackers carry one; the black market sells them; contraband): aim it and left click at a locked Combine door (hacks it open), a city screen (hijacks it), a data terminal (steals its data), a vending machine or ration dispenser (free water or rations), or a shackled vortigaunt (unlocks its shackles and frees it)."  (text, line 309)
 - "The Director of Propaganda's microphone: left click to go on air over every loudspeaker and screen (one minute, once every fifteen minutes). A scanner flies down and films whoever holds it, live on every screen; its eye blinks red while it records. Shoot the scanner down to cut the picture. With no player in the job, the Administrator addresses the city herself now and then; kill her on air and her microphone is yours. Take the microphone off someone (hands up or cuffed, actions menu) and broadcasting with it is a pirate broadcast."  (text, line 310)
 - "The Director of Propaganda's poster roll: left click hangs the chosen poster on the wall in front of you, right click takes any poster down (the city's own return when the map next starts), reload chooses another (seventeen posters). Eleven of them only ever go up by hand: the city has them when its Director hangs them. They stay up until the map changes."  (text, line 311)
-- "A spray can used on one of the city's posters paints over it (the same risk as spraying a wall). Left click with a poster roll pastes a fresh sheet over the paint. In a Resistance member's hands a poster roll also has four of their own paste-ups on it."  (text, line 312)
+- "A spray can used on one of the city's posters paints over it (the same risk as spraying a wall). Left click with a poster roll pastes a fresh sheet over the paint. In a Resistance member's hands a poster roll also has their own paste-ups on it."  (text, line 312)
 - "Resistance paste-ups (from the quartermaster, three for 20): use one from your pockets while looking at a bare wall, up close, and it goes up. Only a few can be up in the city at once: one more and the oldest comes down, and never two close together."  (text, line 313)
-- "Windows are drawn in your faction's style: black glass and cyan for Civil Protection and the Administration, rust and scrap plate for the Resistance, grey concrete for citizens. The Combine's machines (the Commissary, Civil Intake, Housing, Labor) look like the Combine's whoever uses them, and the quartermaster's and the black market's wares come on rust and scrap whoever buys. Being questioned or searched looks the same whoever you are. Menus, the F1 and F2 lists, notices and the panels on your screen follow your side too. To switch it off: lc_ui_theme 0 in the console."  (text, line 314)
+- "Windows are drawn in your faction's style: black glass and cyan for Civil Protection and the Administration, rust and scrap plate for the Resistance, grey concrete for citizens. The Combine's machines (the Commissary, Civil Intake, Housing, Labor) look like the Combine's whoever uses them, and the quartermaster's and the black market's wares come on rust and scrap whoever buys. Being questioned or searched looks the same whoever you are. Menus, the F1 and F2 lists, notices and the panels on your screen follow your side too. The backs move a little (a slow light, a breathing glow): lc_ui_motion 0 in the console keeps them still. To switch the styles off: lc_ui_theme 0."  (text, line 314)
 - "Streetlights and loudspeakers break when shot or worn out: broken lights go dark, and nobody near a broken loudspeaker hears the PA. Maintenance and Radio Repair crews fix them."  (text, line 315)
 - "One data terminal gives half a chip (a fragment): hack a second, different terminal and the two fragments make a full data chip. The master terminal is the big prize: one download gives a master data core."  (text, line 316)
 - "A data chip: sell it to the black market dealer, take it to the lab and have the scientist Decode it (first on his list; marks every Civil Protection unit for five minutes), or Use it at a terminal to wipe your record."  (text, line 317)
@@ -5494,7 +5501,7 @@ Made from version 8756dea. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: define skin
 
-- "Miscount: windows in your faction's style"  (text, line 338)
+- "Miscount: windows in your faction's style"  (text, line 388)
 
 ## cl_livingcity_unittools.lua (cl_livingcity_unittools.lua)
 
@@ -14377,31 +14384,31 @@ Made from version 8756dea. Admin-only console messages and log lines are left ou
 
 > Note for you (not shown in game): part of: hang poster
 
-- "There's no such poster on the roll."  (text, line 206)
-- "Only the Resistance pastes those up."  (text, line 208)
-- "Posters go on a wall."  (text, line 210)
+- "There's no such poster on the roll."  (text, line 207)
+- "Only the Resistance pastes those up."  (text, line 209)
+- "Posters go on a wall."  (text, line 211)
 
 > Note for you (not shown in game): a fresh sheet over one that's been painted on (a hand-hung one becomes the poster chosen)
 
-- "There's a poster here already."  (text, line 214)
-- "Not now. The walls are being watched."  (text, line 221)
+- "There's a poster here already."  (text, line 215)
+- "Not now. The walls are being watched."  (text, line 222)
 
 > Note for you (not shown in game): part of: hang poster
 
-- "There's one of ours close by already. Find another street."  (text, line 224)
-- "The city has enough posters up ({PosterHangMax}). Take one down first."  (text, line 229)
-- "It won't stick."  (text, line 232)
+- "There's one of ours close by already. Find another street."  (text, line 225)
+- "The city has enough posters up ({PosterHangMax}). Take one down first."  (text, line 230)
+- "It won't stick."  (text, line 233)
 
 > Note for you (not shown in game): The Resistance paints over a poster (a spray can: sv_livingcity_scavenge.lua). Their own paste-ups are left alone.
 
-- "Look at a poster."  (text, line 255)
-- "That one is ours."  (text, line 256)
-- "Someone has seen to this one already."  (text, line 257)
+- "Look at a poster."  (text, line 256)
+- "That one is ours."  (text, line 257)
+- "Someone has seen to this one already."  (text, line 258)
 
 > Note for you (not shown in game): part of: take down poster
 
-- "Look at a poster."  (text, line 265)
 - "Look at a poster."  (text, line 266)
+- "Look at a poster."  (text, line 267)
 
 ## the state of the city, kept from day to day (the owner, (sv_livingcity_ledger.lua)
 

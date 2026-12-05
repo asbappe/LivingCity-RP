@@ -100,3 +100,26 @@ Some plain curfew posters show a dream's poster instead (`docs/features/dream-po
 ## Their eye
 
 `unseen` (and `unseen_x`, painted over: the eye shut with one stroke of black, BLIND THEM sprayed under it): **NOTHING IS UNSEEN**, with "Cameras and scanners keep your block safe. Only traitors cover their face." (the second sentence is the owner's wording, 4 December). The eye is the owner's own picture (made on Copilot; `_dev/posters/eye_art.png`, its white paper keyed out), set on the night ground over a skyline. It is on the Director of Propaganda's poster roll, third. Drawn by `_dev/posters/eye.js`.
+
+## More, since 5 December
+
+The owner asked for more propaganda and more posters (5 December). Each batch is a file, `_dev/posters/more1.js`, `more2.js` and so on (`gen.js` reads them all): the art, the words, what the Resistance paints over it, and any new paste-up. On the Director's roll after the eleven, each with its `_x`:
+
+- `benefactors`: **OUR BENEFACTORS PROVIDE**. The Citadel against a red sun, the city looking up at it. Painted over: NO MASTERS. NO BENEFACTORS.
+- `rumours`: **RUMOURS ARE LIES**. Two neighbours with their heads together under the city's loudspeaker. Painted over: SHE LIES.
+- `enough`: **YOUR RATION IS ENOUGH**. One ration packet on a clean plate, a knife and fork set for a feast. Painted over: WE ARE HUNGRY.
+
+And the Resistance's: `rebel_name`, **YOU HAVE A NAME** (a face with a barcode across it, struck out).
+
+## How the owner words them (read before writing any poster's words)
+
+The owner corrected 21 posters' words on 14 November ("all of these have awkward AI English and I need to correct you") and asked on 15 November and again on 5 December that every new one match. What their corrections did (`git show 0014d680 -- gamemodes/livingcity/gamemode/modules/server/sv_livingcity_dreamposters.lua` shows each before and after):
+
+- **The heading is short and plain**: a command or a phrase people already know (HOLD THE LINE, DUCK AND COVER, GOOD NEWS, WE ARE ONE). "YOUR" rather than "THE" (GREET YOUR LIBERATORS). It never describes the picture.
+- **The small words are a plain notice an office would really print**: one sentence, two at most. No ", so ..." or ", for ..." joined on the end. Two halves are joined with a semicolon ("Stand with her soldiers; the traitors are coming."). Contractions are fine (they're, it's, wouldn't).
+- **No winks and no poetry**: nothing ominous said with a smile ("You will not get far; you never do." became "Only traitors run, and they do not get far."). Say the consequence flat: "Ignoring authority leads to punishment.", "wrong answers are noted", "Viewing is mandatory."
+- **The enemy is always "traitors"**, by that word, and the blame is theirs ("one of them" became "a traitor"; "Report cracks and traitor-sabotaged infrastructure.").
+- **The Administrator is at the centre**: what she does for you, and what you owe her. Guilt and gratitude ("it's the least you can do", "surely you can spare a single flower?", "You wouldn't want to disappoint her", "trust Her to count it for you").
+- **Borrow what real propaganda and safety notices say**: proverbs and stock phrases ("Waste not, want not.", "can run, but they cannot hide", "an injury is just a fall away", "Thank you for helping keep everyone safe."), a touch of newspeak ("double good"), a civil defence film's cheer ("When the siren sounds, so does your training!").
+- **Never reword one of the owner's own** (the 21 dream posters, LOVE YOUR NEIGHBOUR HATE THE TRAITOR, the eye's second sentence).
+
