@@ -34,11 +34,20 @@
     _dev/posters/ui.js, sent to players at map start); without them, flat colour.
 
     Setting (client): lc_ui_theme (1; 0 and every window is as it was).
+
+    The backs move, a little (the owner, 5 December: "can we animate them slightly (very slow animation, if
+    appropriate, nothing fast or crazy; keep it subtle)"): light only, never the picture or anything under the
+    words. Combine glass has a faint band of light going down it every fourteen seconds and one of its six
+    status ticks lit in turn; the Resistance's plate sits under a lamp that sways; the Vortessence's glow
+    breathes and its three eyes with it; the custody lamp wavers; the citizen's slab has a strip light that
+    hums. Setting (client): lc_ui_motion (1; 0 and they are still).
 ]]
 
 LC_CL = LC_CL or {}
 
 local cvTheme = CreateClientConVar("lc_ui_theme", "1", true, false, "Windows are drawn in your faction's style (Combine, Resistance, citizen); 0: plain, as before")
+
+local cvMotion = CreateClientConVar("lc_ui_motion", "1", true, false, "The windows' backs move a little (a slow light, a breathing glow); 0: still")
 
 local THEMES = {
     combine = {
@@ -158,6 +167,19 @@ local function Rivet(t, x, y)
     Rect(t.line, x - 2, y - 2, 2, 2)
 end
 
+-- The backs' slow motion (lc_ui_motion): 0 to 1 and back, once every `period` seconds. Still: `still`.
+local function Sway(period, phase, still)
+    if not cvMotion:GetBool() or not RealTime then return still or 0.5 end
+    return 0.5 + 0.5 * math.sin((RealTime() / period + (phase or 0)) * math.pi * 2)
+end
+local function Moving() return cvMotion:GetBool() and RealTime ~= nil end
+LC_CL.ThemeSway, LC_CL.ThemeMoving = Sway, Moving
+local function Glow(c, a, x, y, w, h)
+    if a < 1 or w < 1 or h < 1 then return end
+    surface.SetDrawColor(c.r, c.g, c.b, a) surface.DrawRect(OX + x, OY + y, w, h)
+end
+local BAND = { 2, 4, 7, 9, 7, 4, 2 }
+
 -- The back of a window: its picture (or flat colour), its title bar, its edges.
 local function PaintBack(t, name, w, h, HEAD)
     HEAD = HEAD or 24
@@ -180,6 +202,15 @@ local function PaintBack(t, name, w, h, HEAD)
         Rect(t.line, 0, 0, 16, 2) Rect(t.line, 0, 0, 2, 16) Rect(t.line, w - 16, h - 2, 16, 2) Rect(t.line, w - 2, h - 16, 2, 16)
         Rect(t.line, 0, h - 2, 5, 2) Rect(t.line, w - 5, 0, 5, 2)
         for i = 0, 5 do Rect(i % 2 == 0 and t.line or t.dim, 8 + i * 7, h - 7, 5, 3) end
+        if Moving() then
+            -- a band of light goes down the glass, slowly, and one status tick is lit in turn
+            local top = HEAD + ((RealTime() / 14) % 1) * (h - HEAD + 70) - 70
+            for i, a in ipairs(BAND) do
+                local y = math.floor(top + (i - 1) * 10)
+                if y >= HEAD and y + 10 <= h - 2 then Glow(t.line, a, 1, y, w - 2, 10) end
+            end
+            Glow(LIGHT, 150, 8 + (math.floor(RealTime() / 2.5) % 6) * 7, h - 7, 5, 3)
+        end
     elseif t.style == "rebel" then
         -- welded plate: a heavy edge, rivets, a hazard end to the title bar
         Rect(SHADE, 0, 0, w, 3) Rect(SHADE, 0, h - 3, w, 3) Rect(SHADE, 0, 0, 3, h) Rect(SHADE, w - 3, 0, 3, h)
@@ -196,6 +227,14 @@ local function PaintBack(t, name, w, h, HEAD)
         Rivet(t, 9, HEAD + 9) Rivet(t, w - 9, HEAD + 9) Rivet(t, 9, h - 9) Rivet(t, w - 9, h - 9)
         for x = 90, w - 90, 120 do Rivet(t, x, h - 9) end
         Rect(SCRATCH_D, 20, h - 22, math.floor(w * 0.3), 1) Rect(SCRATCH_L, 40, HEAD + 16, math.floor(w * 0.22), 1)
+        if Moving() then
+            -- a lamp on a cord over the plate: its light sways from side to side
+            local cx = w * (0.5 + (Sway(17) - 0.5) * 0.5)
+            for i = 1, 5 do
+                local half = w * (0.07 + i * 0.05)
+                Glow(LIGHT, 3, math.max(3, math.floor(cx - half)), HEAD + 3, math.floor(math.min(w - 3, cx + half) - math.max(3, cx - half)), h - HEAD - 6)
+            end
+        end
         -- the Resistance's own: a yellow lambda, sprayed by hand over the plate (not on a dealer's)
         local lm = t.lambda and h - HEAD >= 90 and Mat("livingcity/ui/lambda.png") or nil
         if lm and not lm:IsError() then
@@ -207,22 +246,33 @@ local function PaintBack(t, name, w, h, HEAD)
         end
     elseif t.style == "vort" then
         -- a glow rising from the foot, a line of light, three eyes
-        for i = 0, 7 do Rect(Color(t.accent.r, t.accent.g, t.accent.b, 4 + i * 4), 1, h - 34 + i * 4, w - 2, 4) end
+        -- (it breathes: the glow rises and sinks, and the eyes with it)
+        local breath = Sway(8, 0, 1)
+        for i = 0, 7 do Glow(t.accent, (4 + i * 4) * (0.55 + 0.45 * breath), 1, h - 34 + i * 4, w - 2, 4) end
+        if Moving() then for i = 0, 5 do Glow(t.accent, (1 + i) * breath, 1, h - 58 + i * 4, w - 2, 4) end end
         Outline(t.dim, 0, 0, w, h)
         Rect(t.line, 0, HEAD - 2, w, 2)
         Rect(t.accent, 10, h - 4, w - 20, 2)
         if wide then
-            Rect(t.accent, w - 116, 7, 9, 9) Rect(t.accent, w - 130, 10, 5, 5) Rect(t.accent, w - 102, 10, 5, 5)
+            local eye = 150 + 105 * breath
+            Glow(t.accent, eye, w - 116, 7, 9, 9) Glow(t.accent, eye, w - 130, 10, 5, 5) Glow(t.accent, eye, w - 102, 10, 5, 5)
         end
     elseif t.style == "custody" then
         -- a hard light from above, a red bar, nothing else
-        for i = 0, 9 do Rect(GLARE[i], 0, HEAD + i * 5, w, 5) end
+        -- (the lamp wavers, slowly)
+        local lamp = 0.8 + 0.2 * Sway(6, 0, 1)
+        for i = 0, 9 do Glow(GLARE[i], GLARE[i].a * lamp, 0, HEAD + i * 5, w, 5) end
         Outline(t.line, 0, 0, w, h)
         Rect(t.accent, 0, HEAD, w, 2) Rect(t.accent, 0, h - 4, w, 4)
     else
         -- a slab: lighter on top, a dark foot, a form number
         Rect(LIGHT, 0, 0, w, 1) Rect(t.dim, 0, HEAD - 1, w, 1)
         Rect(t.dim, 0, h - 3, w, 3) Rect(t.dim, w - 2, 0, 2, h) Rect(LIGHT, 0, 0, 1, h)
+        if Moving() then
+            -- a strip light over the counter: it hums
+            local hum = Sway(9)
+            for i = 0, 5 do Glow(LIGHT, (6 - i) * hum, 4, HEAD + i * 6, w - 6, 6) end
+        end
         Rect(t.accent, 0, HEAD, 4, h - HEAD - 3)
         if wide and t.form then draw.SimpleText(t.form, "LCThemeTiny", OX + w - 10, OY + h - 12, t.line, TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER) end
     end

@@ -4,7 +4,7 @@ Made by `python3 _dev/player_text.py` from the code itself, so it can be made ag
 
 **How to correct it:** change the words inside the quotes, then send the whole file back. Leave everything outside the quotes as it is (that's how each line is found in the code again). Keep any {name} or %d / %s parts: the game fills those in. A line you don't touch stays as it is. To drop a line altogether, write DELETE inside its quotes. A note for me about a line can go after it on the same line, starting with NOTE:.
 
-Made from version 2ae519d3. Admin-only console messages and log lines are left out.
+Made from version 8eaadb70. Admin-only console messages and log lines are left out.
 
 13731 lines, from 401 files.
 
@@ -1352,9 +1352,9 @@ Made from version 2ae519d3. Admin-only console messages and log lines are left o
 - "The multitool (the Resistance's two Hackers carry one; the black market sells them; contraband): aim it and left click at a locked Combine door (hacks it open), a city screen (hijacks it), a data terminal (steals its data), a vending machine or ration dispenser (free water or rations), or a shackled vortigaunt (unlocks its shackles and frees it)."  (text, line 309)
 - "The Director of Propaganda's microphone: left click to go on air over every loudspeaker and screen (one minute, once every fifteen minutes). A scanner flies down and films whoever holds it, live on every screen; its eye blinks red while it records. Shoot the scanner down to cut the picture. With no player in the job, the Administrator addresses the city herself now and then; kill her on air and her microphone is yours. Take the microphone off someone (hands up or cuffed, actions menu) and broadcasting with it is a pirate broadcast."  (text, line 310)
 - "The Director of Propaganda's poster roll: left click hangs the chosen poster on the wall in front of you, right click takes any poster down (the city's own return when the map next starts), reload chooses another (seventeen posters). Eleven of them only ever go up by hand: the city has them when its Director hangs them. They stay up until the map changes."  (text, line 311)
-- "A spray can used on one of the city's posters paints over it (the same risk as spraying a wall). Left click with a poster roll pastes a fresh sheet over the paint. In a Resistance member's hands a poster roll also has four of their own paste-ups on it."  (text, line 312)
+- "A spray can used on one of the city's posters paints over it (the same risk as spraying a wall). Left click with a poster roll pastes a fresh sheet over the paint. In a Resistance member's hands a poster roll also has their own paste-ups on it."  (text, line 312)
 - "Resistance paste-ups (from the quartermaster, three for 20): use one from your pockets while looking at a bare wall, up close, and it goes up. Only a few can be up in the city at once: one more and the oldest comes down, and never two close together."  (text, line 313)
-- "Windows are drawn in your faction's style: black glass and cyan for Civil Protection and the Administration, rust and scrap plate for the Resistance, grey concrete for citizens. The Combine's machines (the Commissary, Civil Intake, Housing, Labor) look like the Combine's whoever uses them, and the quartermaster's and the black market's wares come on rust and scrap whoever buys. Being questioned or searched looks the same whoever you are. Menus, the F1 and F2 lists, notices and the panels on your screen follow your side too. To switch it off: lc_ui_theme 0 in the console."  (text, line 314)
+- "Windows are drawn in your faction's style: black glass and cyan for Civil Protection and the Administration, rust and scrap plate for the Resistance, grey concrete for citizens. The Combine's machines (the Commissary, Civil Intake, Housing, Labor) look like the Combine's whoever uses them, and the quartermaster's and the black market's wares come on rust and scrap whoever buys. Being questioned or searched looks the same whoever you are. Menus, the F1 and F2 lists, notices and the panels on your screen follow your side too. The backs move a little (a slow light, a breathing glow): lc_ui_motion 0 in the console keeps them still. To switch the styles off: lc_ui_theme 0."  (text, line 314)
 - "Streetlights and loudspeakers break when shot or worn out: broken lights go dark, and nobody near a broken loudspeaker hears the PA. Maintenance and Radio Repair crews fix them."  (text, line 315)
 - "One data terminal gives half a chip (a fragment): hack a second, different terminal and the two fragments make a full data chip. The master terminal is the big prize: one download gives a master data core."  (text, line 316)
 - "A data chip: sell it to the black market dealer, take it to the lab and have the scientist Decode it (first on his list; marks every Civil Protection unit for five minutes), or Use it at a terminal to wipe your record."  (text, line 317)
@@ -5501,7 +5501,7 @@ Made from version 2ae519d3. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): part of: define skin
 
-- "Miscount: windows in your faction's style"  (text, line 338)
+- "Miscount: windows in your faction's style"  (text, line 388)
 
 ## cl_livingcity_unittools.lua (cl_livingcity_unittools.lua)
 
@@ -17033,15 +17033,15 @@ Made from version 2ae519d3. Admin-only console messages and log lines are left o
 
 > Note for you (not shown in game): Emergency crews, eventually.
 
-- "[City] Emergency crews have restored power {GetPos}."  (chat message, line 348)
+- "[City] Emergency crews have restored power {GetPos}."  (chat message, line 357)
 
 > Note for you (not shown in game): The city's own maintenance crews see to it too (after the players have had their chance).
 
-- "restoring power"  (label, line 355)
+- "restoring power"  (label, line 364)
 
 > Note for you (not shown in game): part of: find
 
-- "restoring power"  (what someone is doing, line 370)
+- "restoring power"  (what someone is doing, line 379)
 
 ## prison (sv_livingcity_prison.lua)
 
@@ -17265,61 +17265,61 @@ Made from version 2ae519d3. Admin-only console messages and log lines are left o
 - "[Prison] "Sit down. Now." {npc} sits down."  (text, line 279)
 - "[Prison] {npc} laughs in your face and rattles the door harder. (The baton won't be argued with.)"  (chat message, line 282)
 
-> Note for you (not shown in game): part of: prison guard templates
+> Note for you (not shown in game): (5 December, the owner: a guard is an Overwatch rank, so his board is the Overwatch's: the four are posted there too. They were posted for Civil Protection only and never reached a guard. Only a guard sees them.)
 
-- "Taped under it: a sharpened spoon, filed to a point. Confiscated."  (text, line 312)
-- "Inside, wrapped in a sock: a spoon ground down to a blade. Confiscated."  (text, line 312)
-- "Pushed deep into it: a spoon sharpened on the floor. Confiscated."  (text, line 313)
+- "Taped under it: a sharpened spoon, filed to a point. Confiscated."  (text, line 315)
+- "Inside, wrapped in a sock: a spoon ground down to a blade. Confiscated."  (text, line 315)
+- "Pushed deep into it: a spoon sharpened on the floor. Confiscated."  (text, line 316)
 
 > Note for you (not shown in game): part of: build
 
-- "Search cell {i} (marked): hold E on everything in it, the bunk, the toilet, the lot"  (text, line 326)
+- "Search cell {i} (marked): hold E on everything in it, the bunk, the toilet, the lot"  (text, line 329)
 
 > Note for you (not shown in game): part of: found
 
-- "you found the shiv"  (text, line 330)
+- "you found the shiv"  (text, line 333)
 
 > Note for you (not shown in game): part of: build
 
-- "Cell inspection"  (title, line 335)
-- "Word is someone in the cells has made a weapon. Search the cells by hand, everything in them, until you find it."  (description, line 336)
-- "Question a prisoner"  (title, line 343)
-- "Someone in the cells knows more than they've said. Question them: they'll lie, and they'll clam up. Use the baton, catch them lying, and get the truth."  (description, line 344)
-- "Go to the prisoner (marked)"  (text, line 346)
-- "Question them (it opens by itself; E on them to start again): ask, use the baton, call out a lie, until they tell the truth"  (text, line 354)
+- "Cell inspection"  (title, line 338)
+- "Word is someone in the cells has made a weapon. Search the cells by hand, everything in them, until you find it."  (description, line 339)
+- "Question a prisoner"  (title, line 346)
+- "Someone in the cells knows more than they've said. Question them: they'll lie, and they'll clam up. Use the baton, catch them lying, and get the truth."  (description, line 347)
+- "Go to the prisoner (marked)"  (text, line 349)
+- "Question them (it opens by itself; E on them to start again): ask, use the baton, call out a lie, until they tell the truth"  (text, line 357)
 
 > Note for you (not shown in game): part of: poll
 
-- "the prisoner is gone"  (text, line 357)
+- "the prisoner is gone"  (text, line 360)
 
 > Note for you (not shown in game): part of: build
 
-- "A break for it"  (title, line 368)
-- "A prisoner has slipped out of a cell. Catch them before they're out of the building."  (description, line 369)
-- "Get to the cell block (marked)"  (quest step, line 371)
-- "Catch the escaping prisoner and arrest them with the Arrest Baton (right click)"  (text, line 372)
+- "A break for it"  (title, line 371)
+- "A prisoner has slipped out of a cell. Catch them before they're out of the building."  (description, line 372)
+- "Get to the cell block (marked)"  (quest step, line 374)
+- "Catch the escaping prisoner and arrest them with the Arrest Baton (right click)"  (text, line 375)
 
 > Note for you (not shown in game): part of: on enter
 
-- "Escaped prisoner"  (text, line 379)
+- "Escaped prisoner"  (text, line 382)
 
 > Note for you (not shown in game): part of: build
 
-- "There! In the prison greys, running for the door."  (text, line 382)
-- "Unrest in the cells"  (title, line 392)
-- "The cells are kicking off: prisoners rattling their doors, louder by the minute. Quiet every one of them before a door gives."  (description, line 393)
-- "Get to the cell block (marked)"  (quest step, line 395)
-- "Quiet them all: E to order one down (they may not listen), or the baton (left click). Don't let a door give"  (text, line 397)
-- "Metal on metal, all down the block. Someone's shouting to be let out."  (text, line 415)
+- "There! In the prison greys, running for the door."  (text, line 385)
+- "Unrest in the cells"  (title, line 395)
+- "The cells are kicking off: prisoners rattling their doors, louder by the minute. Quiet every one of them before a door gives."  (description, line 396)
+- "Get to the cell block (marked)"  (quest step, line 398)
+- "Quiet them all: E to order one down (they may not listen), or the baton (left click). Don't let a door give"  (text, line 400)
+- "Metal on metal, all down the block. Someone's shouting to be let out."  (text, line 418)
 
 > Note for you (not shown in game): One more done; the fourth makes them a soldier. True if promoted.
 
-- "Prison duty"  (on-screen notice, line 441)
-- "%d of %d prison jobs done: then you join the soldiers."  (message, line 441)
+- "Prison duty"  (on-screen notice, line 444)
+- "%d of %d prison jobs done: then you join the soldiers."  (message, line 444)
 
 > Note for you (not shown in game): part of: prison guard job done
 
-- "four prison jobs done"  (text, line 450)
+- "four prison jobs done"  (text, line 453)
 
 ## close calls, careers for life, and what passes on (sv_livingcity_progress.lua)
 

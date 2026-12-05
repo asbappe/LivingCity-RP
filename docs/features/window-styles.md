@@ -33,6 +33,16 @@ The Civil Orientation pamphlet keeps its own paper look.
 
 **Setting (client):** `lc_ui_theme` (1). 0 and every window is as it was before.
 
+**The backs move, a little (the owner, 5 December: "can we animate them slightly (very slow animation, if appropriate, nothing fast or crazy; keep it subtle)").** Light only: the picture and whatever is under the words never move.
+
+- **Combine glass** (Civil Protection, the Administration, the city's machines): a faint band of light goes down the window once every fourteen seconds, and one of the six status ticks at the foot is lit in turn.
+- **The Resistance's plate** (and the dealer's scrap): a lamp on a cord over it, its light swaying from side to side over seventeen seconds.
+- **The Vortessence** (a free vortigaunt, and a shackled one): the glow at the foot breathes over eight seconds, and the three eyes with it.
+- **Custody:** the hard lamp wavers, slowly.
+- **The citizen's slab** (and the staff and out-of-character ones that share it): a strip light under the title hums.
+
+**Setting (client):** `lc_ui_motion` (1). 0 and the backs are still. Code: `Sway`, `Moving`, `Glow` in `cl_livingcity_theme.lua` (`LC_CL.ThemeSway`, `LC_CL.ThemeMoving`).
+
 **How it works (`cl_livingcity_theme.lua`).**
 - It wraps `vgui.Create`. A new `DFrame` is given the "LivingCity" Derma skin (the default skin with frames, buttons, combo boxes and scroll bars repainted), which its children inherit.
 - A tick later, if the window has a Paint of its own, that Paint is wrapped: the themed back is drawn first, then the window's own Paint runs with its full-window box and its title strip left out (`draw.RoundedBox`, `draw.RoundedBoxEx` and `surface.DrawRect` at 0,0 covering the window or a 18 to 30 tall strip). Everything else it draws is kept.
